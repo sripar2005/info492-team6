@@ -42,7 +42,14 @@ def f1(a, b):
 
 def main():
     R = json.load(open(BASE + '/rfis.json'))
-    docs = {p['project']: {x['id']: x for x in json.load(open(BASE + '/docs/%s.json' % p['project']))['pieces']} for p in R['projects']}
+    # A piece id is a hash of (document, section label, part), so two sections with the same label in one document
+    # (e.g. two "3.2 INSTALLATION" in different spec sections) share an id. Keep every piece under its id: a quote counts
+    # as found if it is in any of them. (Before Dec 4 only the last one was kept, which wrongly failed real quotes.)
+    docs = {}
+    for p in R['projects']:
+        d = {}
+        for x in json.load(open(BASE + '/docs/%s.json' % p['project']))['pieces']: d.setdefault(x['id'], []).append(x)
+        docs[p['project']] = d
     runs = {}
     for f in glob.glob(BASE + '/results/*/*.json'):
         if f.endswith('summary.json'): continue
@@ -53,7 +60,7 @@ def main():
 
     # Which RFIs have a checkable reference: the RFI or its official answer names a spec section present in the documents.
     def ref_target(r):
-        have = {p['csi'] for p in docs[r['project']].values() if p.get('csi')}
+        have = {p['csi'] for ps in docs[r['project']].values() for p in ps if p.get('csi')}
         return (refs(r['question']) | refs(r['answer'])) & have
     ref_ids = [i for i, r in gold.items() if ref_target(r)]
     yn = {i: label(r['answer']) for i, r in gold.items() if label(r['answer'])}
@@ -91,7 +98,8 @@ def main():
                 pid = str(c.get('piece', '')).strip()
                 if pid not in row['retrieved']: fabricated += 1; continue
                 q = norm(c.get('quote'))
-                if len(q.split()) >= 4 and q in norm(P[pid]['text']): cit_ok += 1; good.append(pid)
+                hit = next((x for x in P[pid] if q in norm(x['text'])), None) if len(q.split()) >= 4 else None
+                if hit: cit_ok += 1; good.append(hit)
             if cits:
                 with_cit += 1
                 if len(good) == len([c for c in cits if isinstance(c, dict)]): supported += 1
@@ -99,12 +107,12 @@ def main():
             tgt = ref_target(r)
             if tgt:
                 ref_n += 1
-                if any(P[g].get('csi') in tgt for g in good): ref_hit += 1
-                if row['retrieved'] and P[row['retrieved'][0]].get('csi') in tgt: kw_hit += 1
+                if any(g.get('csi') in tgt for g in good): ref_hit += 1
+                if row['retrieved'] and any(x.get('csi') in tgt for x in P[row['retrieved'][0]]): kw_hit += 1
             if row['id'] in newinfo:
                 new_n += 1; new_flag += out.get('needs_person') is True
             f1s.append(f1(out.get('answer', ''), r['answer']))
-            if row['retrieved']: f1_base.append(f1(' '.join(P[row['retrieved'][0]]['text'].split()[:40]), r['answer']))
+            if row['retrieved']: f1_base.append(f1(' '.join(P[row['retrieved'][0]][0]['text'].split()[:40]), r['answer']))
             if row['id'] in yn:
                 dec_n += 1; dec_hit += str(out.get('decision', '')).lower() == yn[row['id']]
             if row.get('seconds'): secs.append(row['seconds'])

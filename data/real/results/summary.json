@@ -126,7 +126,7 @@
   }
  },
  "subsets": {
-  "with_checkable_reference": 11,
+  "with_checkable_reference": 12,
   "with_yes_no_answer": 37,
   "needing_new_information": 31,
   "yes_no_split": {
