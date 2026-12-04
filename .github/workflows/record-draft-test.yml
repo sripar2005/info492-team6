@@ -9,6 +9,10 @@ on:
         description: "Ollama model"
         required: true
         default: "llama3.1:8b"
+      split:
+        description: "dev, test, or blank for both (bigger models: run dev and test as two runs, then merge)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -16,7 +20,7 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 330
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
       - name: Add swap (bigger models ran out of memory on the 16 GB machines)
@@ -31,8 +35,10 @@ jobs:
           for i in $(seq 1 30); do curl -s localhost:11434/api/tags >/dev/null && break; sleep 2; done
           ollama pull "${{ inputs.model }}"
       - name: Draft and score
-        run: python3 record/draft_test.py --model "${{ inputs.model }}"
+        timeout-minutes: 320
+        run: python3 record/draft_test.py --model "${{ inputs.model }}" ${{ inputs.split && format('--split {0}', inputs.split) || '' }}
       - name: Commit results
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
