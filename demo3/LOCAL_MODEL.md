@@ -1,5 +1,7 @@
 # Running Demo 3 on a local model (Mac, Apple silicon)
 
+> Since Demo 5 the default model for every AI step is **gemma4:12b** (`ollama pull gemma4:12b`; set `LOCAL_MODEL` to use another). The commands below are the Demo 3 originals.
+
 The same prompts and schema run on an open model on your own computer through Ollama, so no project data leaves the machine.
 
 1. Install Ollama from https://ollama.com/download and open it once.

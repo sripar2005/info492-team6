@@ -793,13 +793,13 @@
     if (v === 'proposals') return go('changes');
     // A first visit to the app with no mode chosen opens the getting-started screen.
     if (v === 'home' && !store('cs_seen_start') && !store('cs_mode') && !store('cs_project') && !/[?&](signin|project|mode|sample)=/.test(location.search)) return go('start');
-    var navKey = /^(upload|confirm|result)$/.test(v) ? 'check' : /^(record|doc)$/.test(v) ? 'record' : /^change/.test(v) ? 'changes' : /^contract/.test(v) ? 'contracts' : /^(schedule|delay|gantt)/.test(v) ? 'schedule' : v;
+    var navKey = /^(upload|confirm|result)$/.test(v) ? 'check' : /^(record|doc)$/.test(v) ? 'record' : /^change/.test(v) ? 'changes' : /^contract/.test(v) ? 'contracts' : /^(schedule|delay|gantt)/.test(v) ? 'schedule' : /^runs/.test(v) ? 'runs' : v;
     document.querySelectorAll('[data-nav]').forEach(function (a) { var on = a.dataset.nav === navKey; if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     document.body.classList.toggle('v-check', navKey === 'check' || v === 'contract' || v === 'contract-confirm');
     document.body.classList.toggle('v-field', v === 'field');
     document.body.classList.toggle('v-start', v === 'start');
     var V = window.CSViews || {};
-    if (V[v]) V[v](); else if (v === 'contract') viewContract(); else if (v === 'contract-confirm') viewContractConfirm(); else if (v === 'confirm') viewConfirm(); else if (v === 'result') viewResult(); else if (v === 'upload') viewUpload(); else go('home');
+    if (/^runs-?\d$/.test(v) && V.runs) V.runs(v.slice(-1)); else if (V[v]) V[v](); else if (v === 'contract') viewContract(); else if (v === 'contract-confirm') viewContractConfirm(); else if (v === 'confirm') viewConfirm(); else if (v === 'result') viewResult(); else if (v === 'upload') viewUpload(); else go('home');
     if (v !== 'confirm') window.scrollTo(0, 0);
     requestAnimationFrame(frame);
     setTimeout(navCounts, 400);

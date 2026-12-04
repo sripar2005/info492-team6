@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run the whole site on your own computer with live agents on a local model (no API key, no cost).
 
-    ollama pull llama3.1:8b
+    ollama pull gemma4:12b
     python3 demo3/serve_local.py            # then open http://localhost:8000/
 
 "Run agents live" in the dashboard calls /api/demo3 here, which runs the role agent on Ollama.
@@ -30,7 +30,7 @@ import draft as record_draft  # noqa: E402
 CASES = {c["id"]: c for c in json.loads((ROOT / "demo3" / "data" / "cases.json").read_text())["cases"]}
 CONTRACT = agents.CONTRACT_FILE.read_text(encoding="utf-8")
 RULES = agents.rule_card()
-MODEL = os.environ.get("LOCAL_MODEL", "llama3.1:8b")
+MODEL = os.environ.get("LOCAL_MODEL", "gemma4:12b")   # Demo 5: one model for every AI step (see research/demo5)
 
 
 class Handler(SimpleHTTPRequestHandler):

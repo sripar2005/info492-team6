@@ -22,7 +22,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 HOST = os.environ.get("OLLAMA_HOST_URL", "http://localhost:11434")
-MODEL = os.environ.get("LOCAL_MODEL", "llama3.1:8b")
+MODEL = os.environ.get("LOCAL_MODEL", "gemma4:12b")   # Demo 5: one model for every AI step (see research/demo5)
 MAX_NEW = 4
 STOP = set("the a an and or of to in on for with by at from is are was be this that it as into per about add added adds new work".split())
 

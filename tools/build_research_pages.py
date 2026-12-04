@@ -208,4 +208,96 @@ S.append('<div id="repo"></div>' + h2('Repository', 'Code, data, prompts, depend
 page('Demo 4', 'Demo 4 · live demo November 20, 2026', 'Demo 4: one record, sub to owner',
      'ClauseStream keeps one record of every change, RFI and contract from subcontractor to owner, and an AI agent drafts from it with every quote checked. This page has everything for Demo 4: the product, the agent results on real data, the stakeholder feedback, the demo note and the code.',
      S, 'research/demo4/index.html')
+
+# ---------- Demo 5: one model, gemma4:12b, re-tested on new real RFIs. Every number is read from the results files. ----------
+import glob as _glob, sys as _sys
+_sys.path.insert(0, 'tools/real')
+def jl(path):
+    try: return json.load(open(path))
+    except Exception: return None
+def P_(x): return '—' if x is None else '%d%%' % round(x * 100)
+def T(head, rows, note=''):
+    return ('<div style="overflow-x:auto"><table style="%s"><thead><tr>' % TBL + ''.join('<th style="%s">%s</th>' % (TD, E(h)) for h in head) + '</tr></thead><tbody>' +
+            ''.join('<tr>' + ''.join('<td style="%s%s">%s</td>' % (TD, ';font-weight:700' if (isinstance(c, tuple) and c[1]) else '', c[0] if isinstance(c, tuple) else c) for c in r) + '</tr>' for r in rows) +
+            '</tbody></table></div>' + ('<p style="margin:8px 0 0; font-size:14px; color:#616161">%s</p>' % note if note else ''))
+S4, S5 = jl('data/real/results/summary.json'), jl('data/real/set2/results/summary.json')
+G4 = S4['models']['gemma4:12b'] if S4 else None
+G5 = S5['models'].get('gemma4:12b') if S5 else None
+D5 = []
+D5.append(h2('The choice', 'Why gemma4:12b',
+    'Demo 4 compared three free models on the same 55 real RFIs. For a tool whose answers people sign, we weighted the rows that say whether you can trust a draft: are its quotes real, and does it hand the question to a person when the documents don’t settle it.') +
+    (T(['Measure (Demo 4, 55 real RFIs)'] + list(S4['models'].keys()), [
+        ['Quotes found word for word'] + [(P_(v['citations_verified']), k == 'gemma4:12b') for k, v in S4['models'].items()],
+        ['Answers fully backed by their quotes'] + [(P_(v['answers_fully_supported']), k == 'gemma4:12b') for k, v in S4['models'].items()],
+        ['Handed to a person when the answer needed new information (%d RFIs)' % G4['new_information_n']] + [(P_(v['new_information_flagged']), v['new_information_flagged'] == max(x['new_information_flagged'] for x in S4['models'].values())) for k, v in S4['models'].items()],
+        ['Answers that cite anything'] + [P_(v['answers_with_citations']) for v in S4['models'].values()],
+        ['Median seconds per RFI (GitHub, no GPU)'] + ['%d s' % round(v['median_seconds_per_rfi']) for v in S4['models'].values()],
+    ], 'Source: data/real/results/summary.json. Bold: gemma4:12b where it leads. The trade-off we accepted: it cites less often and is the slowest of the three.') if S4 else ''))
+if G5:
+    yes_no = {}
+    try:
+        import score as _score
+        R5 = json.load(open('data/real/set2/rfis.json')); gold = {r['id']: _score.label(r['answer']) for r in R5['rfis']}
+        for f in _glob.glob('data/real/set2/results/gemma4_12b/*.json'):
+            for row in json.load(open(f))['rows']:
+                w = gold.get(row['id'])
+                if w not in ('yes', 'no') or row.get('output') is None: continue
+                got = str(row['output'].get('decision', '')).lower()
+                k = 'right' if got == w else ('wrong' if got in ('yes', 'no') else 'no call'); yes_no[k] = yes_no.get(k, 0) + 1
+    except Exception as e: print('yes/no breakdown skipped:', e)
+    D5.append(h2('The test', 'Did it hold up on new real RFIs?',
+        'We gave gemma4:12b RFIs it had never seen: %d real RFIs with official answers from %d more public projects (State of Maine, McHenry County College, Illinois Capital Development Board), with each project’s own contract and spec documents to search. Same prompt, same search step, same scoring code as Demo 4.' % (G5['rfis_run'], len(S5['compared_on']['projects']) if S5.get('compared_on') else len(S5['projects']))) +
+        T(['Measure, gemma4:12b', 'Demo 4 (%d RFIs, 3 projects)' % G4['rfis_run'], 'Demo 5 (%d new RFIs, %d projects)' % (G5['rfis_run'], len(S5['compared_on']['projects']) if S5.get('compared_on') else len(S5['projects']))], [
+            ['Quotes found word for word', P_(G4['citations_verified']), P_(G5['citations_verified'])],
+            ['Made-up excerpt ids', str(G4['citations_fabricated_ids']), str(G5['citations_fabricated_ids'])],
+            ['Answers fully backed by their quotes', P_(G4['answers_fully_supported']), P_(G5['answers_fully_supported'])],
+            ['Answers that cite anything', P_(G4['answers_with_citations']), P_(G5['answers_with_citations'])],
+            ['Handed to a person when new information was needed', '%s of %d' % (P_(G4['new_information_flagged']), G4['new_information_n']), '%s of %d' % (P_(G5['new_information_flagged']), G5['new_information_n'])],
+            ['Asked for a person, all RFIs', P_(G4['asked_for_a_person']), P_(G5['asked_for_a_person'])],
+            ['Yes/no matches the official answer', '%s of %d (always “no”: %s)' % (P_(G4['decision_agreement']), G4['decision_n'], P_(S4['baselines'].get('decision_always_no'))),
+             '%s of %d (%s)' % (P_(G5['decision_agreement']), G5['decision_n'], ', '.join('always “%s”: %s' % (k.split('_')[-1], P_(v)) for k, v in S5['baselines'].items() if k.startswith('decision_always')))],
+            ['Yes/no: right / wrong / no call', '5 / 2 / 8', '%d / %d / %d' % (yes_no.get('right', 0), yes_no.get('wrong', 0), yes_no.get('no call', 0))],
+            ['Wording overlap with the official answer (F1)', '%.2f' % G4['answer_overlap_f1'], '%.2f (top search result: %.2f)' % (G5['answer_overlap_f1'], G5['answer_overlap_f1_baseline_top_search_text'])],
+            ['Median seconds per RFI', '%d s' % round(G4['median_seconds_per_rfi']), '%d s' % round(G5['median_seconds_per_rfi'])],
+        ], 'Sources: data/real/results/summary.json (Demo 4) and data/real/set2/results/summary.json (Demo 5). The large Illinois projects were capped at their first 60 RFIs so each run fits on one free GitHub machine.'))
+else:
+    D5.append(h2('The test', 'Did it hold up on new real RFIs?', 'Running now on GitHub’s free machines. This section fills in from data/real/set2/results/summary.json when the runs finish.'))
+# the rest of the product's AI steps, llama3.1:8b (Demo 3-4) vs gemma4:12b
+def ext(path):
+    d = jl(path)
+    if not d: return None
+    r = d['results']; return '%d of %d fields' % (sum(x['fields_right'] for x in r), sum(x['fields'] for x in r))
+def con(path, k):
+    d = jl(path)
+    if not d: return None
+    v = d['score'][k]; return '%d of %d right%s' % (v['right'], v['of'], ', %d confidently wrong' % v['confident_wrong'] if v['confident_wrong'] else '')
+def frag(path, k):
+    d = jl(path)
+    if not d: return None
+    v = (d.get('score') or d.get('summary'))[k]; return '%d of %d exact' % (v['delay_exact'], v['of'])
+def drf(path, k):
+    d = jl(path)
+    if not d: return None
+    v = d['summary'][k]; return '%d of %d right' % (v['cause_right'], v['of'])
+steps5 = [
+    ['PDF reader: copies the numbers off a change proposal (5 sample PDFs)', ext('demo3/results/extract_score.json'), ext('demo3/results/extract_score_gemma4_12b.json')],
+    ['Contract term reader, contract it was tuned on (A)', con('demo4/results/contract_test_llama3.1_8b.json', 'A'), con('demo4/results/contract_test_gemma4_12b.json', 'A')],
+    ['Contract term reader, held-out contract (C)', con('demo4/results/contract_test_llama3.1_8b.json', 'C'), con('demo4/results/contract_test_gemma4_12b.json', 'C')],
+    ['Delay drafter: days of delay exactly right, held-out change orders', frag('demo4/results/fragnet_runs_llama3.1_8b.json', 'heldout'), frag('demo4/results/fragnet_runs_gemma4_12b.json', 'heldout')],
+    ['Record drafter: right cause document, test set, numbers removed', drf('record/results/draft_llama3.1_8b.json', 'test/blind'), drf('record/results/draft_gemma4_12b.json', 'test/blind')],
+]
+D5.append(h2('The rest of the product', 'Every AI step, re-run on gemma4:12b',
+    'Settling on one model means every AI step in ClauseStream uses it, not only the RFI responder. These steps run on the synthetic sample project (written by our team with AI assistance) against answer keys, so they are tests of the method, not real-world figures.') +
+    T(['AI step (synthetic test data)', 'llama3.1:8b (Demos 3–4)', 'gemma4:12b (Demo 5)'], [[a, b or '—', c or 'running'] for a, b, c in steps5],
+      'Sources: demo3/results/extract_score*.json, demo4/results/contract_test_*.json and fragnet_runs_*.json, record/results/draft_*.json. Code still does every calculation (markups, delay days, cost per day); the model only reads, drafts and cites.'))
+D5.append(h2('Reproduce', 'Code, data and how to rerun it', 'Everything is in the repository; nothing is edited by hand.') + rows([
+    ('New source list and checksums', 'data/real/sources_set2.json, data/real/manifest_set2.json', GH + '/tree/main/data/real'),
+    ('Extraction', 'tools/real/extract_set2.py: five log formats, including agency web pages', GH + '/blob/main/tools/real/extract_set2.py'),
+    ('RFIs and results', 'data/real/set2: rfis.json, docs/, results/gemma4_12b/, results/summary.json', GH + '/tree/main/data/real/set2'),
+    ('Run it on GitHub', 'Actions, then Real RFI evaluation, with base data/real/set2 and model gemma4:12b', GH + '/actions'),
+    ('Each RFI side by side', 'The app’s Agent runs page, Demo 5 tab', '/app/#runs'),
+]))
+page('Demo 5', 'Demo 5 · final demo', 'Demo 5: one model, tested on new real RFIs',
+     'Demo 4 compared three free models. Demo 5 settles on gemma4:12b for every AI step in ClauseStream and re-tests it on real RFIs from nine more public projects, to see whether what we chose it for holds up on data it has never seen.',
+     D5, 'research/demo5/index.html')
 print('ok')

@@ -20,7 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 HOST = os.environ.get("OLLAMA_HOST_URL", "http://localhost:11434")
-MODEL = os.environ.get("LOCAL_MODEL", "llama3.1:8b")
+MODEL = os.environ.get("LOCAL_MODEL", "gemma4:12b")   # Demo 5: one model for every AI step (see research/demo5)
 
 CAUSES = ["RFI response", "ASI", "Submittal return", "Owner direction", "Architect direction", "Concealed condition", "Other event"]
 FEE_ON = ["CM direct costs", "subcontractor quotes", "NSS items", "SGC items", "bond and insurance", "B&O tax", "permit fees", "extended SGC (time)"]

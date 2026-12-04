@@ -2,56 +2,120 @@
 
 Yousuf Shaik, Sriharshith Paruchuri, Nithika Yechuri · University of Washington Information School, Autumn 2026
 
-**Thesis.** An agent that checks each construction handoff (RFI answer → change notice → priced proposal → change order) against the contract can catch rule violations when the paperwork is submitted, instead of in a post-payment audit. People make every decision. Project lens: the Webster School audit (Seattle Public Schools, 2023).
+**Thesis (Week 2).** An agent that checks each construction handoff (RFI answer → change notice → priced proposal → change order) against the contract can catch rule violations when the paperwork is submitted, instead of in a post-payment audit. People make every decision. Project lens: the Webster School audit (Seattle Public Schools, 2023).
 
-**Site:** https://info492-team6.vercel.app/
+**Live site:** https://info492-team6.vercel.app · **Final demo (Demo 5):** https://info492-team6.vercel.app/research/demo5/ · **Product:** https://info492-team6.vercel.app/app/
 
-| Page | What |
-|---|---|
-| [`/`](https://info492-team6.vercel.app/) | Landing page. The only page that links to the research |
-| [`/app/`](https://info492-team6.vercel.app/app/) | **The product**: one platform for every party, sub to owner. Home, change threads (sub request → GC/CM proposal → architect → owner), record, contracts, schedule and delay, activity log, project settings, plus one quick check. Opens on its own. New visitors land on a getting-started screen (`/app/#start`): try the sample as a sub, GC/CM, architect or owner's rep with a step-by-step guide, or start a real project with a set-up checklist. `/app/?project=sample` opens the sample directly (synthetic, runs in the browser, nothing saved) with a *Viewing as* picker |
-| [`/app/field/`](https://info492-team6.vercel.app/app/field/) | Field link: a no-sign-in page a sub's crew uses to send a note and photos; the sub confirms it before anyone else sees it |
-| [`/research/`](https://info492-team6.vercel.app/research/) | Research hub: thesis, demo results, sources, log, agent dashboard |
-| [`/thesis/`](https://info492-team6.vercel.app/thesis/), [`/demos/`](https://info492-team6.vercel.app/demos/), [`/demo1/`](https://info492-team6.vercel.app/demo1/)–[`/demo3/`](https://info492-team6.vercel.app/demo3/), [`/log/`](https://info492-team6.vercel.app/log/), [`/sources/`](https://info492-team6.vercel.app/sources/) | Research pages, linked from `/research/` |
-| [`/research/agents/`](https://info492-team6.vercel.app/research/agents/) | Demo 3 agent dashboard with role sign-in (was `/app/`) |
+## Contents
+1. [The demos at a glance](#the-demos-at-a-glance)
+2. [Demo 1](#demo-1-rules-extractor) · [Demo 2](#demo-2-change-classifier) · [Demo 3](#demo-3-role-agents-on-priced-change-proposals) · [Demo 4](#demo-4-one-record-sub-to-owner-and-real-rfis) · [Demo 5](#demo-5-one-model-gemma412b-tested-on-new-real-rfis)
+3. [The RFI Lab (Agent runs)](#the-rfi-lab-agent-runs)
+4. [Hosted systems](#hosted-systems-what-runs-where)
+5. [Code](#code) · [Data](#data) · [Prompts](#prompts) · [Dependencies](#dependencies) · [Interviews](#interviews)
+6. [Run it](#run-it) · [Tests](#tests) · [Database](#database-supabase) · [Not built](#not-built)
+7. [Contribution statements](#contribution-statements)
 
-Old links redirect (`vercel.json`): `/check/` → `/app/`, `/clausestream/` → `/`, `/app/dashboard.html` → `/research/agents/dashboard.html`.
+## The demos at a glance
 
-## Repo
-| Folder | What |
-|---|---|
-| `demo1/` | Rules extractor: pulls a contract's notice, pricing and fee rules into a citable rule card |
-| `demo2/` | Change classifier: clarification or change, which notice rule, and the deadline (`deadlines.py`) |
-| `demo3/` | Role agents on priced change proposals, the computed checks (`rules.py`), the PDF reader (`extract.py`), evaluation, and `serve_local.py` |
-| `demo4/` | Schedule and delay data: cases with time, the June 2020 schedule, contract terms answer key |
-| `app/`, `assets/` | The product. `platform.js` (sample/live mode, seeding), `views-platform.js` (the screens), `rules.js` (who sees what and what moves a change, the same rules as the database), `demo-db.js` (in-browser stand-in for the database), `checks.js`, `contract.js`, `schedule.js`, `delay.js` (the computed checks), `app.js` (quick check and routing), `views-time.js` (schedule and delay), `guide.js` (sign-in page with role selection and the guide panel; each step ticks off from the project's data, not from clicks), `views-runs.js` (07 Agent runs: the real-data evaluation). `app/samples/` holds synthetic sample PDFs |
-| `record/` | The synthetic project record (`bundle.json`, `docs/`) and, in `record/platform/`, the synthetic companies, contracts, schedule of values, schedule versions and sub requests, with an answer key written by a separate helper that never saw the code |
-| `data/real/` | Real public construction records (67 PDFs with checksums), the 173 extracted RFIs with official answers, document pieces, and the evaluation results |
-| `supabase/` | `migrations/0003_platform.sql` (the whole database, with row-level security) and `tests/` |
-| `api/config.js` | Gives the site the public Supabase URL and anon key. The service key is never used in the site |
-| `index.html`, `research/`, `thesis/`, `demos/`, `demo1/`–`demo3/`, `log/`, `sources/` | Site pages |
-| `tools/` | Tests (below), sample PDF generator |
-| `docs/` | Class feedback, Demo 4 spec |
-| `.github/workflows/` | Free runs on GitHub's machines: demo runs on local models, the PDF reader test, the record drafter test |
+| Demo | Date | Question it tested | Data | Model | Result | Page |
+|---|---|---|---|---|---|---|
+| 1 · Rules extractor | Oct 15 | Can a contract's pricing and notice rules be pulled out in a checkable, cited form? Target 85% | Synthetic GC/CM contract modeled on Webster; 132-rule answer key | Claude (API) | **94.4%** of core rules (117 of 124), every quote real. Met | [/demo1/](https://info492-team6.vercel.app/demo1/) |
+| 2 · Change classifier | Oct 22 | Is a document a clarification or a change, which notice rule applies, and by when? Target 85% | 60 synthetic documents, two sets (one written independently by a teammate) | Claude (API) | **30 of 30** on both sets, right notice rule; dates right 30/30 when code counts the days, 29/30 when the agent does. Met | [/demo2/](https://info492-team6.vercel.app/demo2/) |
+| 3 · Role agents | Nov 13 | Can agents at each handoff catch seeded pricing and notice violations at submission? Target 80%, ≤1 false flag per 4 correct | 36 synthetic change proposals, 33 seeded issues | llama3.1:8b, qwen2.5:7b (free, local) | Agents **22 of 33** (llama) and 16 of 33 (qwen), and flagged clean proposals. Code-only checks 23 of 33, no false alarms. Not met | [/demo3/](https://info492-team6.vercel.app/demo3/) |
+| 4 · One record + real RFIs | Nov 20 | A shared record from sub to owner; can an agent draft RFI answers grounded in real project documents? | 173 **real** RFIs with official answers from 6 public projects; synthetic sample project for the platform | gemma4:12b, qwen3.5:9b, llama3.1:8b | On 55 RFIs all three finished: quotes real 90% / 86% / 73%; no model beat always answering "no" on yes/no (73%) | [/research/demo4/](https://info492-team6.vercel.app/research/demo4/) |
+| 5 · One model, new data | Dec | Does the model we chose for trust (gemma4:12b) hold up on real RFIs it has never seen, and on every other AI step? | Real RFIs from 9 more public projects; Demo 3–4 synthetic tests re-run | gemma4:12b | See [Demo 5](#demo-5-one-model-gemma412b-tested-on-new-real-rfis) | [/research/demo5/](https://info492-team6.vercel.app/research/demo5/) |
 
-## Demo 4: real industry data
-The agentic system is evaluated on **173 real RFIs** from six public construction projects (State of Maine, Illinois Capital Development Board, Roosevelt Island Operating Corporation), each with the official answer the agency published. An RFI responder searches the project's own contract and spec documents, drafts a response and quotes its sources; code scores it against the official answers. Results: the app's **07 Agent runs** tab and `data/real/results/summary.json`. Sources, checksums, extraction and known gaps: [`data/real/README.md`](data/real/README.md). Personas and stakeholder feedback rounds: `/research/personas/` and `/research/feedback/`.
+Each demo's folder has its own README with targets set before running, data notes and limits.
+
+## Demo 1: Rules extractor
+`demo1/`. Reads a synthetic GC/CM agreement and lists every pricing and notice rule with an exact quote, scored against a 132-rule answer key. Result: 94.4% of core rules, 100% of quotes found word for word. Main gap: a rule that points to another section ("notice under 6.2(a)") didn't inherit that section's deadline, which Demo 2 tested. Details: [`demo1/README.md`](demo1/README.md).
+
+## Demo 2: Change classifier
+`demo2/`. For 60 documents a GC receives, decides clarification vs. possible change, cites the notice rule and gives the deadline. The model picks the rule; code (`deadlines.py`) counts the days. Set B was written by Yousuf Shaik independently of the classifier. Details: [`demo2/README.md`](demo2/README.md).
+
+## Demo 3: Role agents on priced change proposals
+`demo3/`. Four agents (sub, GC/CM, architect, owner's PM) each review a priced change proposal from their own seat, quote the clause, and hand off a JSON envelope. Moved to free local models after a CM told us firms won't send contracts to cloud AI. The agents missed the target and over-flagged; plain arithmetic moved into code (`rules.py`) did better, and the same small model read 121 of 121 fields right when asked only to copy numbers off a PDF (`extract.py`). That led to the product's rule: the model reads, code checks, a person confirms. Details: [`demo3/README.md`](demo3/README.md).
+
+## Demo 4: One record, sub to owner, and real RFIs
+The product at [`/app/`](https://info492-team6.vercel.app/app/): landing page, sign-in with role selection, a Home for each role, change threads (sub request → GC/CM proposal → architect → owner), the project record, contracts you can read in full, schedule and delay, activity log. Visibility follows the contract chain. The delay check inserts a change into the latest schedule update, reruns the critical path and prices only the days the finish date moves, at the contract's daily rate (`demo4/`, `assets/delay.js`).
+
+The agent was evaluated on **173 real RFIs** from six public projects (State of Maine, Illinois Capital Development Board, Roosevelt Island Operating Corporation), each with the answer the agency published. Results: [RFI Lab](#the-rfi-lab-agent-runs) and `data/real/results/summary.json`. Everything for Demo 4: [/research/demo4/](https://info492-team6.vercel.app/research/demo4/).
+
+## Demo 5: One model (gemma4:12b), tested on new real RFIs
+**Why gemma4:12b.** In Demo 4 it had the most trustworthy drafts: 90% of its quotes were found word for word and 92% of its answers were fully backed by their quotes, and it handed the question to a person in 67% of the cases where the real answer needed new information (llama3.1:8b: 33%). The trade-off: it cites less often and is the slowest.
+
+**The test.** Same prompt, search and scoring as Demo 4, on real RFIs it had never seen, from nine more public projects (State of Maine BGS #3637, #3388, #2442; McHenry County College #24-032, #24-013; Illinois CDB Stevenson Yard, Illinois Beach, Elgin power plant, NIU boilers). Every other AI step in the product (PDF reader, contract term reader, delay drafter, record drafter) was re-run on gemma4:12b against the Demo 3–4 answer keys.
+
+**Results:** [/research/demo5/](https://info492-team6.vercel.app/research/demo5/), `data/real/set2/results/summary.json`, and the RFI Lab's Demo 5 tab.
 
 | Step | Command |
 |---|---|
-| Download the public records | `python3 tools/real/fetch.py` (or Actions → “Fetch public records”) |
-| Extract RFIs, answers and document pieces | `python3 tools/real/extract.py` |
-| Run a model (Ollama running locally) | `python3 tools/real/rfi_eval.py --model qwen3.5:9b` |
-| Score | `python3 tools/real/score.py` |
-| All models on GitHub's free machines | Actions → “Real RFI evaluation” |
+| Download the new public records | `python3 tools/real/fetch.py 2` (or Actions → "Fetch public records", set 2) |
+| Extract RFIs, answers and document pieces | `python3 tools/real/extract_set2.py` |
+| Run gemma4:12b | `REAL_BASE=data/real/set2 python3 tools/real/rfi_eval.py --model gemma4:12b` |
+| Score | `REAL_BASE=data/real/set2 python3 tools/real/score.py` |
+| On GitHub's free machines | Actions → "Real RFI evaluation", base `data/real/set2`, models `["gemma4:12b"]` |
 
-Dependencies: `requirements.txt` (plus pdftotext, Node.js and Ollama).
+## The RFI Lab (Agent runs)
+Our RFI Lab is the app's **07 Agent runs** page: [/app/#runs](https://info492-team6.vercel.app/app/#runs) (Demo 5) and [/app/#runs-4](https://info492-team6.vercel.app/app/#runs-4) (Demo 4). It shows:
+- the scores against a no-AI baseline (always answering "no", or the top search result),
+- every RFI side by side: the contractor's question, the agency's official answer, and the agent's draft with its quotes marked green (found word for word in the documents) or red (not found).
 
-## Run it locally
+How it works: `tools/real/rfi_eval.py` searches the project's own contract and spec documents (keyword search plus the qwen3-embedding:0.6b model, fused by rank, 6 excerpts), asks the model for JSON (decision, answer, quotes, needs a person, route), and saves what it was shown. `tools/real/score.py` checks every quote word for word, flags made-up excerpt ids, and compares the draft with the official answer. Sources and extraction notes: [`data/real/README.md`](data/real/README.md).
+
+## Hosted systems: what runs where
+Nothing runs continuously on a cloud server, and no AI runs in the cloud.
+
+| System | Where | Runs | Notes |
+|---|---|---|---|
+| Website and product (static pages) | Vercel, from `main` | Always on | Deploys on every push. Online, the AI parts show **saved runs**; nothing is sent to an AI provider |
+| Database for real projects | Supabase (free tier) | Always on | `supabase/migrations/0003_platform.sql`, row-level security. The site only gets the public anon key (`api/config.js`); the service key is never used |
+| Model runs and tests | GitHub Actions (free runners: 4 CPUs, 16 GB, no GPU) | On demand only | `.github/workflows/`: real RFI evaluation, scoring, fetch, PDF reader, contract and delay tests, record drafter. Each run commits its results |
+| Live AI on a laptop | `demo3/serve_local.py` with Ollama | When someone runs it | Runs the AI steps on your own machine (default model gemma4:12b). Tested on a MacBook Pro M2, 16 GB |
+
+## Code
+| Folder | What |
+|---|---|
+| `demo1/` – `demo3/` | Each demo's code, data, prompts, results and tests |
+| `demo4/` | Contract term reader, delay (fragnet) drafter, schedule data, answer keys, and their tests |
+| `app/`, `assets/` | The product. `platform.js` (sample/live mode), `views-platform.js` (screens), `rules.js` (who sees what), `demo-db.js` (in-browser database stand-in), `checks.js`, `contract.js`, `schedule.js`, `delay.js` (computed checks), `app.js` (routing, quick check), `views-time.js` (schedule and delay), `guide.js` (sign-in with role selection, guide panel), `views-runs.js` (RFI Lab) |
+| `record/` | The synthetic project record and the record drafter (`draft.py`, `draft_test.py`) |
+| `tools/real/` | Real-data pipeline: `fetch.py`, `extract.py` (Demo 4), `extract_set2.py` (Demo 5), `rfi_eval.py`, `score.py` |
+| `tools/` | Tests and page builders (`build_research_pages.py` builds `/research/personas/`, `/feedback/`, `/demo4/`, `/demo5/`) |
+| `supabase/` | Database migration and tests |
+| `index.html`, `research/`, `thesis/`, `demos/`, `demo1/`–`demo3/`, `log/`, `sources/` | Site pages |
+
+## Data
+| Data | Real or synthetic | Where |
+|---|---|---|
+| Demo 4 RFIs: 173 RFIs with official answers, 6 projects, 67 source PDFs with SHA-256 checksums | **Real**, public records | `data/real/` (`sources.json`, `manifest.json`, `rfis.json`, `docs/`, `results/`) |
+| Demo 5 RFIs: 9 more projects, 24 source files with checksums | **Real**, public records | `data/real/set2/`, `data/real/sources_set2.json`, `data/real/manifest_set2.json` |
+| Contracts, change proposals, schedule, sample PDFs, the sample project | Synthetic, written by the team with AI assistance, modeled on public audit findings; PDFs stamped "SYNTHETIC" | `demo1/data`, `demo2/data`, `demo3/data`, `demo4/data`, `record/`, `app/samples/` |
+
+## Prompts
+| Step | Prompt |
+|---|---|
+| Demo 1 rules extractor | `demo1/prompts/extract_system.txt`, `extract_user.txt` |
+| Demo 2 change classifier | `demo2/prompts/classify_system.txt`, `classify_user.txt` |
+| Demo 3 role agents | `demo3/prompts/shared_system.txt`, `role_sub.txt`, `role_gc.txt`, `role_architect.txt`, `role_owner.txt`, `user.txt` |
+| RFI responder (Demos 4–5) | `SYSTEM` in `tools/real/rfi_eval.py`; also saved inside every results file (`system_prompt`) |
+| PDF reader, contract reader, delay drafter, record drafter | In `demo3/extract.py`, `demo4/contract_extract.py`, `demo4/fragnet_draft.py`, `record/draft.py` |
+
+## Dependencies
+- Python 3.11+: `pip install -r requirements.txt` (pdfplumber, playwright, reportlab); each demo also has its own `requirements.txt`.
+- `pdftotext` (poppler-utils), Node.js 18+ for the browser-logic tests.
+- [Ollama](https://ollama.com) for free local models: `ollama pull gemma4:12b` and `ollama pull qwen3-embedding:0.6b`. Demos 1–2 used the Claude API (cached responses are committed, so reruns cost nothing).
+- No API key is needed for anything from Demo 3 on.
+
+## Interviews
+Summaries of every stakeholder round, by role only: [`docs/interviews.md`](docs/interviews.md). Round by round, with what we changed: [/research/feedback/](https://info492-team6.vercel.app/research/feedback/). Full recordings and transcripts stay with the team.
+
+## Run it
 ```bash
-python3 demo3/serve_local.py          # site at http://localhost:8000/ (live AI if Ollama is running)
+ollama pull gemma4:12b
+python3 demo3/serve_local.py          # site at http://localhost:8000/ with live AI on your machine
 ```
-PDF reading and live AI drafts need a free local model: `ollama pull llama3.1:8b` (see `demo3/LOCAL_MODEL.md`). Online, the site uses saved runs. No API key is used anywhere.
+Without Ollama, open the live site; it uses saved runs.
 
 ## Tests
 ```bash
@@ -62,21 +126,24 @@ node tools/schedule_test.js           # schedule import and CPM, 143 checks
 node tools/delay_test.js              # delay analysis vs answer key, 20 change orders
 node tools/tia_crosscheck.js          # time impact analysis cross-check, 57 checks
 node tools/rules_test.js              # who sees what, in the browser stand-in, 27 checks
-node tools/platform_test.js           # flow-down gaps, cost per day, roll-ups, visibility vs the helper's answer key, 107 checks
+node tools/platform_test.js           # flow-down gaps, cost per day, roll-ups, visibility, 107 checks
 bash tools/db_test.sh                 # the same visibility scenario on a real Postgres with the migration
 python3 tools/guide_test.py           # all four sample guides end to end, in Chrome (serve the site on :8765 first)
-python3 tools/home_test.py            # each role's Home: numbers match what it may see, no leaks, empty project
-python3 tools/nav_audit.py            # navigation audit: every page and link, every app screen for all four parties, every control (~40 min)
-node tools/extract_score.js           # PDF reader on the sample PDFs (needs Ollama)
+python3 tools/home_test.py            # each role's Home: numbers match what it may see, no leaks
+python3 tools/nav_audit.py            # every page, link and app screen for all four parties (~40 min)
 ```
 
 ## Database (Supabase)
-Run `supabase/migrations/0003_platform.sql` once in the Supabase SQL Editor. It is a fresh start: it drops the tables from earlier versions and creates everything, so it is safe to re-run. Earlier migrations (0001, 0002) are in git history only.
+Run `supabase/migrations/0003_platform.sql` once in the Supabase SQL Editor. It drops the tables from earlier versions and creates everything, so it is safe to re-run.
 
-## Not built yet
-- Real email and reminders (the app shows in-app alerts today).
-- Text-message check on the field link.
-- A long-term way to give users AI online. Today: saved runs online (`record/results/draft_llama3.1_8b.json`), live AI on a laptop running Ollama.
+## Not built
+- Real email and text alerts (the app shows in-app alerts).
 - Procore and Newforma connections (stubs only).
+- AI that runs online for every user. Today: saved runs online, live AI on a laptop with Ollama.
 
-All contracts, change proposals and sample PDFs are synthetic, written by the team with AI assistance and modeled on public audit findings.
+## Contribution statements
+`[student name], [section], [contribution]`
+
+- Sriharshith Paruchuri, INFO 492 C, built and deployed ClauseStream (landing page, role sign-in, role dashboards, shared change record, contract reader, RFI Lab) and the real-data evaluation for Demos 4 and 5 (public record download, RFI extraction, model runs on GitHub, code scoring).
+- Nithika Yechuri, INFO 492 C, *to be completed by Nithika*
+- Yousuf Shaik, INFO 492 C, *to be completed by Yousuf*

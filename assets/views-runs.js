@@ -5,6 +5,10 @@
   var A = window.CSApp, esc = A.esc, app = A.app;
   var V = window.CSViews = window.CSViews || {};
   var J = {}, sel = { project: null, model: null };
+  // Two sets: Demo 4 (3 models, 6 projects) and Demo 5 (gemma4:12b only, 9 more projects). #runs and #runs-5.
+  var SETS = { '4': { base: '/data/real', label: 'Demo 4: three models, 6 projects' }, '5': { base: '/data/real/set2', label: 'Demo 5: gemma4:12b, 9 new projects' } };
+  var SET = '5';
+  function B() { return SETS[SET].base; }
   function get(u) { if (!J[u]) J[u] = fetch(u).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }); return J[u]; }
   function norm(s) { return ((s || '').toLowerCase().match(/[a-z0-9]+/g) || []).join(' '); }
   function pct(x) { return x == null ? '—' : Math.round(x * 100) + '%'; }
@@ -21,9 +25,11 @@
     ['median_seconds_per_rfi', 'Median seconds per RFI', 'On GitHub’s free machines (4 CPU cores, no GPU). A laptop with Apple silicon is several times faster.', function (s) { return s.median_seconds_per_rfi == null ? '—' : Math.round(s.median_seconds_per_rfi) + ' s'; }, function () { return '—'; }]
   ];
 
-  V.runs = function () {
+  V.runs = function (set) {
+    var want = set || (/runs-?4/.test(location.hash) ? '4' : '5');
+    if (want !== SET) { SET = want; sel = { project: null, model: null }; }
     app.innerHTML = '<div class="wrap"><div class="ph1"><div><span class="eyebrow">07 Agent runs</span><h1 style="margin-top:8px">Agent runs on real RFIs</h1></div></div><p class="fine">Loading the results…</p></div>';
-    Promise.all([get('/data/real/rfis.json'), get('/data/real/results/summary.json').catch(function () { return null; })]).then(function (r) { draw(r[0], r[1]); })
+    Promise.all([get(B() + '/rfis.json'), get(B() + '/results/summary.json').catch(function () { return null; })]).then(function (r) { draw(r[0], r[1]); })
       .catch(function (e) { app.querySelector('.fine').textContent = 'Could not load the results: ' + e.message; });
   };
 
@@ -32,7 +38,9 @@
     if (!sel.project) sel.project = R.projects[0].project;
     if (!sel.model) sel.model = models[models.length - 1] || null;
     var srcs = R.projects.map(function (p) { return '<li><b>' + esc(p.name) + '</b> · ' + p.rfis + ' RFIs</li>'; }).join('');
-    var head = '<p class="lede gs-lede">An agent answers contractors’ RFIs the way the owner or design team would: it searches the project’s own contract and spec documents, drafts a response, and quotes the excerpts it relied on. Code then checks it against the answers the agencies actually published.</p>' +
+    var sw = '<div class="tabs-row" role="tablist" style="margin:14px 0 4px">' + Object.keys(SETS).sort().reverse().map(function (k) { return '<button type="button" class="tabbtn" role="tab" data-rset="' + k + '" aria-selected="' + (k === SET) + '">' + esc(SETS[k].label) + '</button>'; }).join('') + '</div>' +
+      (SET === '5' ? '<p class="fine" style="margin:0 0 6px">Demo 5 settles on one model, gemma4:12b, chosen from the Demo 4 comparison, and tests it on new real RFIs it has never seen. <a class="link" href="/research/demo5/">Why gemma4, and what changed</a></p>' : '');
+    var head = sw + '<p class="lede gs-lede">An agent answers contractors’ RFIs the way the owner or design team would: it searches the project’s own contract and spec documents, drafts a response, and quotes the excerpts it relied on. Code then checks it against the answers the agencies actually published.</p>' +
       '<div class="cols" style="--cols: minmax(0,1.2fr) minmax(0,1fr)"><div class="card sec"><div class="sec-h"><h3>The data: real public records</h3><span class="tagr ok">real</span></div>' +
       '<p style="margin:0 0 8px">' + (S ? S.rfis_available : R.rfis.length) + ' RFIs with their official published answers, from ' + R.projects.length + ' public projects. Public agencies must disclose these records; our owner’s-rep stakeholder pointed us to them.</p><ul class="plain" style="margin:0">' + srcs + '</ul>' +
       '<p class="fine" style="margin:10px 0 0">The source PDFs, their download dates and checksums, and the extracted RFIs are in the repository (<a class="link" href="https://github.com/sripar2005/info492-team6/tree/main/data/real" target="_blank" rel="noopener">data/real</a>). Nothing is edited by hand.</p></div>' +
@@ -59,13 +67,14 @@
     app.innerHTML = '<div class="wrap"><div class="ph1"><div><span class="eyebrow">07 Agent runs</span><h1 style="margin-top:8px">Agent runs on real RFIs</h1></div></div>' + head + board +
       '<h2 class="gs-h">Each RFI, side by side</h2><p class="fine gs-sub">The contractor’s question, the official answer, and the agent’s draft. Green citations were found word for word; red ones were not.</p>' + (models.length ? picker : '<p class="fine">Available once the models finish.</p>') +
       '<h2 class="gs-h">What this page doesn’t cover</h2><p class="fine gs-sub">Everything above is real: public RFIs and the answers the agencies published. The rest of the product, the sample project with its contracts, changes and schedule, is synthetic, written for this research with AI assistance. Those parts are tested against answer keys, not real projects: the platform’s checks (107 of 107 right), the delay analysis (20 change orders) and the <a class="link" href="/demo3/">Demo 3 evaluation</a>. <a class="link" href="/research/demo4/#results">All Demo 4 results</a></p></div>';
+    app.querySelectorAll('[data-rset]').forEach(function (b) { b.onclick = function () { history.replaceState(null, '', '#runs' + (b.dataset.rset === '4' ? '-4' : '')); V.runs(b.dataset.rset); }; });
     var rp = document.getElementById('rproj'), rm = document.getElementById('rmodel');
     if (rp) { rp.onchange = function () { sel.project = rp.value; list(R); }; rm.onchange = function () { sel.model = rm.value; list(R); }; list(R); }
   }
 
   function list(R) {
     var el = document.getElementById('rlist'); el.innerHTML = '<p class="fine">Loading…</p>';
-    Promise.all([get('/data/real/results/' + slug(sel.model) + '/' + sel.project + '.json'), get('/data/real/docs/' + sel.project + '.json')]).then(function (r) {
+    Promise.all([get(B() + '/results/' + slug(sel.model) + '/' + sel.project + '.json'), get(B() + '/docs/' + sel.project + '.json')]).then(function (r) {
       var run = r[0], pieces = {}; r[1].pieces.forEach(function (p) { pieces[p.id] = p; });
       el.innerHTML = run.rows.map(function (row) {
         var o = row.output || {}, cits = Array.isArray(o.citations) ? o.citations : [];
