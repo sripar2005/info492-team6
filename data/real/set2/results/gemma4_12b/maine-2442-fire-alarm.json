@@ -1,0 +1,203 @@
+{
+ "model": "gemma4:12b",
+ "project": "maine-2442-fire-alarm",
+ "search": "hybrid",
+ "embed_model": "qwen3-embedding:0.6b",
+ "k": 6,
+ "system_prompt": "You answer contractors' requests for information (RFIs) on a public construction project, for the owner and design team.\nUse ONLY the document excerpts provided. Each excerpt has an id.\nReturn JSON only, with these keys:\n  \"decision\": \"yes\" if the answer to the question is yes/confirmed, \"no\" if it is no/not required/not allowed, otherwise \"other\".\n  \"answer\": a short, direct response (1-3 sentences) as the owner or design team would write it.\n  \"citations\": a list of {\"piece\": \"<excerpt id>\", \"quote\": \"<4 to 30 words copied exactly from that excerpt>\"} that support the answer. Empty if nothing in the excerpts applies.\n  \"needs_person\": true if the excerpts don't settle it and the architect, engineer or owner must decide or supply new information.\n  \"route\": \"architect/engineer\" for design and technical questions, \"owner\" for contract, bidding, schedule and commercial questions.\nNever cite an id that was not provided. Never invent section numbers.",
+ "ran": "2026-12-04T03:42:20Z",
+ "complete": true,
+ "rows": [
+  {
+   "id": "maine-2442-fire-alarm:2442_Addendum2:1",
+   "question": "Is a bid security required on this project? On page 5 of the Project Manual, item 3 is written \"3. Bid security is not required on this project.\" However, on page 11, line 5 reads \"5. Bid security is required on this project.\"",
+   "official_answer": "bid performance bond is required if the contract amount is more than $125,000.",
+   "discipline": null,
+   "retrieved": [
+    "aa35d61da6",
+    "0a04d041f1",
+    "5eb53702c1",
+    "e0a27c2c45",
+    "5a14806687",
+    "ce7375b954"
+   ],
+   "prompt_sha": "bdcd7a5e6ac6",
+   "output": {
+    "decision": "other",
+    "answer": "The project documents contain conflicting information regarding bid security, with one section stating it is not required and another stating it is required. Please clarify which requirement takes precedence for this project.",
+    "citations": [
+     {
+      "piece": "0a04d041f1",
+      "quote": "3. Bid security is not required on this project."
+     },
+     {
+      "piece": "aa35d61da6",
+      "quote": "5. Bid security is required on this project."
+     }
+    ],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 203.5,
+   "eval_count": 156,
+   "prompt_eval_count": 2497
+  },
+  {
+   "id": "maine-2442-fire-alarm:2442_Addendum2:2",
+   "question": "Is this a Prevailing Wage project?",
+   "official_answer": "yes. Contractor is required to submit Wage Determination Schedule as required by current wage rates required by the Maine Department of Labor.",
+   "discipline": null,
+   "retrieved": [
+    "a79102d189",
+    "90717e8c5f",
+    "75b516d5bb",
+    "24901b1f62",
+    "f4f502f5b5",
+    "a9ade9508c"
+   ],
+   "prompt_sha": "f920d3cb4867",
+   "output": {
+    "decision": "yes",
+    "answer": "Yes, this project requires compliance with a wage determination schedule. Contractors must conform to the wage determination schedule for this project and obtain current wage rates from the Maine Department of Labor.",
+    "citations": [
+     {
+      "piece": "a79102d189",
+      "quote": "Conform to the wage determination schedule for this project."
+     },
+     {
+      "piece": "f4f502f5b5",
+      "quote": "This Section includes the wage determination requirements for Contractors as issued by the State of Maine Department of Labor"
+     }
+    ],
+    "needs_person": false,
+    "route": "owner"
+   },
+   "seconds": 95.6,
+   "eval_count": 168,
+   "prompt_eval_count": 1156
+  },
+  {
+   "id": "maine-2442-fire-alarm:2442_Addendum2:3",
+   "question": "On page 106 of the Project Manual, it states, in part \"The system shall be fully integrated with the existing Honeywell EBI facility management system in use throughout the State of Maine Capital complex.\" What is required for this integration? Is an industry-standard telephone (POTS line) dual dialer acceptable? An Ethernet communicator?",
+   "official_answer": "Full integration for alarming to the Building Control Center, Honeywell EBI Life Safety, this will include at a minimum 5-star graphics showing device locations. This is Honeywell Proprietary.",
+   "discipline": null,
+   "retrieved": [
+    "30b26b6dc6",
+    "5a14806687",
+    "34857bb5e2",
+    "5a14806687",
+    "4057ee823f",
+    "f4f502f5b5"
+   ],
+   "prompt_sha": "731ee509a066",
+   "output": {
+    "decision": "other",
+    "answer": "The specifications require that all components must be compatible with and operate as an extension of the Honeywell EBI facility management network. Specific hardware requirements for the communicator (e.g., POTS vs. Ethernet) are not explicitly defined in the provided excerpts.",
+    "citations": [
+     {
+      "piece": "30b26b6dc6",
+      "quote": "Components must be compatible with, and operate as extension of, Honeywell\u2019s EBI facility management network."
+     }
+    ],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 162.5,
+   "eval_count": 145,
+   "prompt_eval_count": 2101
+  },
+  {
+   "id": "maine-2442-fire-alarm:2442_Addendum2:4",
+   "question": "On page 107 of the Project Manual, it is specified to \"provide products by the following: 1. Honeywell International XLS Series.\" This series has been end-of-life since July 2015. Is another Honeywell brand, or other brand of addressable fire alarm equipment acceptable for this project?",
+   "official_answer": "XLS Series is still available, reach out to Honeywell.",
+   "discipline": null,
+   "retrieved": [
+    "4057ee823f",
+    "5a14806687",
+    "30b26b6dc6",
+    "34857bb5e2",
+    "7ba881c5a1",
+    "6866aca9d9"
+   ],
+   "prompt_sha": "588b862266aa",
+   "output": {
+    "decision": "other",
+    "answer": "While the specifications list the Honeywell XLS Series, the project requires a new addressable system that is fully compatible with and operates as an extension of the existing Honeywell EBI facility management network. Please submit a request for an approved alternative if the XLS Series is unavailable.",
+    "citations": [
+     {
+      "piece": "4057ee823f",
+      "quote": "provide products by the following: 1. Honeywell International XLS Series."
+     },
+     {
+      "piece": "30b26b6dc6",
+      "quote": "Components must be compatible with, and operate as extension of, Honeywell\u2019s EBI facility management network."
+     },
+     {
+      "piece": "5a14806687",
+      "quote": "fully compatible with the existing Honeywell EBI building management system."
+     }
+    ],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 172.8,
+   "eval_count": 230,
+   "prompt_eval_count": 2051
+  },
+  {
+   "id": "maine-2442-fire-alarm:2442_Addendum2:5",
+   "question": "Page 108 of the project manual states \"3) Record events by system printer.\" Is a system printer required?",
+   "official_answer": "No",
+   "discipline": null,
+   "retrieved": [
+    "60282a8cb6",
+    "d8d504ac86",
+    "4057ee823f",
+    "5a14806687",
+    "b9b490342a",
+    "f4f502f5b5"
+   ],
+   "prompt_sha": "082ac072125d",
+   "output": {
+    "decision": "yes",
+    "answer": "The Fire-Alarm Control Unit (FACU) must include a real-time clock for time annotation of events on the event recorder and printer.",
+    "citations": [
+     {
+      "piece": "4057ee823f",
+      "quote": "Include real-time clock for time annotation of events on event recorder and printer."
+     }
+    ],
+    "needs_person": false,
+    "route": "architect/engineer"
+   },
+   "seconds": 130.5,
+   "eval_count": 119,
+   "prompt_eval_count": 1824
+  },
+  {
+   "id": "maine-2442-fire-alarm:2442_Addendum2:6",
+   "question": "The bulk of the automatic initiation devices called for on the prints are heat detectors. Heat detectors are property protection devices, not life safety devices and are typically used where the installation environment is not suitable for smoke detectors (unheated spaces, chronically dusty or dirty areas, areas where welding takes place, etc.) Is it the intent to continue with the us of heat detectors even in spaces suitable for smoke detectors, such as offices restrooms, storage spaces, etc.?",
+   "official_answer": "Follow design specifications",
+   "discipline": null,
+   "retrieved": [
+    "8cf1413e10",
+    "5ec6d6882f",
+    "a1d7aea8c1",
+    "cafb6b7424",
+    "f4f502f5b5",
+    "6866aca9d9"
+   ],
+   "prompt_sha": "269333a298a2",
+   "output": {
+    "decision": "other",
+    "answer": "The provided specifications do not explicitly state whether heat detectors should be used in all areas or if smoke detectors should be substituted in suitable environments like offices and restrooms. Please refer to the project prints for the specific device schedule and locations.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 173.0,
+   "eval_count": 88,
+   "prompt_eval_count": 2387
+  }
+ ]
+}

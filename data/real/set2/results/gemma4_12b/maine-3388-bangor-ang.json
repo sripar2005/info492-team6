@@ -1,0 +1,348 @@
+{
+ "model": "gemma4:12b",
+ "project": "maine-3388-bangor-ang",
+ "search": "hybrid",
+ "embed_model": "qwen3-embedding:0.6b",
+ "k": 6,
+ "system_prompt": "You answer contractors' requests for information (RFIs) on a public construction project, for the owner and design team.\nUse ONLY the document excerpts provided. Each excerpt has an id.\nReturn JSON only, with these keys:\n  \"decision\": \"yes\" if the answer to the question is yes/confirmed, \"no\" if it is no/not required/not allowed, otherwise \"other\".\n  \"answer\": a short, direct response (1-3 sentences) as the owner or design team would write it.\n  \"citations\": a list of {\"piece\": \"<excerpt id>\", \"quote\": \"<4 to 30 words copied exactly from that excerpt>\"} that support the answer. Empty if nothing in the excerpts applies.\n  \"needs_person\": true if the excerpts don't settle it and the architect, engineer or owner must decide or supply new information.\n  \"route\": \"architect/engineer\" for design and technical questions, \"owner\" for contract, bidding, schedule and commercial questions.\nNever cite an id that was not provided. Never invent section numbers.",
+ "ran": "2026-12-04T04:08:33Z",
+ "complete": true,
+ "rows": [
+  {
+   "id": "maine-3388-bangor-ang:3388_Addendum_1_DVEM:2",
+   "question": "Provide HAZ-MAT report of existing exterior sealants that are scheduled to be removed under this contract.",
+   "official_answer": "The building was built in 1999 therefore the sealant should not contain any hazardous materials/no known hazardous materials were used per Mr. McCarthy (Base Environmental Program Manager)",
+   "discipline": null,
+   "retrieved": [
+    "199d18ab92",
+    "cb0664689f",
+    "a3f4741fb6",
+    "5aa5cc6c44",
+    "788c04d15c",
+    "d97383a431"
+   ],
+   "prompt_sha": "9ec1255b6133",
+   "output": {
+    "decision": "other",
+    "answer": "The provided project documents do not contain a HAZ-MAT report for the existing exterior sealants. Please refer to the project's environmental health and safety requirements or contact the project manager for this specific documentation.",
+    "citations": [],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 172.4,
+   "eval_count": 82,
+   "prompt_eval_count": 1410
+  },
+  {
+   "id": "maine-3388-bangor-ang:3388_Addendum_1_DVEM:3",
+   "question": "Identify locations of all horizontal control joints.",
+   "official_answer": "Review drawing A401 Exterior Elevations paying attention to A1- Southwest Elevation, A-2 Southeast Elevation and A-4 Control Joint Elevation, as well as A402 Exterior Elevations paying attention to A-1 Northwest Elevation and A-2 Northeast Elevation that was provided with the project bid package.",
+   "discipline": null,
+   "retrieved": [
+    "33ff883a31",
+    "454b26afd0",
+    "0c4e56f769",
+    "3bb0c6ccf3",
+    "be329ec081",
+    "f93c59b2f0"
+   ],
+   "prompt_sha": "26feba9f9d77",
+   "output": {
+    "decision": "yes",
+    "answer": "Horizontal, pressure-relieving joints are to be located beneath shelf angles supporting masonry.",
+    "citations": [
+     {
+      "piece": "454b26afd0",
+      "quote": "Locate horizontal, pressure-relieving joints beneath shelf angles supporting masonry."
+     }
+    ],
+    "needs_person": false,
+    "route": "architect/engineer"
+   },
+   "seconds": 248.6,
+   "eval_count": 105,
+   "prompt_eval_count": 2149
+  },
+  {
+   "id": "maine-3388-bangor-ang:3388_Addendum_1_DVEM:4",
+   "question": "Will compressive strength tests of mortar be required daily while masonry pointing/repairs are being performed?",
+   "official_answer": "Per the specs: 042000 section 3.11 paragraph C and D Mortar and Grout testing shall be for each mix provided according to ASTM C780 for Mortar and ASTM C1019 for Grout mixes.",
+   "discipline": null,
+   "retrieved": [
+    "7504edd596",
+    "bdc9e9a45d",
+    "e76a4451af",
+    "1798f40ba9",
+    "b39cdbdc08",
+    "ba455e54a3"
+   ],
+   "prompt_sha": "047ed56f81ed",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents specify that mortar mixes must be tested for compressive strength as part of the property specification, but they do not explicitly state that these tests must be performed on a daily basis during pointing and repairs.",
+    "citations": [
+     {
+      "piece": "bdc9e9a45d",
+      "quote": "Include test reports for mortar mixes required to comply with property specification. Test according to ASTM C109/C109M for compressive strength"
+     },
+     {
+      "piece": "e76a4451af",
+      "quote": "Mortar Test (Property Specification): For each mix provided, according to ASTM C780. Test mortar for compressive strength."
+     }
+    ],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 227.0,
+   "eval_count": 200,
+   "prompt_eval_count": 1724
+  },
+  {
+   "id": "maine-3388-bangor-ang:3388_Addendum_1_DVEM:5",
+   "question": "What is the dimension around window perimeters to perform the repairs of deteriorated mortar joints per note 3 of the \u201cBase Bid Key Notes\u201d.",
+   "official_answer": "See drawing A905 Window types and details for dimensions. Calculations below apply to Base Bid \u2013 Key Note 3 windows only contractor to field verify all measurements. Number of windows (Key Note 3): Type F = 7, Type F1 = 1, Type B = 3. Calculations: Type F: (41\u2019-4\u201d)x7=289\u2019-4\u201d | Type F1: (41\u2019-4\u201d)x1=41\u2019-4\u201d | Type B: (24\u2019-5 1/3\u201d)x3=73\u2019-4\u201d Total Perimeter (Key Note 3): 404 Linear Feet",
+   "discipline": null,
+   "retrieved": [
+    "4bb4ba4ae4",
+    "be329ec081",
+    "ba455e54a3",
+    "de2490e274",
+    "d4aa5aab7c",
+    "e5aa9588a6"
+   ],
+   "prompt_sha": "7dcf3c7ea727",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not specify the exact dimensions for the window perimeters. The scope of work requires repairing deteriorated mortar joints around window headers and sills as shown on drawings A401 and A402.",
+    "citations": [
+     {
+      "piece": "4bb4ba4ae4",
+      "quote": "Repair the deteriorated mortar joints around the window header and sills."
+     }
+    ],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 275.3,
+   "eval_count": 129,
+   "prompt_eval_count": 2268
+  },
+  {
+   "id": "maine-3388-bangor-ang:3388_Addendum_1_DVEM:6",
+   "question": "What is the depth of the cutting of existing mortar joints that are scheduled to be repointed/repaired?",
+   "official_answer": "Cut existing mortar to the depth of deterioration.",
+   "discipline": null,
+   "retrieved": [
+    "de2490e274",
+    "ba455e54a3",
+    "4bb4ba4ae4",
+    "d4aa5aab7c",
+    "00ca395913",
+    "e5aa9588a6"
+   ],
+   "prompt_sha": "46e230b5ee3a",
+   "output": {
+    "decision": "other",
+    "answer": "The provided specifications do not state a specific depth for cutting existing mortar joints during repointing. The documents only specify to enlarge voids and holes during tooling and to cut joints flush only when indicated for specific finishes or air barriers.",
+    "citations": [
+     {
+      "piece": "ba455e54a3",
+      "quote": "During the tooling of joints, enlarge voids and holes, except weep holes, and completely fill with mortar."
+     },
+     {
+      "piece": "de2490e274",
+      "quote": "Cut joints flush for masonry walls to receive plaster or other direct-applied finishes (other than paint) unless otherwise indicated."
+     }
+    ],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 269.0,
+   "eval_count": 191,
+   "prompt_eval_count": 2048
+  },
+  {
+   "id": "maine-3388-bangor-ang:3388_Addendum_1_DVEM:7",
+   "question": "Will the saw cutting of mortar joints be allowed during normal work hours i.e. 7am 3:30pm?",
+   "official_answer": "Yes, saw cutting mortar joints will be allowed during normal business hours.",
+   "discipline": null,
+   "retrieved": [
+    "de2490e274",
+    "ba455e54a3",
+    "4bb4ba4ae4",
+    "00ca395913",
+    "502f8521ea",
+    "e5aa9588a6"
+   ],
+   "prompt_sha": "c15c4890ed32",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not specify the permitted hours for saw cutting mortar joints. Please consult with the project manager or local authorities regarding noise ordinances and site-specific work hour restrictions.",
+    "citations": [],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 274.5,
+   "eval_count": 76,
+   "prompt_eval_count": 2363
+  },
+  {
+   "id": "maine-3388-bangor-ang:3388_Addendum_1_DVEM:9",
+   "question": "What is the diameter of the backer rod to be replaced?",
+   "official_answer": "The size of the control joints on the facility is 5/8\u201d, therefore I believe the backer rod size would most likely be \u00be\u201d.",
+   "discipline": null,
+   "retrieved": [
+    "6031ed490b",
+    "be329ec081",
+    "4bb4ba4ae4",
+    "f93c59b2f0",
+    "2e4a5d50c3",
+    "d97383a431"
+   ],
+   "prompt_sha": "53d8a592b776",
+   "output": {
+    "decision": "other",
+    "answer": "The backer rod must be a closed cell polyethylene rod conforming to ASTM C 1330 Type C, sized according to the manufacturer's recommendations.",
+    "citations": [
+     {
+      "piece": "f93c59b2f0",
+      "quote": "Cylindrical Sealant Backing: ASTM C 1330 Type C, closed cell polyethylene backer rod, or approved equivalent, sized according to manufacturer\u2019s recommendations."
+     }
+    ],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 276.2,
+   "eval_count": 144,
+   "prompt_eval_count": 2259
+  },
+  {
+   "id": "maine-3388-bangor-ang:3388_Addendum_1_DVEM:10",
+   "question": "Prior to the waterproofing applied to all brick surfaces will pressure washing be an acceptable means of cleaning those surfaces before the Conproco Shield MX is applied?",
+   "official_answer": "Yes, cleaning the brick with a pressure washer would be an acceptable means providing it was on a low setting as to not damage any brick/ mortar work.",
+   "discipline": null,
+   "retrieved": [
+    "4bb4ba4ae4",
+    "be329ec081",
+    "ba455e54a3",
+    "00ca395913",
+    "534260d396",
+    "4768f45c35"
+   ],
+   "prompt_sha": "ffb2496e4e38",
+   "output": {
+    "decision": "other",
+    "answer": "The project manual requires masonry to be cleaned using applicable cleaning methods indicated in NCMA TEK 8-4A and specifies that cleaning methods for masonry must be tested on a sample wall panel and approved by the Contracting Officer before proceeding.",
+    "citations": [
+     {
+      "piece": "534260d396",
+      "quote": "Clean concrete masonry by applicable cleaning methods indicated in NCMA TEK 8-4A."
+     },
+     {
+      "piece": "ba455e54a3",
+      "quote": "Test cleaning methods on sample wall panel; leave one-half of panel uncleaned for comparison purposes. Obtain Contracting Officer's approval of sample cleaning before proceeding with cleaning of masonry."
+     }
+    ],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 260.8,
+   "eval_count": 205,
+   "prompt_eval_count": 1981
+  },
+  {
+   "id": "maine-3388-bangor-ang:3388_Addendum_1_DVEM:11",
+   "question": "What will be the anticipated start date?",
+   "official_answer": "The anticipated start date would be this coming spring/ summer, weather permitting.",
+   "discipline": null,
+   "retrieved": [
+    "7504edd596",
+    "a350bdc392",
+    "b797d8965b",
+    "cb0664689f",
+    "de9fa70f79",
+    "8bbe7f642b"
+   ],
+   "prompt_sha": "9fa4f1245c27",
+   "output": {
+    "decision": "other",
+    "answer": "The work shall commence no sooner than the date the document is executed by the approval authority or a subsequent date designated in the contract documents. A specific start date is not provided in the current excerpts.",
+    "citations": [
+     {
+      "piece": "cb0664689f",
+      "quote": "The Work of this Contract shall commence no sooner than the date this document is executed by the approval authority, or a subsequent date designated in the contract documents."
+     }
+    ],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 168.1,
+   "eval_count": 142,
+   "prompt_eval_count": 1367
+  },
+  {
+   "id": "maine-3388-bangor-ang:3388_Addendum_1_DVEM:12",
+   "question": "Will there be space on site for the contractors storage containers and equipment?",
+   "official_answer": "Yes, space would be provided for contractors if needed.",
+   "discipline": null,
+   "retrieved": [
+    "1ff2432946",
+    "bf49fad36a",
+    "836ae2b91f",
+    "6841c6e7f7",
+    "34567a9d82",
+    "fa30ecbe87"
+   ],
+   "prompt_sha": "26755b575e71",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not specify the availability of space for storage containers and equipment. The contractor is responsible for protecting the property and maintaining security on the premises.",
+    "citations": [
+     {
+      "piece": "6841c6e7f7",
+      "quote": "The Contractor shall also effectively protect the property and adjacent properties from damage or loss."
+     }
+    ],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 150.5,
+   "eval_count": 120,
+   "prompt_eval_count": 1234
+  },
+  {
+   "id": "maine-3388-bangor-ang:3388_Addendum_1_DVEM:13",
+   "question": "Are there any non-visible building returns that cannot be seen on the two pages of drawings that should be known as part of this project?",
+   "official_answer": "No, there are not any building returns that are not already showing on the drawings.",
+   "discipline": null,
+   "retrieved": [
+    "cfd7c6129b",
+    "e65c0928d5",
+    "cb0664689f",
+    "c65e238950",
+    "199d18ab92",
+    "24ce3f5174"
+   ],
+   "prompt_sha": "3d27b109f8d2",
+   "output": {
+    "decision": "other",
+    "answer": "The Contract Documents are intended to describe the complete Project. The Contractor is responsible for requesting clarifying information where the intent of the Contract Documents is uncertain or if there are apparent errors or omissions.",
+    "citations": [
+     {
+      "piece": "cb0664689f",
+      "quote": "The intent of the Contract Documents is to describe the complete Project."
+     },
+     {
+      "piece": "cb0664689f",
+      "quote": "The Contractor shall be responsible for requesting clarifying information where the intent of the Contract Documents is uncertain."
+     }
+    ],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 149.7,
+   "eval_count": 171,
+   "prompt_eval_count": 1289
+  }
+ ]
+}

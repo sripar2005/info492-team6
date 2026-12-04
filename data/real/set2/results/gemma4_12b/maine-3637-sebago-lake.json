@@ -1,0 +1,254 @@
+{
+ "model": "gemma4:12b",
+ "project": "maine-3637-sebago-lake",
+ "search": "hybrid",
+ "embed_model": "qwen3-embedding:0.6b",
+ "k": 6,
+ "system_prompt": "You answer contractors' requests for information (RFIs) on a public construction project, for the owner and design team.\nUse ONLY the document excerpts provided. Each excerpt has an id.\nReturn JSON only, with these keys:\n  \"decision\": \"yes\" if the answer to the question is yes/confirmed, \"no\" if it is no/not required/not allowed, otherwise \"other\".\n  \"answer\": a short, direct response (1-3 sentences) as the owner or design team would write it.\n  \"citations\": a list of {\"piece\": \"<excerpt id>\", \"quote\": \"<4 to 30 words copied exactly from that excerpt>\"} that support the answer. Empty if nothing in the excerpts applies.\n  \"needs_person\": true if the excerpts don't settle it and the architect, engineer or owner must decide or supply new information.\n  \"route\": \"architect/engineer\" for design and technical questions, \"owner\" for contract, bidding, schedule and commercial questions.\nNever cite an id that was not provided. Never invent section numbers.",
+ "ran": "2026-12-04T04:16:58Z",
+ "complete": true,
+ "rows": [
+  {
+   "id": "maine-3637-sebago-lake:3637_Addendum_1_rev_DACF_SLS:1",
+   "question": "Will the utility be supplying and settingthe transformers & connections to transformers?",
+   "official_answer": "CMP will provide and set transformers. Contractor to perform all connections.",
+   "discipline": null,
+   "retrieved": [
+    "89c1fedf5e",
+    "0978b66011",
+    "a36e6868bb",
+    "10d609ed92",
+    "249f74e52b",
+    "bd4fbcfc49"
+   ],
+   "prompt_sha": "369f70fcf496",
+   "output": {
+    "decision": "other",
+    "answer": "The specifications state that the Contractor must engage local utility companies to install temporary services and provide the remainder of the service with matching materials where the utility company only provides part of the service. For electric power service, the Contractor is required to provide the distribution system, including meters and transformers.",
+    "citations": [
+     {
+      "piece": "89c1fedf5e",
+      "quote": "Engage the appropriate local utility companies to install temporary services or connect to existing services. Where a utility company provides only part of a service, provide the remainder with matching and compatible materials and equipment"
+     },
+     {
+      "piece": "89c1fedf5e",
+      "quote": "Include meters, transformers, overload-protected disconnects, automatic ground-fault interrupters and main distribution switch gear."
+     }
+    ],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 351.0,
+   "eval_count": 219,
+   "prompt_eval_count": 1975
+  },
+  {
+   "id": "maine-3637-sebago-lake:3637_Addendum_1_rev_DACF_SLS:2",
+   "question": "Please confirm the sites to be included inAlternate #1. There are contradictions between the outlined area of Dwg. CD-162, note 1 of Dwg. CD-162 and the one-lines on Dwg. E-561",
+   "official_answer": "The outlined area is not correct on CD-162. Note#1 on CD-162 and the one line diagram on E-561 are correct.",
+   "discipline": null,
+   "retrieved": [
+    "4cdc78c523",
+    "70c7ef383f",
+    "bd4fbcfc49",
+    "ff73a071fb",
+    "38e12630c5",
+    "ff73a071fb"
+   ],
+   "prompt_sha": "618b9e9ff608",
+   "output": {
+    "decision": "other",
+    "answer": "The provided excerpts do not specify the sites included in Alternate #1 or resolve the contradiction between Dwg. CD-162 and Dwg. E-561. Please refer to the Consultant for clarification on these discrepancies.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 262.5,
+   "eval_count": 90,
+   "prompt_eval_count": 1885
+  },
+  {
+   "id": "maine-3637-sebago-lake:3637_Addendum_1_rev_DACF_SLS:3",
+   "question": "Is there a size Type that should be assumedfor the electrical handhole, as shown on Dwg. C-562, Detail 4.",
+   "official_answer": "Assume the largest handhole size for bidding purpose, type 9.",
+   "discipline": null,
+   "retrieved": [
+    "236a31db08",
+    "64c304e5a2",
+    "1a06560290",
+    "4cdc78c523",
+    "3a90f7bb0f",
+    "cca667bc0a"
+   ],
+   "prompt_sha": "ceabcd9a966f",
+   "output": {
+    "decision": "other",
+    "answer": "The provided excerpts do not specify a size type for the electrical handhole shown on Dwg. C-562, Detail 4. Please refer to the drawings or submit a request for clarification.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 291.1,
+   "eval_count": 84,
+   "prompt_eval_count": 2206
+  },
+  {
+   "id": "maine-3637-sebago-lake:3637_Addendum_1_rev_DACF_SLS:4",
+   "question": "Dwg. E-561 calls for 3.5\u201d conduit with 600kcmilfor the service connection between the riser and the transformer/cabinet(s). Note #4 on the same drawing calls for a #2 wire service in 2.5\u201d conduit, with 2.5\u201d also being noted as Item #11 on Dwg. C-162 & C-163 . Please confirm which is correct. If #2 in 2.5\u201d conduit is correct, please identify where the secondary feed is supplied from to create the loop feed requested.",
+   "official_answer": "Note #4 indicates the cable and conduit size to use for the high voltage underground system between the utility pole and the loop system through the transformer high voltage line side. The 3.5\u201d conduit with 600 kcmil size indicates the conduit and cable size to use between the transformer load side and panel MDP.",
+   "discipline": null,
+   "retrieved": [
+    "382c4ed75e",
+    "cca667bc0a",
+    "89c1fedf5e",
+    "1a06560290",
+    "a5c453e85f",
+    "af7933986b"
+   ],
+   "prompt_sha": "de26e11ce1c4",
+   "output": {
+    "decision": "other",
+    "answer": "The provided excerpts do not contain the specific drawing details or notes required to resolve the conflict between Dwg. E-561 and Dwg. C-162/C-163. Please consult the design team to clarify the correct conduit size and wire type for the service connection.",
+    "citations": [
+     {
+      "piece": "89c1fedf5e",
+      "quote": "Consult Architect for resolution of conflicting requirements."
+     }
+    ],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 372.2,
+   "eval_count": 142,
+   "prompt_eval_count": 2651
+  },
+  {
+   "id": "maine-3637-sebago-lake:3637_Addendum_1_rev_DACF_SLS:5",
+   "question": "Provided the amperage and quantity of thecircuit breakers for each panel, the anticipated panel size will be too large for the specified cabinet size. Should a larger cabinet be provided to fit the larger panel or should room for future breakers be reduced to fit inside the specified cabinet?",
+   "official_answer": "See sheet E-561 for amperage and quantity of circuit breakers for each panel; no spare circuit breaker is required. Each branch circuit breaker is a 2 pole 240V 60A breaker. Provide panelboard with a maximum of 42 circuits.",
+   "discipline": null,
+   "retrieved": [
+    "236a31db08",
+    "32b21b2708",
+    "c6a2e03d31",
+    "4cdc78c523",
+    "cca667bc0a",
+    "89c1fedf5e"
+   ],
+   "prompt_sha": "fd2da992df73",
+   "output": {
+    "decision": "other",
+    "answer": "The provided specifications do not explicitly state whether to provide a larger cabinet or reduce the number of future breakers. Please submit shop drawings and coordination drawings for review to resolve this conflict and ensure compliance with the project requirements.",
+    "citations": [
+     {
+      "piece": "4cdc78c523",
+      "quote": "Submit originally prepared information, drawn accurately to scale."
+     },
+     {
+      "piece": "89c1fedf5e",
+      "quote": "Consult Architect for resolution of conflicting requirements."
+     }
+    ],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 329.5,
+   "eval_count": 160,
+   "prompt_eval_count": 2292
+  },
+  {
+   "id": "maine-3637-sebago-lake:3637_Addendum_1_rev_DACF_SLS:6",
+   "question": "Specification 015000 requires the contractor to rent a field office for the project. Is this necessary given the short duration of the project?",
+   "official_answer": "Rental of a field office is not necessary.",
+   "discipline": null,
+   "retrieved": [
+    "ff73a071fb",
+    "e6332e5b6e",
+    "8ec7fc0b9e",
+    "430415d2c6",
+    "849c7c6587",
+    "bd4fbcfc49"
+   ],
+   "prompt_sha": "8a4375daec72",
+   "output": {
+    "decision": "yes",
+    "answer": "The project specifications require the Contractor to provide insulated, weather-tight temporary offices of sufficient size at the project site to accommodate office personnel and include space for meetings.",
+    "citations": [
+     {
+      "piece": "8ec7fc0b9e",
+      "quote": "Field Offices: Provide insulated, weather tight temporary offices of sufficient size to accommodate office personnel at the Project site."
+     }
+    ],
+    "needs_person": false,
+    "route": "architect/engineer"
+   },
+   "seconds": 270.2,
+   "eval_count": 127,
+   "prompt_eval_count": 1944
+  },
+  {
+   "id": "maine-3637-sebago-lake:3637_Addendum_1_rev_DACF_SLS:7",
+   "question": "Specification 015000 3.4 E. requires excavationsto have enclosure fences. Is this necessary if excavations are backfilled at the end of each day?",
+   "official_answer": "Enclosure fences are not necessary, provided excavations are backfilled at the end of each workday.",
+   "discipline": null,
+   "retrieved": [
+    "3a90f7bb0f",
+    "4465294851",
+    "ac7bc5ccd3",
+    "ff73a071fb",
+    "635bfa75d7",
+    "8ff81d9177"
+   ],
+   "prompt_sha": "d92c0560c1e8",
+   "output": {
+    "decision": "yes",
+    "answer": "The specifications require that an enclosure fence be installed when excavation begins to prevent people and animals from entering the site. The documents do not provide an exemption for excavations that are backfilled daily.",
+    "citations": [
+     {
+      "piece": "ac7bc5ccd3",
+      "quote": "When excavation begins, install an enclosure fence with lockable entrance gates."
+     },
+     {
+      "piece": "ac7bc5ccd3",
+      "quote": "Install in a manner that will prevent people and animals from easily entering the site."
+     }
+    ],
+    "needs_person": false,
+    "route": "architect/engineer"
+   },
+   "seconds": 302.4,
+   "eval_count": 163,
+   "prompt_eval_count": 2101
+  },
+  {
+   "id": "maine-3637-sebago-lake:3637_Addendum_1_rev_DACF_SLS:8",
+   "question": "Campground Upgrade Alternate \u2026 the plan has an alternate to upgrade additional camp sites along with the ones labelled as base bid. The Bid form only has one alternate for campground upgrades which I assume is the whole volume 2-5 planset. How is the alternate within the plan set to be priced?",
+   "official_answer": "A revised bid form is attached, and is to be used for bidding; base bid will be for 32 hookups, and Alternative Bid 1 is for the 6 additional hookups (demo and construction). Additional Specification Clarifications: 1. Snow Plowing and Sanding is to be bid as an Alternate Bid; refer to revised Contractor Bid Form.",
+   "discipline": null,
+   "retrieved": [
+    "ff73a071fb",
+    "38e12630c5",
+    "d57e0f3572",
+    "d76b8679bf",
+    "2637158a3b",
+    "4d6aa5d894"
+   ],
+   "prompt_sha": "f60f01c47f7c",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not specify how to price internal alternates within a plan set if the Bid Form only provides a single line for 'Campground Upgrades'. Please clarify if a separate line item is required or if the single 'Campground Upgrades' line should encompass all alternates within Volume 2-7.",
+    "citations": [
+     {
+      "piece": "d57e0f3572",
+      "quote": "Alternate Bids are included on this project. Alternate Bids are as shown below... 2 Campground Upgrades $____________________ .00"
+     }
+    ],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 420.5,
+   "eval_count": 164,
+   "prompt_eval_count": 2860
+  }
+ ]
+}

@@ -1,0 +1,140 @@
+{
+ "model": "gemma4:12b",
+ "project": "mcc-24013-bp1",
+ "search": "hybrid",
+ "embed_model": "qwen3-embedding:0.6b",
+ "k": 6,
+ "system_prompt": "You answer contractors' requests for information (RFIs) on a public construction project, for the owner and design team.\nUse ONLY the document excerpts provided. Each excerpt has an id.\nReturn JSON only, with these keys:\n  \"decision\": \"yes\" if the answer to the question is yes/confirmed, \"no\" if it is no/not required/not allowed, otherwise \"other\".\n  \"answer\": a short, direct response (1-3 sentences) as the owner or design team would write it.\n  \"citations\": a list of {\"piece\": \"<excerpt id>\", \"quote\": \"<4 to 30 words copied exactly from that excerpt>\"} that support the answer. Empty if nothing in the excerpts applies.\n  \"needs_person\": true if the excerpts don't settle it and the architect, engineer or owner must decide or supply new information.\n  \"route\": \"architect/engineer\" for design and technical questions, \"owner\" for contract, bidding, schedule and commercial questions.\nNever cite an id that was not provided. Never invent section numbers.",
+ "ran": "2026-12-04T03:51:39Z",
+ "complete": true,
+ "rows": [
+  {
+   "id": "mcc-24013-bp1:2024-08-15-MCC-2024-Reno-BP1:1",
+   "question": "What is the existing BAS system at MCC?",
+   "official_answer": "The existing BAS is a TRANE Tracer system. Within the project scope, the controls work is limited to the removal and relocation of existing thermostats so there should be minimal coordination required with the existing BAS system.",
+   "discipline": null,
+   "retrieved": [
+    "76c61f0fb5",
+    "6365b41b5f",
+    "843257f2aa",
+    "bf78be85d8",
+    "f370a73be3",
+    "370d3a04c0"
+   ],
+   "prompt_sha": "96f4c059adec",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not specify the type or model of the existing Building Automation System (BAS) at McHenry County College. Contractors are required to investigate and verify the existence and location of mechanical systems before beginning work.",
+    "citations": [
+     {
+      "piece": "6365b41b5f",
+      "quote": "investigate and verify the existence and location of underground utilities, mechanical and electrical systems"
+     }
+    ],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 296.4,
+   "eval_count": 135,
+   "prompt_eval_count": 2396
+  },
+  {
+   "id": "mcc-24013-bp1:2024-08-15-MCC-2024-Reno-BP1:2",
+   "question": "Please clarify the IT/AV equipment scope between the owner and the contractor.",
+   "official_answer": "The contractor shall be responsible for removing and reinstalling all PA speakers. B. The owner shall be responsible for removal of all other IT / AV equipment (classroom speakers, monitors, projectors, projector screens, etc) C. The contractor shall be responsible for installing all projectors, classroom speakers, projector screens, and wireless access points. The owner shall be responsible for providing the equipment / devices to the contractor for installation. D. The contractor shall provide all and install all ceiling projector enclosures, cabling between the instructor\u2019s station and the project, and all speaker cabling for new or relocated devices without existing to remain cabling / rough-in. E. The contractor shall provide and install new rough-in required for all new IT / AV equipment and devices. F. The contractor shall leave and protect throughout construction any existing wiring / rough-in for IT/AV equipment noted to be removed and reinstalled in the same location. G. Refer to the revised electrical drawings for additional clarification. Architectural drawings not updated for clarity and will be revised in the issued for construction drawings after the award of contract.",
+   "discipline": null,
+   "retrieved": [
+    "b5f92082b6",
+    "6f240ab9d8",
+    "de9e6d8394",
+    "dd7cbac275",
+    "2a4b52fc7c",
+    "61fe60449f"
+   ],
+   "prompt_sha": "a57709fec189",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not explicitly define the IT/AV equipment scope between the owner and the contractor. Please refer to the Construction Manager's 'Scope of Work' documents for specific allowances and scope details.",
+    "citations": [
+     {
+      "piece": "de9e6d8394",
+      "quote": "Coordinate construction and operations of the Work with work performed by Owner's construction personnel."
+     },
+     {
+      "piece": "2a4b52fc7c",
+      "quote": "See Construction Manager's \"Scope of Work\" documents for allowances to be included by each Contractor."
+     }
+    ],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 225.5,
+   "eval_count": 178,
+   "prompt_eval_count": 1789
+  },
+  {
+   "id": "mcc-24013-bp1:2024-08-15-MCC-2024-Reno-BP1:3",
+   "question": "The carpet and LVT appear to be discontinued. Please advise.",
+   "official_answer": "The carpet will be revised to Patcraft, 10467 Slope, 00599 Point in monolithic installation. B. The LVT is a current line from Shaw and appears to still be available per the rep. Price as currently noted on the drawings.",
+   "discipline": null,
+   "retrieved": [
+    "ef30765d8a",
+    "edf00b4ae9",
+    "bf78be85d8",
+    "1a089880b2",
+    "e8664f4d6d",
+    "edf00b4ae9"
+   ],
+   "prompt_sha": "d2dc76eed606",
+   "output": {
+    "decision": "other",
+    "answer": "The provided specifications do not confirm the current availability of the products. Please refer to the 'Finish Plan' drawings for specific product information and designations.",
+    "citations": [
+     {
+      "piece": "ef30765d8a",
+      "quote": "See Legends on 'Finish Plan' drawings for product information."
+     },
+     {
+      "piece": "1a089880b2",
+      "quote": "See Legends on 'Finish Plan' drawings for product information."
+     }
+    ],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 163.8,
+   "eval_count": 156,
+   "prompt_eval_count": 1318
+  },
+  {
+   "id": "mcc-24013-bp1:2024-08-15-MCC-2024-Reno-BP1:4",
+   "question": "Please confirm the deck heights for all areas.",
+   "official_answer": "The deck heights for each area are\u2026 1) Building A 2nd Floor, A229 = +/- 13\u2019-0\u201d AFF. The deck above is structurally sloped so it varies. 2) Building C, EMS Classroom (C128) = +/- 14\u2019-8\u201d AFF. 3) Building D, CAL Classroom (D154) = +/- 19\u2019-4\u201d AFF. The deck above is structurally sloped so it varies. 4) Building E 1st Floor, Fire Science (E103, E104) = +/- 12\u2019-10 \u00bd\u201d AFF.",
+   "discipline": null,
+   "retrieved": [
+    "ce7063d646",
+    "f9df6b3600",
+    "c731dffbeb",
+    "bef8bc6f7c",
+    "6365b41b5f",
+    "6365b41b5f"
+   ],
+   "prompt_sha": "9b6dc3826217",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not specify deck heights for all areas. Where mounting heights are not indicated, they must be directed by the Architect.",
+    "citations": [
+     {
+      "piece": "ce7063d646",
+      "quote": "Where mounting heights are not indicated, mount components at heights directed by Architect."
+     }
+    ],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 206.4,
+   "eval_count": 116,
+   "prompt_eval_count": 1777
+  }
+ ]
+}

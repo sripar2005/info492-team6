@@ -1,0 +1,123 @@
+{
+ "what": "RFI responder on real public RFIs, scored by code against the official answers. See tools/real/score.py for each measure.",
+ "rfis_available": 358,
+ "projects": [
+  {
+   "project": "maine-3637-sebago-lake",
+   "name": "Sebago Lake State Park Parking Lot, Boat Launch and Campground Upgrades (State of Maine BGS #3637)",
+   "rfis": 8,
+   "pieces": 400,
+   "pieces_dropped_for_leakage": 0
+  },
+  {
+   "project": "maine-3388-bangor-ang",
+   "name": "Repair Exterior Building 518, Bangor Air National Guard (State of Maine BGS #3388)",
+   "rfis": 11,
+   "pieces": 235,
+   "pieces_dropped_for_leakage": 0
+  },
+  {
+   "project": "maine-2442-fire-alarm",
+   "name": "Fire Alarm Upgrades at 15 Columbia Street, Augusta (State of Maine BGS #2442)",
+   "rfis": 6,
+   "pieces": 324,
+   "pieces_dropped_for_leakage": 0
+  },
+  {
+   "project": "mcc-24032-health-science",
+   "name": "2024 Health Science Renovations (McHenry County College, DKA #24-032)",
+   "rfis": 21,
+   "pieces": 1552,
+   "pieces_dropped_for_leakage": 0
+  },
+  {
+   "project": "mcc-24013-bp1",
+   "name": "2024 Renovations, Bid Package 1 (McHenry County College, DKA #24-013)",
+   "rfis": 4,
+   "pieces": 690,
+   "pieces_dropped_for_leakage": 0
+  },
+  {
+   "project": "cdb-stevenson-yard",
+   "name": "Stevenson Yard Maintenance Facility (Illinois CDB #630-128-005), design-build",
+   "rfis": 137,
+   "pieces": 104,
+   "pieces_dropped_for_leakage": 0
+  },
+  {
+   "project": "cdb-illinois-beach",
+   "name": "Illinois Beach State Park Shoreline Stabilization (Illinois CDB #102-311-099), design-build",
+   "rfis": 87,
+   "pieces": 100,
+   "pieces_dropped_for_leakage": 3
+  },
+  {
+   "project": "cdb-elgin-power-plant",
+   "name": "Replace Power Plant at Elgin Mental Health Center (Illinois CDB #321-055-138), design-build",
+   "rfis": 56,
+   "pieces": 104,
+   "pieces_dropped_for_leakage": 0
+  },
+  {
+   "project": "cdb-niu-boilers",
+   "name": "Campus Boiler Replacements, Northern Illinois University (Illinois CDB #822-010-127), design-build",
+   "rfis": 28,
+   "pieces": 104,
+   "pieces_dropped_for_leakage": 0
+  }
+ ],
+ "models": {
+  "gemma4:12b": {
+   "rfis_run": 29,
+   "valid_json": 1.0,
+   "citations": 37,
+   "citations_verified": 0.432,
+   "citations_fabricated_ids": 0,
+   "answers_with_citations": 0.828,
+   "answers_fully_supported": 0.375,
+   "reference_resolution": 0.333,
+   "reference_n": 3,
+   "reference_resolution_top_search_result": 0.0,
+   "decision_agreement": 0.167,
+   "decision_n": 6,
+   "asked_for_a_person": 0.828,
+   "new_information_flagged": 1.0,
+   "new_information_n": 3,
+   "answer_overlap_f1": 0.138,
+   "answer_overlap_f1_baseline_top_search_text": 0.033,
+   "median_seconds_per_rfi": 248.6,
+   "search": [
+    "hybrid"
+   ],
+   "embed_model": [
+    "qwen3-embedding:0.6b"
+   ]
+  }
+ },
+ "subsets": {
+  "with_checkable_reference": 13,
+  "with_yes_no_answer": 65,
+  "needing_new_information": 48,
+  "yes_no_split": {
+   "yes": 25,
+   "no": 40
+  }
+ },
+ "compared_on": {
+  "rfis": 29,
+  "projects": [
+   "maine-2442-fire-alarm",
+   "maine-3388-bangor-ang",
+   "maine-3637-sebago-lake",
+   "mcc-24013-bp1"
+  ],
+  "finished_per_model": {
+   "gemma4:12b": 29
+  },
+  "note": "Every measure uses only the RFIs all models finished, so the models are compared on the same questions."
+ },
+ "baselines": {
+  "decision_always_yes": 0.667,
+  "decision_n": 6
+ }
+}
