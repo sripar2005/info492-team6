@@ -1,0 +1,221 @@
+{
+ "downloaded_by": "tools/real/fetch.py",
+ "files": [
+  {
+   "project": "maine-3637-sebago-lake",
+   "url": "https://www.maine.gov/dafs/bgs/sites/maine.gov.dafs.bgs/files/inline-files/3637%20Addendum%201%20%28rev%29%20DACF%20SLSP%20Parking.pdf",
+   "file": "data/real/pdf/maine-3637-sebago-lake/3637_Addendum_1_rev_DACF_SLSP_Parking.pdf",
+   "ok": true,
+   "bytes": 410157,
+   "sha256": "f284261ea961716c51e0c6e89dac6b9f4805c3b7904ff6f7d2d71b85aa81a2d9",
+   "downloaded": "2026-12-04T03:16:14Z"
+  },
+  {
+   "project": "maine-3637-sebago-lake",
+   "url": "https://maine.gov/dafs/bgs/sites/maine.gov.dafs.bgs/files/inline-files/3637%20Project%20Specifications%20Sebago%20Lake%20Parking.pdf",
+   "file": "data/real/pdf/maine-3637-sebago-lake/3637_Project_Specifications_Sebago_Lake_Parking.pdf",
+   "ok": true,
+   "bytes": 2699789,
+   "sha256": "fe050d1321883231d56417064acadead86b0edbf353534d852e4e5a9edf2b942",
+   "downloaded": "2026-12-04T03:16:15Z"
+  },
+  {
+   "project": "maine-3388-bangor-ang",
+   "url": "https://www.maine.gov/dafs/bgs/sites/maine.gov.dafs.bgs/files/inline-files/3388%20Addendum%201%20DVEM.pdf",
+   "file": "data/real/pdf/maine-3388-bangor-ang/3388_Addendum_1_DVEM.pdf",
+   "ok": true,
+   "bytes": 2550280,
+   "sha256": "8349c0a8ffde33190e5c6a26733b26d00ebf073b7450187132723f3156ff2bbe",
+   "downloaded": "2026-12-04T03:16:17Z"
+  },
+  {
+   "project": "maine-3388-bangor-ang",
+   "url": "https://www.maine.gov/dafs/bgs/sites/maine.gov.dafs.bgs/files/inline-files/3388%20Project%20Manual%20DVEM.pdf",
+   "file": "data/real/pdf/maine-3388-bangor-ang/3388_Project_Manual_DVEM.pdf",
+   "ok": true,
+   "bytes": 1481241,
+   "sha256": "bce6f10815a34acd8dedb2657dd372cd1bf40dced9b618953612636f2753bd07",
+   "downloaded": "2026-12-04T03:16:18Z"
+  },
+  {
+   "project": "maine-2442-fire-alarm",
+   "url": "https://www.maine.gov/dafs/bgs/sites/maine.gov.dafs.bgs/files/inline-files/2442%20Addendum2.pdf",
+   "file": "data/real/pdf/maine-2442-fire-alarm/2442_Addendum2.pdf",
+   "ok": true,
+   "bytes": 70223,
+   "sha256": "4414359b4431444559089971a8201ab91377d29e51d310daead15e6e1333b788",
+   "downloaded": "2026-12-04T03:16:19Z"
+  },
+  {
+   "project": "maine-2442-fire-alarm",
+   "url": "https://www.maine.gov/dafs/bgs/sites/maine.gov.dafs.bgs/files/inline-files/2442%20Specs_R1.pdf",
+   "file": "data/real/pdf/maine-2442-fire-alarm/2442_Specs_R1.pdf",
+   "ok": true,
+   "bytes": 4581854,
+   "sha256": "a7ac1423b4f099400986d20b29a0a61193b47f0047723807fc61e03d11b9db7c",
+   "downloaded": "2026-12-04T03:16:21Z"
+  },
+  {
+   "project": "maine-3894-meddybemps",
+   "url": "https://www.maine.gov/dafs/bgs/sites/maine.gov.dafs.bgs/files/inline-files/3894%20Addendum%201%20DMR.pdf",
+   "file": "data/real/pdf/maine-3894-meddybemps/3894_Addendum_1_DMR.pdf",
+   "ok": true,
+   "bytes": 456503,
+   "sha256": "91e19a412e27c080ebbbb7c6b16aecccfbbc42ddf6c32c760f7cc589233ca8a2",
+   "downloaded": "2026-12-04T03:16:22Z"
+  },
+  {
+   "project": "maine-3894-meddybemps",
+   "url": "https://www.maine.gov/dafs/bgs/sites/maine.gov.dafs.bgs/files/inline-files/3894%20Specifications%20DACF.pdf",
+   "file": "data/real/pdf/maine-3894-meddybemps/3894_Specifications_DACF.pdf",
+   "ok": true,
+   "bytes": 16319974,
+   "sha256": "28a675814a3ce3bd19d77971c656d0c796a2dc4b7ec06b0b3925ebbb0c473273",
+   "downloaded": "2026-12-04T03:16:25Z"
+  },
+  {
+   "project": "mcc-24032-health-science",
+   "url": "https://www.mchenry.edu/bid/bids/2025/2025.03.13---MCC-2024-Health-Science-Reno---ADDENDUM-3.pdf",
+   "file": "data/real/pdf/mcc-24032-health-science/2025.03.13---MCC-2024-Health-Science-Reno---ADDENDUM-3.pdf",
+   "ok": true,
+   "bytes": 1647395,
+   "sha256": "4f3e1afa4ce1a8f2808e797fbcd79bfb6bf92fecb41471246836f6d58344e84e",
+   "downloaded": "2026-12-04T03:16:28Z"
+  },
+  {
+   "project": "mcc-24032-health-science",
+   "url": "https://www.mchenry.edu/bid/2025.02.18---MCC-2024-Health-Science-Reno---IFB_SPEC.pdf",
+   "file": "data/real/pdf/mcc-24032-health-science/2025.02.18---MCC-2024-Health-Science-Reno---IFB_SPEC.pdf",
+   "ok": true,
+   "bytes": 29076672,
+   "sha256": "96b0cd092f05d97664550645c7ea8e29c0e129300836f6bfb0c0a4e0c7237f00",
+   "downloaded": "2026-12-04T03:16:45Z"
+  },
+  {
+   "project": "mcc-24013-bp1",
+   "url": "https://mchenry.edu/bid/bids/2025/2024.08.15---MCC-2024-Reno-BP1---ADDENDUM-2.pdf",
+   "file": "data/real/pdf/mcc-24013-bp1/2024.08.15---MCC-2024-Reno-BP1---ADDENDUM-2.pdf",
+   "ok": true,
+   "bytes": 911774,
+   "sha256": "64b1d60616c07f6eff2626987c2e2d60c27680a2b2d76c97e7e9b5c0a9a57917",
+   "downloaded": "2026-12-04T03:16:47Z"
+  },
+  {
+   "project": "mcc-24013-bp1",
+   "url": "https://www.mchenry.edu/bid/2024.07.24---MCC-2024-Reno-BP1---IFB_SPECS.pdf",
+   "file": "data/real/pdf/mcc-24013-bp1/2024.07.24---MCC-2024-Reno-BP1---IFB_SPECS.pdf",
+   "ok": true,
+   "bytes": 3366494,
+   "sha256": "aedf3f1d1e232ad27f09b23e7042badb14ec8ad9a83ab158723eb06b34ddeb34",
+   "downloaded": "2026-12-04T03:16:50Z"
+  },
+  {
+   "project": "cdb-stevenson-yard",
+   "url": "https://cdb.illinois.gov/procurement/stevenson-maintenance-building.html",
+   "file": "data/real/pdf/cdb-stevenson-yard/stevenson-maintenance-building.html",
+   "ok": true,
+   "bytes": 273510,
+   "sha256": "4e25fec679f7cb3bc19aa56498699cad3b6f4775e88cb05a54e43a7808424015",
+   "downloaded": "2026-12-04T03:16:51Z"
+  },
+  {
+   "project": "cdb-stevenson-yard",
+   "url": "https://cdb.illinois.gov/content/dam/soi/en/web/cdb/procurement/stevenson/01-db-rfp-630-128-005.pdf",
+   "file": "data/real/pdf/cdb-stevenson-yard/01-db-rfp-630-128-005.pdf",
+   "ok": true,
+   "bytes": 543482,
+   "sha256": "5da5c31908101712e8eba123b343bbbbe107e2778f8dc27ed2cd0eff379a4a7d",
+   "downloaded": "2026-12-04T03:16:52Z"
+  },
+  {
+   "project": "cdb-stevenson-yard",
+   "url": "https://cdb.illinois.gov/content/dam/soi/en/web/cdb/procurement/stevenson/10-01-11-01-sp-supplement-to-sd-db-3-2017.pdf",
+   "file": "data/real/pdf/cdb-stevenson-yard/10-01-11-01-sp-supplement-to-sd-db-3-2017.pdf",
+   "ok": true,
+   "bytes": 696309,
+   "sha256": "a393d443900699512bda82e73fa311645f7e9126640b36deb02f1aa9372efa96",
+   "downloaded": "2026-12-04T03:16:54Z"
+  },
+  {
+   "project": "cdb-illinois-beach",
+   "url": "https://cdb.illinois.gov/procurement/illinois-beach-state-park-shoreline-stabilization.html",
+   "file": "data/real/pdf/cdb-illinois-beach/illinois-beach-state-park-shoreline-stabilization.html",
+   "ok": true,
+   "bytes": 216489,
+   "sha256": "810b5c180144d638ae6ea1511c19bce70a76656ef4778377c2e7b48bf56164ce",
+   "downloaded": "2026-12-04T03:16:55Z"
+  },
+  {
+   "project": "cdb-illinois-beach",
+   "url": "https://cdb.illinois.gov/content/dam/soi/en/web/cdb/procurement/illinois-state-beach/00-102-311-099-db-final-rfp.pdf",
+   "file": "data/real/pdf/cdb-illinois-beach/00-102-311-099-db-final-rfp.pdf",
+   "ok": true,
+   "bytes": 531091,
+   "sha256": "7f263e0d417719a4869143ad86ccb52d898b93b25c181b4d91efd6a9e59ab66b",
+   "downloaded": "2026-12-04T03:16:56Z"
+  },
+  {
+   "project": "cdb-illinois-beach",
+   "url": "https://cdb.illinois.gov/content/dam/soi/en/web/cdb/procurement/illinois-state-beach/10-01-11-01-sp-supplement-to-sd-db-3-2017.pdf",
+   "file": "data/real/pdf/cdb-illinois-beach/10-01-11-01-sp-supplement-to-sd-db-3-2017.pdf",
+   "ok": true,
+   "bytes": 1243383,
+   "sha256": "b802f88402ef5b678ca9552cd112a5e52ca5160df793446db29549453479a245",
+   "downloaded": "2026-12-04T03:16:58Z"
+  },
+  {
+   "project": "cdb-elgin-power-plant",
+   "url": "https://cdb.illinois.gov/procurement/replace-power-plant-at-elgin-mental-health-center.html",
+   "file": "data/real/pdf/cdb-elgin-power-plant/replace-power-plant-at-elgin-mental-health-center.html",
+   "ok": true,
+   "bytes": 143837,
+   "sha256": "6b6c9e938e77dacf2f2b78e27f68a92f4321278b9ba98f2700c2709b5a7102e2",
+   "downloaded": "2026-12-04T03:16:59Z"
+  },
+  {
+   "project": "cdb-elgin-power-plant",
+   "url": "https://cdb.illinois.gov/content/dam/soi/en/web/cdb/procurement/elgin-mental-health/00-321-055-138-db-final-rfp.pdf",
+   "file": "data/real/pdf/cdb-elgin-power-plant/00-321-055-138-db-final-rfp.pdf",
+   "ok": true,
+   "bytes": 515414,
+   "sha256": "92f326fdd7588c8238f3bc18c7dfee823e45b16bf9cb67f691098464a021b46f",
+   "downloaded": "2026-12-04T03:17:00Z"
+  },
+  {
+   "project": "cdb-elgin-power-plant",
+   "url": "https://cdb.illinois.gov/content/dam/soi/en/web/cdb/procurement/elgin-mental-health/10-01-11-01-sp-supplement-to-sd-db-3-2017.pdf",
+   "file": "data/real/pdf/cdb-elgin-power-plant/10-01-11-01-sp-supplement-to-sd-db-3-2017.pdf",
+   "ok": true,
+   "bytes": 1808854,
+   "sha256": "3f7b4a44a8ab2f76a41cd748bddf04ee15de05ca27ee7abd1152dc262faa746e",
+   "downloaded": "2026-12-04T03:17:02Z"
+  },
+  {
+   "project": "cdb-niu-boilers",
+   "url": "https://cdb.illinois.gov/procurement/niu-boiler-plant.html",
+   "file": "data/real/pdf/cdb-niu-boilers/niu-boiler-plant.html",
+   "ok": true,
+   "bytes": 106922,
+   "sha256": "41686a68813a1e69e427f8222293edf2d303f2d5357274e65d0a85c8fb7afb61",
+   "downloaded": "2026-12-04T03:17:03Z"
+  },
+  {
+   "project": "cdb-niu-boilers",
+   "url": "https://cdb.illinois.gov/content/dam/soi/en/web/cdb/procurement/niu2/01-db-revised-rfp-822-010-127.pdf",
+   "file": "data/real/pdf/cdb-niu-boilers/01-db-revised-rfp-822-010-127.pdf",
+   "ok": true,
+   "bytes": 497590,
+   "sha256": "846f4c9012b4d7ec8c3818ae96b0f6d5d8b1a1ea41340d9319bf45bb05a482e9",
+   "downloaded": "2026-12-04T03:17:04Z"
+  },
+  {
+   "project": "cdb-niu-boilers",
+   "url": "https://cdb.illinois.gov/content/dam/soi/en/web/cdb/procurement/niu2/10-01-11-01-sp-supplement-to-sd-db-3-2017.pdf",
+   "file": "data/real/pdf/cdb-niu-boilers/10-01-11-01-sp-supplement-to-sd-db-3-2017.pdf",
+   "ok": true,
+   "bytes": 1243383,
+   "sha256": "b802f88402ef5b678ca9552cd112a5e52ca5160df793446db29549453479a245",
+   "downloaded": "2026-12-04T03:17:05Z"
+  }
+ ]
+}
