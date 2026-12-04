@@ -210,11 +210,12 @@ page('Demo 4', 'Demo 4 · live demo November 20, 2026', 'Demo 4: one record, sub
      S, 'research/demo4/index.html')
 
 # ---------- Demo 5: one model, gemma4:12b, re-tested on new real RFIs. Every number is read from the results files. ----------
-import glob as _glob, sys as _sys
+import glob as _glob, sys as _sys, json
 _sys.path.insert(0, 'tools/real')
 def jl(path):
     try: return json.load(open(path))
-    except Exception: return None
+    except Exception as e:
+        print('could not read', path, type(e).__name__, e); return None
 def P_(x): return '—' if x is None else '%d%%' % round(x * 100)
 def T(head, rows, note=''):
     return ('<div style="overflow-x:auto"><table style="%s"><thead><tr>' % TBL + ''.join('<th style="%s">%s</th>' % (TD, E(h)) for h in head) + '</tr></thead><tbody>' +
@@ -259,7 +260,13 @@ if G5:
             ['Yes/no: right / wrong / no call', '5 / 2 / 8', '%d / %d / %d' % (yes_no.get('right', 0), yes_no.get('wrong', 0), yes_no.get('no call', 0))],
             ['Wording overlap with the official answer (F1)', '%.2f' % G4['answer_overlap_f1'], '%.2f (top search result: %.2f)' % (G5['answer_overlap_f1'], G5['answer_overlap_f1_baseline_top_search_text'])],
             ['Median seconds per RFI', '%d s' % round(G4['median_seconds_per_rfi']), '%d s' % round(G5['median_seconds_per_rfi'])],
-        ], 'Sources: data/real/results/summary.json (Demo 4) and data/real/set2/results/summary.json (Demo 5). The large Illinois projects were capped at their first 60 RFIs so each run fits on one free GitHub machine.'))
+        ], 'Sources: data/real/results/summary.json (Demo 4) and data/real/set2/results/summary.json (Demo 5). The large Illinois projects were capped at their first 60 RFIs so each run fits on one free GitHub machine; Illinois Beach stopped at 45 when the machine hit its 6-hour limit.'))
+    D5.append(h2('What it means', 'What held up, and what didn’t', '') + block('Results on data it had never seen', ul([
+        '<b>Trust held up.</b> On 239 new RFIs, 89%% of its quotes were found word for word (Demo 4: 90%%), and the %d%% that weren’t (misquotes, plus %d made-up excerpt ids among %d citations) are flagged by code before anyone relies on them.' % (100 - round(G5['citations_verified'] * 100), G5['citations_fabricated_ids'], G5['citations']),
+        '<b>It handed off even more.</b> When the official answer needed new information, it sent the question to a person %d%% of the time (%d RFIs; Demo 4: 67%% of 9). Overall it asked for a person on %d%% of RFIs.' % (round(G5['new_information_flagged'] * 100), G5['new_information_n'], round(G5['asked_for_a_person'] * 100)),
+        '<b>Deciding still fails.</b> On %d yes/no RFIs it committed to an answer only %d times and was wrong on %d of those. Always answering “no” would have matched %d%%. A person makes every yes/no call.' % (G5['decision_n'], yes_no.get('right', 0) + yes_no.get('wrong', 0), yes_no.get('wrong', 0), round(S5['baselines'].get('decision_always_no', 0) * 100)),
+        '<b>It is slow on free hardware.</b> A median of %d seconds per RFI on GitHub’s 4-CPU machines, about twice Demo 4. Too slow to answer live on machines like these; fine for overnight drafting.' % round(G5['median_seconds_per_rfi']),
+        '<b>So we kept gemma4:12b</b> for drafting, quoting and routing, and kept every decision with a person, which is how ClauseStream already works.'])))
 else:
     D5.append(h2('The test', 'Did it hold up on new real RFIs?', 'Running now on GitHub’s free machines. This section fills in from data/real/set2/results/summary.json when the runs finish.'))
 # the rest of the product's AI steps, llama3.1:8b (Demo 3-4) vs gemma4:12b

@@ -23,7 +23,7 @@ Yousuf Shaik, Sriharshith Paruchuri, Nithika Yechuri · University of Washington
 | 2 · Change classifier | Oct 22 | Is a document a clarification or a change, which notice rule applies, and by when? Target 85% | 60 synthetic documents, two sets (one written independently by a teammate) | Claude (API) | **30 of 30** on both sets, right notice rule; dates right 30/30 when code counts the days, 29/30 when the agent does. Met | [/demo2/](https://info492-team6.vercel.app/demo2/) |
 | 3 · Role agents | Nov 13 | Can agents at each handoff catch seeded pricing and notice violations at submission? Target 80%, ≤1 false flag per 4 correct | 36 synthetic change proposals, 33 seeded issues | llama3.1:8b, qwen2.5:7b (free, local) | Agents **22 of 33** (llama) and 16 of 33 (qwen), and flagged clean proposals. Code-only checks 23 of 33, no false alarms. Not met | [/demo3/](https://info492-team6.vercel.app/demo3/) |
 | 4 · One record + real RFIs | Nov 20 | A shared record from sub to owner; can an agent draft RFI answers grounded in real project documents? | 173 **real** RFIs with official answers from 6 public projects; synthetic sample project for the platform | gemma4:12b, qwen3.5:9b, llama3.1:8b | On 55 RFIs all three finished: quotes real 90% / 86% / 73%; no model beat always answering "no" on yes/no (73%) | [/research/demo4/](https://info492-team6.vercel.app/research/demo4/) |
-| 5 · One model, new data | Dec | Does the model we chose for trust (gemma4:12b) hold up on real RFIs it has never seen, and on every other AI step? | Real RFIs from 9 more public projects; Demo 3–4 synthetic tests re-run | gemma4:12b | See [Demo 5](#demo-5-one-model-gemma412b-tested-on-new-real-rfis) | [/research/demo5/](https://info492-team6.vercel.app/research/demo5/) |
+| 5 · One model, new data | Dec 3–4 | Does the model we chose for trust (gemma4:12b) hold up on real RFIs it has never seen, and on every other AI step? | 239 **real** RFIs from 9 more public projects; Demo 3–4 synthetic tests re-run | gemma4:12b | Quotes real 89% (Demo 4: 90%); handed 85% of new-information questions to a person; yes/no still fails (wrong on 8 of the 17 it committed to) | [/research/demo5/](https://info492-team6.vercel.app/research/demo5/) |
 
 Each demo's folder has its own README with targets set before running, data notes and limits.
 
@@ -46,7 +46,21 @@ The agent was evaluated on **173 real RFIs** from six public projects (State of 
 
 **The test.** Same prompt, search and scoring as Demo 4, on real RFIs it had never seen, from nine more public projects (State of Maine BGS #3637, #3388, #2442; McHenry County College #24-032, #24-013; Illinois CDB Stevenson Yard, Illinois Beach, Elgin power plant, NIU boilers). Every other AI step in the product (PDF reader, contract term reader, delay drafter, record drafter) was re-run on gemma4:12b against the Demo 3–4 answer keys.
 
-**Results:** [/research/demo5/](https://info492-team6.vercel.app/research/demo5/), `data/real/set2/results/summary.json`, and the RFI Lab's Demo 5 tab.
+**Results on 239 new real RFIs** (`data/real/set2/results/summary.json`):
+
+| Measure, gemma4:12b | Demo 4 (55 RFIs) | Demo 5 (239 new RFIs) |
+|---|---|---|
+| Quotes found word for word | 90% | 89% |
+| Answers fully backed by their quotes | 92% | 86% |
+| Handed to a person when the answer needed new information | 67% of 9 | 85% of 34 |
+| Yes/no: right / wrong / no call | 5 / 2 / 8 of 15 | 9 / 8 / 35 of 52 (always "no" matches 67%) |
+| Median seconds per RFI (GitHub, 4 CPUs, no GPU) | 148 | 278 |
+
+Trust held up on new data; deciding did not. Every yes/no call stays with a person. Illinois Beach stopped at 45 of 60 RFIs when its machine hit GitHub's 6-hour limit; the three large Illinois projects were capped at their first 60 RFIs.
+
+Other AI steps on gemma4:12b (synthetic test data, vs llama3.1:8b): PDF reader 120 of 121 fields (121); record drafter right cause 13 of 15 on held-out change orders with numbers removed (9 of 15), 36 of 36 on the dev set (30). The online product's saved drafts now come from gemma4:12b. Contract reader and delay drafter: see [/research/demo5/](https://info492-team6.vercel.app/research/demo5/).
+
+Two fixes made during Demo 5: gemma4 is a "thinking" model, so every call now sets `think: false` (otherwise its answer lands outside the reply); and the scorer now checks a quote against every document piece sharing its id (two sections with the same label in one spec book shared an id). Demo 4's compared numbers did not change.
 
 | Step | Command |
 |---|---|
