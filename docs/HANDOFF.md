@@ -1,9 +1,9 @@
 # Final submission: team handoff
 
-**Status (Dec 4, 1:45 am): Demo 5 is done.** gemma4:12b ran on 239 new real RFIs, and the site, RFI Lab and README are updated. One test is still running: the contract reader and delay drafter on gemma4. Its two rows on the Demo 5 page show "running" until Sri reruns the page builder; nothing else depends on it.
+**Status (Dec 4, 1:45 am): Demo 5 is done.** gemma4:12b ran on 239 new real RFIs, and the site, RFI Lab and README are updated. One test is still running: the contract reader and delay drafter on gemma4. Its rows on the Demo 5 page say "running" until it finishes (by about 5 am); they fill in then. Nothing else depends on it.
 
 ## What's already done
-- **Demo 5 (final demo):** we settled on one model, **gemma4:12b**, because in Demo 4 its quotes checked out most often (90%) and it handed questions to a person most often when the answer needed new information (67% vs 33% for llama3.1). Demo 5 re-tests it on real RFIs it has never seen, from 9 more public projects (from Nithika's "more RFIs" list), and re-runs every other AI step in the product on it.
+- **Demo 5 (final demo):** we settled on one model, **gemma4:12b**, because in Demo 4 its quotes checked out most often (90%) and it handed questions to a person most often when the answer needed new information (67% vs 33% for llama3.1). Demo 5 re-tests it on real RFIs it has never seen, from 9 more public projects (from our "more RFIs" list), and re-runs every other AI step in the product on it.
   - Page: https://info492-team6.vercel.app/research/demo5/
   - **Results (gemma4:12b, Demo 4 → Demo 5):** quotes found word for word 90% → 89%; answers fully backed by their quotes 92% → 86%; handed to a person when the answer needed new information 67% of 9 → 85% of 34; yes/no right/wrong/no call 5/2/8 of 15 → 9/8/35 of 52 (always answering "no" matches 67%). **Trust held up on new data; deciding didn't.**
   - Other AI steps on gemma4 (synthetic tests): PDF reader 120 of 121 fields (llama3.1: 121); record drafter right cause 13 of 15 held-out, numbers hidden (llama3.1: 9). The website's saved AI drafts now come from gemma4.
