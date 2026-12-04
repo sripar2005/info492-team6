@@ -250,7 +250,8 @@ def call(system, user, schema, model=MODEL, host=HOST):
         try:
             return json.loads(txt)
         except json.JSONDecodeError:
-            if attempt: raise
+            if attempt:
+                return {"_failed": "the model's reading was not valid JSON (cut off or repeating), twice"}   # counted: every term in it is unread
             body["options"]["num_predict"] = 4000
 
 
@@ -293,7 +294,7 @@ def extract(text, model=MODEL, host=HOST, runs=1):
     raws = [call(system, user, schema, model, host) for _ in range(max(1, runs))]
     read = resolve(raws, cands, sents, headings(text))
     return {"read": read, "terms": to_terms(read), "model": model, "runs": runs, "seconds": round(time.time() - t0, 1),
-            "sentences": len(sents)}
+            "sentences": len(sents), "failed_readings": sum(1 for r in raws if r.get("_failed"))}
 
 
 def retrieval_test():
