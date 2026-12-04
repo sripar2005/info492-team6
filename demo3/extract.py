@@ -8,7 +8,7 @@ them.
 
 Used by serve_local.py (POST /api/extract with {"text": ...}). Can also be run directly:
     python3 demo3/extract.py file.pdf [file2.pdf ...]
-    python3 demo3/extract.py --test          (runs on check/samples/*.pdf, writes results/extract_test.json)
+    python3 demo3/extract.py --test          (runs on app/samples/*.pdf, writes results/extract_test.json)
 """
 import argparse
 import json
@@ -73,6 +73,7 @@ def call(text, model=MODEL, host=HOST, retries=2):
     body = {"model": model, "stream": False, "format": SCHEMA, "keep_alive": "2h",
             "options": {"temperature": 0, "num_ctx": 8192, "num_predict": 1500},
             "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": "DOCUMENT TEXT:\n\n" + text[:20000]}]}
+    if model.startswith(("gemma4", "qwen3")): body["think"] = False   # thinking models otherwise return the answer in "thinking" and leave "content" empty
     last = None
     for _ in range(retries + 1):
         try:
@@ -132,7 +133,7 @@ def main():
     ap.add_argument("--test", action="store_true")
     ap.add_argument("--model", default=MODEL)
     a = ap.parse_args()
-    files = sorted((ROOT / "check" / "samples").glob("*.pdf")) if a.test else [Path(p) for p in a.pdfs]
+    files = sorted((ROOT / "app" / "samples").glob("*.pdf")) if a.test else [Path(p) for p in a.pdfs]
     out = []
     for f in files:
         try:

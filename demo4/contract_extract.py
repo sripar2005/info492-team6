@@ -242,6 +242,7 @@ def call(system, user, schema, model=MODEL, host=HOST):
     body = {"model": model, "stream": False, "format": schema, "keep_alive": "2h",
             "options": {"temperature": 0.2, "num_ctx": 12288, "num_predict": 1500},
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
+    if model.startswith(("gemma4", "qwen3")): body["think"] = False   # thinking models otherwise return the answer in "thinking" and leave "content" empty
     req = urllib.request.Request(host + "/api/chat", data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=1200) as r:
         return json.loads(json.loads(r.read())["message"]["content"])
