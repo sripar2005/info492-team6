@@ -12,7 +12,15 @@ for s in S:
     try:
         if not os.path.exists(s['file']):
             req = urllib.request.Request(s['url'], headers={'User-Agent': 'Mozilla/5.0 (research; UW INFO 492 Team 6)'})
-            with urllib.request.urlopen(req, timeout=120) as r, open(s['file'], 'wb') as f: f.write(r.read())
+            with urllib.request.urlopen(req, timeout=120) as r: body = r.read()
+            if s['file'].endswith('.html'):
+                # Keep only the page's visible content: scripts, styles and anything key-like embedded by the site are dropped.
+                import re as _re
+                h = body.decode('utf-8', 'replace')
+                h = _re.sub(r'(?is)<(script|style|noscript|iframe)\b.*?</\1>', '', h)
+                h = _re.sub(r'(?i)\b(AIza[0-9A-Za-z_\-]{20,}|[A-Za-z0-9_\-]{32,})\b', '[removed]', h)
+                body = h.encode('utf-8')
+            with open(s['file'], 'wb') as f: f.write(body)
             time.sleep(1)
         b = open(s['file'], 'rb').read()
         if not s['file'].endswith('.html') and not b.startswith(b'%PDF'): raise ValueError('not a PDF (got %r)' % b[:20])   # project pages that list RFI answers are saved as HTML
