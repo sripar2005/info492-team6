@@ -188,7 +188,7 @@
   var cases = null, saved = null;
   function loadSaved() {
     if (saved) return Promise.resolve(saved);
-    return fetch('/demo4/results/fragnet_runs.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { saved = j || { cases: [] }; return saved; }).catch(function () { saved = { cases: [] }; return saved; });
+    return fetch('/demo4/results/fragnet_runs_gemma4_12b.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { saved = j || { cases: [] }; return saved; }).catch(function () { saved = { cases: [] }; return saved; });
   }
 
   function log(who, text) { DX.log.push({ at: new Date().toISOString(), who: who, text: text }); }

@@ -1,12 +1,12 @@
 # Final submission: team handoff
 
-**Status (Dec 4, 1:45 am): Demo 5 is done.** gemma4:12b ran on 239 new real RFIs, and the site, RFI Lab and README are updated. One test is still running: the contract reader and delay drafter on gemma4. Its rows on the Demo 5 page say "running" until it finishes (by about 5 am); they fill in then. Nothing else depends on it.
+**Status (Dec 4, 4 am): everything is done.** gemma4:12b ran on 239 new real RFIs and on every other AI step. The site, RFI Lab and README are updated.
 
 ## What's already done
 - **Demo 5 (final demo):** we settled on one model, **gemma4:12b**, because in Demo 4 its quotes checked out most often (90%) and it handed questions to a person most often when the answer needed new information (67% vs 33% for llama3.1). Demo 5 re-tests it on real RFIs it has never seen, from 9 more public projects (from our "more RFIs" list), and re-runs every other AI step in the product on it.
   - Page: https://info492-team6.vercel.app/research/demo5/
   - **Results (gemma4:12b, Demo 4 → Demo 5):** quotes found word for word 90% → 89%; answers fully backed by their quotes 92% → 86%; handed to a person when the answer needed new information 67% of 9 → 85% of 34; yes/no right/wrong/no call 5/2/8 of 15 → 9/8/35 of 52 (always answering "no" matches 67%). **Trust held up on new data; deciding didn't.**
-  - Other AI steps on gemma4 (synthetic tests): PDF reader 120 of 121 fields (llama3.1: 121); record drafter right cause 13 of 15 held-out, numbers hidden (llama3.1: 9). The website's saved AI drafts now come from gemma4.
+  - Other AI steps on gemma4 (synthetic tests): PDF reader 120 of 121 fields (llama3.1: 121); record drafter right cause 13 of 15 held-out, numbers hidden (llama3.1: 9). Delay drafter: 3 of 5 held-out change orders exact (llama3.1: 2). The website's saved drafts now come from gemma4. **One exception:** gemma4 failed the contract term reader (all three readings of one contract were invalid output, and it got 11 of 15 on the held-out contract vs llama3.1's 12), so that one step stays on llama3.1:8b. Say so if asked why we didn't fully switch.
   - RFI Lab, each RFI side by side: https://info492-team6.vercel.app/app/#runs
 - **GitHub README:** fully rewritten for the final submission: all 5 demos, the RFI Lab (our Agent runs page), what runs where (nothing runs continuously in the cloud; GitHub Actions on demand, Vercel static site, Supabase database), code, data, prompts, dependencies. https://github.com/sripar2005/info492-team6#readme
 - **Interview summaries** (roles only, no names): [`docs/interviews.md`](interviews.md)

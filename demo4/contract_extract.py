@@ -26,7 +26,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 HOST = os.environ.get("OLLAMA_HOST_URL", "http://localhost:11434")
-MODEL = os.environ.get("LOCAL_MODEL", "gemma4:12b")   # Demo 5: one model for every AI step (see research/demo5)
+MODEL = os.environ.get("LOCAL_MODEL", "llama3.1:8b")   # the one step that stays on llama3.1: gemma4:12b failed every reading of contract B in Demo 5 (research/demo5)
 
 FEE_ON = ["CM direct costs", "subcontractor quotes", "NSS items", "SGC items", "bond and insurance", "B&O tax", "permit fees", "extended SGC (time)"]
 FEE_WORDS = {"CM direct costs": ["cost of the work", "cm direct", "direct cost", "cm's own"], "subcontractor quotes": ["subcontract"],

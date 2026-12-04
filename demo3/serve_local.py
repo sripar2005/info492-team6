@@ -30,7 +30,8 @@ import draft as record_draft  # noqa: E402
 CASES = {c["id"]: c for c in json.loads((ROOT / "demo3" / "data" / "cases.json").read_text())["cases"]}
 CONTRACT = agents.CONTRACT_FILE.read_text(encoding="utf-8")
 RULES = agents.rule_card()
-MODEL = os.environ.get("LOCAL_MODEL", "gemma4:12b")   # Demo 5: one model for every AI step (see research/demo5)
+MODEL = os.environ.get("LOCAL_MODEL", "gemma4:12b")   # Demo 5: gemma4:12b for every AI step (see research/demo5) ...
+CONTRACT_MODEL = os.environ.get("CONTRACT_MODEL", "llama3.1:8b")   # ... except reading contract terms, where gemma4 failed contract B
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -64,7 +65,7 @@ class Handler(SimpleHTTPRequestHandler):
             if len(text) < 200:
                 return self._json(400, {"error": "No readable contract text. A scanned image PDF has no text layer to read."})
             try:
-                return self._json(200, contract_extract.extract(text, MODEL, runs=int(req.get("runs") or 1)))
+                return self._json(200, contract_extract.extract(text, CONTRACT_MODEL, runs=int(req.get("runs") or 1)))
             except Exception as e:  # noqa: BLE001
                 return self._json(502, {"error": f"The local model did not answer ({type(e).__name__}). Is Ollama running?"})
         if self.path.startswith("/api/draft"):

@@ -58,7 +58,7 @@ The agent was evaluated on **173 real RFIs** from six public projects (State of 
 
 Trust held up on new data; deciding did not. Every yes/no call stays with a person. Illinois Beach stopped at 45 of 60 RFIs when its machine hit GitHub's 6-hour limit; the three large Illinois projects were capped at their first 60 RFIs.
 
-Other AI steps on gemma4:12b (synthetic test data, vs llama3.1:8b): PDF reader 120 of 121 fields (121); record drafter right cause 13 of 15 on held-out change orders with numbers removed (9 of 15), 36 of 36 on the dev set (30). The online product's saved drafts now come from gemma4:12b. Contract reader and delay drafter: see [/research/demo5/](https://info492-team6.vercel.app/research/demo5/).
+Other AI steps on gemma4:12b (synthetic test data, vs llama3.1:8b): PDF reader 120 of 121 fields (121); record drafter right cause 13 of 15 on held-out change orders with numbers removed (9 of 15), 36 of 36 on the dev set (30). The online product's saved drafts now come from gemma4:12b. Delay drafter: days of delay exactly right on 3 of 5 held-out change orders (llama3.1:8b: 2 of 5) and 10 of 10 on dev; the product's saved delay drafts now come from gemma4. **Contract term reader: gemma4 failed.** Every one of its three readings of contract B was invalid output (cut off or repeating, even with a retry), and on the held-out contract it got 11 of 15 terms right (llama3.1:8b: 12 of 15). So contract reading is the one step that stays on llama3.1:8b (`CONTRACT_MODEL`).
 
 Two fixes made during Demo 5: gemma4 is a "thinking" model, so every call now sets `think: false` (otherwise its answer lands outside the reply); and the scorer now checks a quote against every document piece sharing its id (two sections with the same label in one spec book shared an id). Demo 4's compared numbers did not change.
 
@@ -85,7 +85,7 @@ Nothing runs continuously on a cloud server, and no AI runs in the cloud.
 | Website and product (static pages) | Vercel, from `main` | Always on | Deploys on every push. Online, the AI parts show **saved runs**; nothing is sent to an AI provider |
 | Database for real projects | Supabase (free tier) | Always on | `supabase/migrations/0003_platform.sql`, row-level security. The site only gets the public anon key (`api/config.js`); the service key is never used |
 | Model runs and tests | GitHub Actions (free runners: 4 CPUs, 16 GB, no GPU) | On demand only | `.github/workflows/`: real RFI evaluation, scoring, fetch, PDF reader, contract and delay tests, record drafter. Each run commits its results |
-| Live AI on a laptop | `demo3/serve_local.py` with Ollama | When someone runs it | Runs the AI steps on your own machine (default model gemma4:12b). Tested on a MacBook Pro M2, 16 GB |
+| Live AI on a laptop | `demo3/serve_local.py` with Ollama | When someone runs it | Runs the AI steps on your own machine: gemma4:12b, except contract term reading on llama3.1:8b. Tested on a MacBook Pro M2, 16 GB |
 
 ## Code
 | Folder | What |
@@ -127,6 +127,7 @@ Summaries of every stakeholder round, by role only: [`docs/interviews.md`](docs/
 ## Run it
 ```bash
 ollama pull gemma4:12b
+ollama pull llama3.1:8b              # contract term reading only
 python3 demo3/serve_local.py          # site at http://localhost:8000/ with live AI on your machine
 ```
 Without Ollama, open the live site; it uses saved runs.

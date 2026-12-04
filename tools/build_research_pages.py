@@ -289,6 +289,7 @@ def drf(path, k):
 steps5 = [
     ['PDF reader: copies the numbers off a change proposal (5 sample PDFs)', ext('demo3/results/extract_score.json'), ext('demo3/results/extract_score_gemma4_12b.json')],
     ['Contract term reader, contract it was tuned on (A)', con('demo4/results/contract_test_llama3.1_8b.json', 'A'), con('demo4/results/contract_test_gemma4_12b.json', 'A')],
+    ['Contract term reader, contract B (seen while tuning)', con('demo4/results/contract_test_llama3.1_8b.json', 'B'), (lambda d: d and ('0 of 16: all %d readings were invalid output' % d['readings']['B']['failed_readings'] if d['readings']['B'].get('failed_readings') else con('demo4/results/contract_test_gemma4_12b.json', 'B')))(jl('demo4/results/contract_test_gemma4_12b.json'))],
     ['Contract term reader, held-out contract (C)', con('demo4/results/contract_test_llama3.1_8b.json', 'C'), con('demo4/results/contract_test_gemma4_12b.json', 'C')],
     ['Delay drafter: days of delay exactly right, held-out change orders', frag('demo4/results/fragnet_runs_llama3.1_8b.json', 'heldout'), frag('demo4/results/fragnet_runs_gemma4_12b.json', 'heldout')],
     ['Record drafter: right cause document, test set, numbers removed', drf('record/results/draft_llama3.1_8b.json', 'test/blind'), drf('record/results/draft_gemma4_12b.json', 'test/blind')],
@@ -296,7 +297,8 @@ steps5 = [
 D5.append(h2('The rest of the product', 'Every AI step, re-run on gemma4:12b',
     'Settling on one model means every AI step in ClauseStream uses it, not only the RFI responder. These steps run on the synthetic sample project (written by our team with AI assistance) against answer keys, so they are tests of the method, not real-world figures.') +
     T(['AI step (synthetic test data)', 'llama3.1:8b (Demos 3–4)', 'gemma4:12b (Demo 5)'], [[a, b or '—', c or 'running'] for a, b, c in steps5],
-      'Sources: demo3/results/extract_score*.json, demo4/results/contract_test_*.json and fragnet_runs_*.json, record/results/draft_*.json. Code still does every calculation (markups, delay days, cost per day); the model only reads, drafts and cites.'))
+      'Sources: demo3/results/extract_score*.json, demo4/results/contract_test_*.json and fragnet_runs_*.json, record/results/draft_*.json. Code still does every calculation (markups, delay days, cost per day); the model only reads, drafts and cites.') +
+    para('<b>The one exception: contract term reading stays on llama3.1:8b.</b> On contract B every gemma4 reading came back as invalid output (cut off or repeating, even after a retry with more room), and on the held-out contract it was one term worse. gemma4 is better or equal on every other step, so the product uses it everywhere else.'))
 D5.append(h2('Reproduce', 'Code, data and how to rerun it', 'Everything is in the repository; nothing is edited by hand.') + rows([
     ('New source list and checksums', 'data/real/sources_set2.json, data/real/manifest_set2.json', GH + '/tree/main/data/real'),
     ('Extraction', 'tools/real/extract_set2.py: five log formats, including agency web pages', GH + '/blob/main/tools/real/extract_set2.py'),
