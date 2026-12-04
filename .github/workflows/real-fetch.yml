@@ -1,7 +1,12 @@
 # Downloads the public construction records (RFI logs, contracts) into data/real/ with a checksum manifest.
 # Actions -> "Fetch public records" -> Run workflow. No keys, no cost.
 name: Fetch public records
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      set:
+        description: "Which source list: 1 (Demo 4) or 2 (Demo 5)"
+        default: "1"
 permissions:
   contents: write
 jobs:
@@ -11,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Download
-        run: python3 tools/real/fetch.py
+        run: python3 tools/real/fetch.py ${{ inputs.set }}
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"

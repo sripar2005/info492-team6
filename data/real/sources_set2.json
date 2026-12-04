@@ -1,0 +1,125 @@
+{
+ "note": "Set 2 (Demo 5): public RFI logs and contract documents for 10 more public projects, from the team list \"more_rfis\" (Tier A: RFI log + contract text). Downloaded by .github/workflows/real-fetch.yml with input set=2; checksums in data/real/manifest_set2.json.",
+ "sources": [
+  {
+   "project": "maine-3637-sebago-lake",
+   "url": "https://www.maine.gov/dafs/bgs/sites/maine.gov.dafs.bgs/files/inline-files/3637%20Addendum%201%20%28rev%29%20DACF%20SLSP%20Parking.pdf",
+   "file": "data/real/pdf/maine-3637-sebago-lake/3637_Addendum_1_rev_DACF_SLSP_Parking.pdf"
+  },
+  {
+   "project": "maine-3637-sebago-lake",
+   "url": "https://maine.gov/dafs/bgs/sites/maine.gov.dafs.bgs/files/inline-files/3637%20Project%20Specifications%20Sebago%20Lake%20Parking.pdf",
+   "file": "data/real/pdf/maine-3637-sebago-lake/3637_Project_Specifications_Sebago_Lake_Parking.pdf"
+  },
+  {
+   "project": "maine-3388-bangor-ang",
+   "url": "https://www.maine.gov/dafs/bgs/sites/maine.gov.dafs.bgs/files/inline-files/3388%20Addendum%201%20DVEM.pdf",
+   "file": "data/real/pdf/maine-3388-bangor-ang/3388_Addendum_1_DVEM.pdf"
+  },
+  {
+   "project": "maine-3388-bangor-ang",
+   "url": "https://www.maine.gov/dafs/bgs/sites/maine.gov.dafs.bgs/files/inline-files/3388%20Project%20Manual%20DVEM.pdf",
+   "file": "data/real/pdf/maine-3388-bangor-ang/3388_Project_Manual_DVEM.pdf"
+  },
+  {
+   "project": "maine-2442-fire-alarm",
+   "url": "https://www.maine.gov/dafs/bgs/sites/maine.gov.dafs.bgs/files/inline-files/2442%20Addendum2.pdf",
+   "file": "data/real/pdf/maine-2442-fire-alarm/2442_Addendum2.pdf"
+  },
+  {
+   "project": "maine-2442-fire-alarm",
+   "url": "https://www.maine.gov/dafs/bgs/sites/maine.gov.dafs.bgs/files/inline-files/2442%20Specs_R1.pdf",
+   "file": "data/real/pdf/maine-2442-fire-alarm/2442_Specs_R1.pdf"
+  },
+  {
+   "project": "maine-3894-meddybemps",
+   "url": "https://www.maine.gov/dafs/bgs/sites/maine.gov.dafs.bgs/files/inline-files/3894%20Addendum%201%20DMR.pdf",
+   "file": "data/real/pdf/maine-3894-meddybemps/3894_Addendum_1_DMR.pdf"
+  },
+  {
+   "project": "maine-3894-meddybemps",
+   "url": "https://www.maine.gov/dafs/bgs/sites/maine.gov.dafs.bgs/files/inline-files/3894%20Specifications%20DACF.pdf",
+   "file": "data/real/pdf/maine-3894-meddybemps/3894_Specifications_DACF.pdf"
+  },
+  {
+   "project": "mcc-24032-health-science",
+   "url": "https://www.mchenry.edu/bid/bids/2025/2025.03.13---MCC-2024-Health-Science-Reno---ADDENDUM-3.pdf",
+   "file": "data/real/pdf/mcc-24032-health-science/2025.03.13---MCC-2024-Health-Science-Reno---ADDENDUM-3.pdf"
+  },
+  {
+   "project": "mcc-24032-health-science",
+   "url": "https://www.mchenry.edu/bid/2025.02.18---MCC-2024-Health-Science-Reno---IFB_SPEC.pdf",
+   "file": "data/real/pdf/mcc-24032-health-science/2025.02.18---MCC-2024-Health-Science-Reno---IFB_SPEC.pdf"
+  },
+  {
+   "project": "mcc-24013-bp1",
+   "url": "https://mchenry.edu/bid/bids/2025/2024.08.15---MCC-2024-Reno-BP1---ADDENDUM-2.pdf",
+   "file": "data/real/pdf/mcc-24013-bp1/2024.08.15---MCC-2024-Reno-BP1---ADDENDUM-2.pdf"
+  },
+  {
+   "project": "mcc-24013-bp1",
+   "url": "https://www.mchenry.edu/bid/2024.07.24---MCC-2024-Reno-BP1---IFB_SPECS.pdf",
+   "file": "data/real/pdf/mcc-24013-bp1/2024.07.24---MCC-2024-Reno-BP1---IFB_SPECS.pdf"
+  },
+  {
+   "project": "cdb-stevenson-yard",
+   "url": "https://cdb.illinois.gov/procurement/stevenson-maintenance-building.html",
+   "file": "data/real/pdf/cdb-stevenson-yard/stevenson-maintenance-building.html"
+  },
+  {
+   "project": "cdb-stevenson-yard",
+   "url": "https://cdb.illinois.gov/content/dam/soi/en/web/cdb/procurement/stevenson/01-db-rfp-630-128-005.pdf",
+   "file": "data/real/pdf/cdb-stevenson-yard/01-db-rfp-630-128-005.pdf"
+  },
+  {
+   "project": "cdb-stevenson-yard",
+   "url": "https://cdb.illinois.gov/content/dam/soi/en/web/cdb/procurement/stevenson/10-01-11-01-sp-supplement-to-sd-db-3-2017.pdf",
+   "file": "data/real/pdf/cdb-stevenson-yard/10-01-11-01-sp-supplement-to-sd-db-3-2017.pdf"
+  },
+  {
+   "project": "cdb-illinois-beach",
+   "url": "https://cdb.illinois.gov/procurement/illinois-beach-state-park-shoreline-stabilization.html",
+   "file": "data/real/pdf/cdb-illinois-beach/illinois-beach-state-park-shoreline-stabilization.html"
+  },
+  {
+   "project": "cdb-illinois-beach",
+   "url": "https://cdb.illinois.gov/content/dam/soi/en/web/cdb/procurement/illinois-state-beach/00-102-311-099-db-final-rfp.pdf",
+   "file": "data/real/pdf/cdb-illinois-beach/00-102-311-099-db-final-rfp.pdf"
+  },
+  {
+   "project": "cdb-illinois-beach",
+   "url": "https://cdb.illinois.gov/content/dam/soi/en/web/cdb/procurement/illinois-state-beach/10-01-11-01-sp-supplement-to-sd-db-3-2017.pdf",
+   "file": "data/real/pdf/cdb-illinois-beach/10-01-11-01-sp-supplement-to-sd-db-3-2017.pdf"
+  },
+  {
+   "project": "cdb-elgin-power-plant",
+   "url": "https://cdb.illinois.gov/procurement/replace-power-plant-at-elgin-mental-health-center.html",
+   "file": "data/real/pdf/cdb-elgin-power-plant/replace-power-plant-at-elgin-mental-health-center.html"
+  },
+  {
+   "project": "cdb-elgin-power-plant",
+   "url": "https://cdb.illinois.gov/content/dam/soi/en/web/cdb/procurement/elgin-mental-health/00-321-055-138-db-final-rfp.pdf",
+   "file": "data/real/pdf/cdb-elgin-power-plant/00-321-055-138-db-final-rfp.pdf"
+  },
+  {
+   "project": "cdb-elgin-power-plant",
+   "url": "https://cdb.illinois.gov/content/dam/soi/en/web/cdb/procurement/elgin-mental-health/10-01-11-01-sp-supplement-to-sd-db-3-2017.pdf",
+   "file": "data/real/pdf/cdb-elgin-power-plant/10-01-11-01-sp-supplement-to-sd-db-3-2017.pdf"
+  },
+  {
+   "project": "cdb-niu-boilers",
+   "url": "https://cdb.illinois.gov/procurement/niu-boiler-plant.html",
+   "file": "data/real/pdf/cdb-niu-boilers/niu-boiler-plant.html"
+  },
+  {
+   "project": "cdb-niu-boilers",
+   "url": "https://cdb.illinois.gov/content/dam/soi/en/web/cdb/procurement/niu2/01-db-revised-rfp-822-010-127.pdf",
+   "file": "data/real/pdf/cdb-niu-boilers/01-db-revised-rfp-822-010-127.pdf"
+  },
+  {
+   "project": "cdb-niu-boilers",
+   "url": "https://cdb.illinois.gov/content/dam/soi/en/web/cdb/procurement/niu2/10-01-11-01-sp-supplement-to-sd-db-3-2017.pdf",
+   "file": "data/real/pdf/cdb-niu-boilers/10-01-11-01-sp-supplement-to-sd-db-3-2017.pdf"
+  }
+ ]
+}
