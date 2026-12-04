@@ -1,6 +1,6 @@
 # Final submission: team handoff
 
-**Status: Demo 5 runs are in progress (started Dec 3, 7:20 pm). This file is updated automatically when they finish, expected about 10:30 pm Dec 3.** If this line still says "in progress" when you read it, the numbers below aren't final yet.
+**Status: Demo 5 runs are in progress (started Dec 3, 7:20 pm). gemma4 is taking about 4–5 minutes per RFI on GitHub's free machines, so the largest projects finish around 1 am Dec 4. This file is updated when they finish.** If this line still says "in progress" when you read it, the numbers below aren't final yet.
 
 ## What's already done
 - **Demo 5 (final demo):** we settled on one model, **gemma4:12b**, because in Demo 4 its quotes checked out most often (90%) and it handed questions to a person most often when the answer needed new information (67% vs 33% for llama3.1). Demo 5 re-tests it on real RFIs it has never seen, from 9 more public projects (from Nithika's "more RFIs" list), and re-runs every other AI step in the product on it.
