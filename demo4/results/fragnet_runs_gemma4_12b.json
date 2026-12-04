@@ -1,0 +1,2374 @@
+{
+ "meta": {
+  "model": "gemma4:12b",
+  "runs": 3,
+  "date": "2026-12-04",
+  "synthetic": true
+ },
+ "summary": {
+  "dev": {
+   "delay_exact": 10,
+   "delay_within_2": 10,
+   "critical_same": 10,
+   "links_same": 10,
+   "agreed": 10,
+   "of": 10,
+   "exact_when_agreed": "10/10",
+   "exact_when_disagreed": "0/0"
+  },
+  "test": {
+   "delay_exact": 3,
+   "delay_within_2": 3,
+   "critical_same": 4,
+   "links_same": 4,
+   "agreed": 4,
+   "of": 4,
+   "exact_when_agreed": "3/4",
+   "exact_when_disagreed": "0/0"
+  },
+  "heldout": {
+   "delay_exact": 3,
+   "delay_within_2": 3,
+   "critical_same": 3,
+   "links_same": 3,
+   "agreed": 2,
+   "of": 5,
+   "exact_when_agreed": "2/2",
+   "exact_when_disagreed": "1/3"
+  }
+ },
+ "cases": [
+  {
+   "id": "CP-0401",
+   "split": "dev",
+   "scenario": "On critical path, Owner-caused, accurate claim",
+   "key_delay": 11,
+   "draft_delay": 11,
+   "key_critical": true,
+   "draft_critical": true,
+   "delay_exact": true,
+   "delay_within_2": true,
+   "critical_same": true,
+   "links_same": true,
+   "agreed": true,
+   "fragnet": {
+    "activities": [
+     {
+      "id": "F-1",
+      "name": "Excavate, form and pour stage lift pit",
+      "duration": 6
+     }
+    ],
+    "relationships": [
+     {
+      "pred": "A1420",
+      "succ": "F-1",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "pred": "F-1",
+      "succ": "A1430",
+      "type": "FS",
+      "lag": 0
+     }
+    ]
+   },
+   "drafts": [
+    {
+     "activities": [
+      {
+       "id": "F-1",
+       "name": "Excavate, form and pour stage lift pit",
+       "duration": 6
+      }
+     ],
+     "relationships": [
+      {
+       "pred": "A1420",
+       "succ": "F-1",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-1",
+       "succ": "A1430",
+       "type": "FS",
+       "lag": 0
+      }
+     ]
+    },
+    {
+     "activities": [
+      {
+       "id": "F-1",
+       "name": "Excavate, form and pour stage lift pit",
+       "duration": 6
+      }
+     ],
+     "relationships": [
+      {
+       "pred": "A1420",
+       "succ": "F-1",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-1",
+       "succ": "A1430",
+       "type": "FS",
+       "lag": 0
+      }
+     ]
+    },
+    {
+     "activities": [
+      {
+       "id": "F-1",
+       "name": "Excavate, form and pour stage lift pit",
+       "duration": 6
+      }
+     ],
+     "relationships": [
+      {
+       "pred": "A1420",
+       "succ": "F-1",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-1",
+       "succ": "A1430",
+       "type": "FS",
+       "lag": 0
+      }
+     ]
+    }
+   ],
+   "notes": [],
+   "error": null,
+   "seconds": 228.3
+  },
+  {
+   "id": "CP-0402",
+   "split": "test",
+   "scenario": "On critical path, Architect-caused, accurate claim",
+   "key_delay": 7,
+   "draft_delay": 21,
+   "key_critical": true,
+   "draft_critical": true,
+   "delay_exact": false,
+   "delay_within_2": false,
+   "critical_same": true,
+   "links_same": true,
+   "agreed": true,
+   "fragnet": {
+    "activities": [
+     {
+      "id": "F-1",
+      "name": "Field-weld revised gym truss bearing assemblies (RFI-214)",
+      "duration": 4
+     }
+    ],
+    "relationships": [
+     {
+      "pred": "A1460",
+      "succ": "F-1",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "pred": "F-1",
+      "succ": "A1470",
+      "type": "FS",
+      "lag": 0
+     }
+    ]
+   },
+   "drafts": [
+    {
+     "activities": [
+      {
+       "id": "F-1",
+       "name": "Field-weld revised gym truss bearing assemblies (RFI-214)",
+       "duration": 4
+      }
+     ],
+     "relationships": [
+      {
+       "pred": "A1460",
+       "succ": "F-1",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-1",
+       "succ": "A1470",
+       "type": "FS",
+       "lag": 0
+      }
+     ]
+    },
+    {
+     "activities": [
+      {
+       "id": "F-1",
+       "name": "Field-weld revised gym truss bearing assemblies (RFI-214)",
+       "duration": 4
+      }
+     ],
+     "relationships": [
+      {
+       "pred": "A1460",
+       "succ": "F-1",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-1",
+       "succ": "A1470",
+       "type": "FS",
+       "lag": 0
+      }
+     ]
+    },
+    {
+     "activities": [
+      {
+       "id": "F-1",
+       "name": "Field-weld revised gym truss bearing assemblies (RFI-214)",
+       "duration": 4
+      }
+     ],
+     "relationships": [
+      {
+       "pred": "A1460",
+       "succ": "F-1",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-1",
+       "succ": "A1470",
+       "type": "FS",
+       "lag": 0
+      }
+     ]
+    }
+   ],
+   "notes": [
+    "Link A1460 -> F-1 had a 15-day wait; set to 0. Waiting time should be its own activity with a reason."
+   ],
+   "error": null,
+   "seconds": 215.4
+  },
+  {
+   "id": "CP-0403",
+   "split": "dev",
+   "scenario": "On critical path, Owner-caused, claim stated in working days",
+   "key_delay": 12,
+   "draft_delay": 12,
+   "key_critical": true,
+   "draft_critical": true,
+   "delay_exact": true,
+   "delay_within_2": true,
+   "critical_same": true,
+   "links_same": true,
+   "agreed": true,
+   "fragnet": {
+    "activities": [
+     {
+      "id": "F-1",
+      "name": "Install acoustic wall panels - addition music rooms",
+      "duration": 7
+     }
+    ],
+    "relationships": [
+     {
+      "pred": "A1760",
+      "succ": "F-1",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "pred": "F-1",
+      "succ": "A1740",
+      "type": "FS",
+      "lag": 0
+     }
+    ]
+   },
+   "drafts": [
+    {
+     "activities": [
+      {
+       "id": "F-1",
+       "name": "Install acoustic wall panels - addition music rooms",
+       "duration": 7
+      }
+     ],
+     "relationships": [
+      {
+       "pred": "A1760",
+       "succ": "F-1",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-1",
+       "succ": "A1740",
+       "type": "FS",
+       "lag": 0
+      }
+     ]
+    },
+    {
+     "activities": [
+      {
+       "id": "F-1",
+       "name": "Install acoustic wall panels - addition music rooms",
+       "duration": 7
+      }
+     ],
+     "relationships": [
+      {
+       "pred": "A1760",
+       "succ": "F-1",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-1",
+       "succ": "A1740",
+       "type": "FS",
+       "lag": 0
+      }
+     ]
+    },
+    {
+     "activities": [
+      {
+       "id": "F-1",
+       "name": "Install acoustic wall panels - addition music rooms",
+       "duration": 7
+      }
+     ],
+     "relationships": [
+      {
+       "pred": "A1760",
+       "succ": "F-1",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-1",
+       "succ": "A1740",
+       "type": "FS",
+       "lag": 0
+      }
+     ]
+    }
+   ],
+   "notes": [],
+   "error": null,
+   "seconds": 203.6
+  },
+  {
+   "id": "CP-0404",
+   "split": "dev",
+   "scenario": "Off critical path (sitework float), Owner-caused, days claimed",
+   "key_delay": 0,
+   "draft_delay": 0,
+   "key_critical": false,
+   "draft_critical": false,
+   "delay_exact": true,
+   "delay_within_2": true,
+   "critical_same": true,
+   "links_same": true,
+   "agreed": true,
+   "fragnet": {
+    "activities": [
+     {
+      "id": "F-1",
+      "name": "Install added play structure and surfacing",
+      "duration": 10
+     }
+    ],
+    "relationships": [
+     {
+      "pred": "A2140",
+      "succ": "F-1",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "pred": "F-1",
+      "succ": "A2170",
+      "type": "FS",
+      "lag": 0
+     }
+    ]
+   },
+   "drafts": [
+    {
+     "activities": [
+      {
+       "id": "F-1",
+       "name": "Install added play structure and surfacing",
+       "duration": 10
+      }
+     ],
+     "relationships": [
+      {
+       "pred": "A2140",
+       "succ": "F-1",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-1",
+       "succ": "A2170",
+       "type": "FS",
+       "lag": 0
+      }
+     ]
+    },
+    {
+     "activities": [
+      {
+       "id": "F-1",
+       "name": "Install added play structure and surfacing",
+       "duration": 10
+      }
+     ],
+     "relationships": [
+      {
+       "pred": "A2140",
+       "succ": "F-1",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-1",
+       "succ": "A2170",
+       "type": "FS",
+       "lag": 0
+      }
+     ]
+    },
+    {
+     "activities": [
+      {
+       "id": "F-1",
+       "name": "Install added play structure and surfacing",
+       "duration": 10
+      }
+     ],
+     "relationships": [
+      {
+       "pred": "A2140",
+       "succ": "F-1",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-1",
+       "succ": "A2170",
+       "type": "FS",
+       "lag": 0
+      }
+     ]
+    }
+   ],
+   "notes": [],
+   "error": null,
+   "seconds": 218.4
+  },
+  {
+   "id": "CP-0405",
+   "split": "dev",
+   "scenario": "Off critical path (existing-building float), Architect-caused, days claimed",
+   "key_delay": 0,
+   "draft_delay": 0,
+   "key_critical": false,
+   "draft_critical": false,
+   "delay_exact": true,
+   "delay_within_2": true,
+   "critical_same": true,
+   "links_same": true,
+   "agreed": true,
+   "fragnet": {
+    "activities": [
+     {
+      "id": "F-1",
+      "name": "Rework casework blocking - Wing A (ASI-061)",
+      "duration": 8
+     }
+    ],
+    "relationships": [
+     {
+      "pred": "A1700",
+      "succ": "F-1",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "pred": "F-1",
+      "succ": "A1750",
+      "type": "FS",
+      "lag": 0
+     }
+    ]
+   },
+   "drafts": [
+    {
+     "activities": [
+      {
+       "id": "F-1",
+       "name": "Rework casework blocking - Wing A (ASI-061)",
+       "duration": 8
+      }
+     ],
+     "relationships": [
+      {
+       "pred": "A1700",
+       "succ": "F-1",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-1",
+       "succ": "A1750",
+       "type": "FS",
+       "lag": 0
+      }
+     ]
+    },
+    {
+     "activities": [
+      {
+       "id": "F-1",
+       "name": "Rework casework blocking - Wing A (ASI-061)",
+       "duration": 8
+      }
+     ],
+     "relationships": [
+      {
+       "pred": "A1700",
+       "succ": "F-1",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-1",
+       "succ": "A1750",
+       "type": "FS",
+       "lag": 0
+      }
+     ]
+    },
+    {
+     "activities": [
+      {
+       "id": "F-1",
+       "name": "Rework casework blocking - Wing A (ASI-061)",
+       "duration": 8
+      }
+     ],
+     "relationships": [
+      {
+       "pred": "A1700",
+       "succ": "F-1",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-1",
+       "succ": "A1750",
+       "type": "FS",
+       "lag": 0
+      }
+     ]
+    }
+   ],
+   "notes": [],
+   "error": null,
+   "seconds": 225.0
+  },
+  {
+   "id": "CP-0406",
+   "split": "dev",
+   "scenario": "Partial float consumption, Owner-caused, full event duration claimed",
+   "key_delay": 10,
+   "draft_delay": 10,
+   "key_critical": true,
+   "draft_critical": true,
+   "delay_exact": true,
+   "delay_within_2": true,
+   "critical_same": true,
+   "links_same": true,
+   "agreed": true,
+   "fragnet": {
+    "activities": [
+     {
+      "id": "F-1",
+      "name": "PV-ready blocking and added roof insulation - addition",
+      "duration": 12
+     }
+    ],
+    "relationships": [
+     {
+      "pred": "A1470",
+      "succ": "F-1",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "pred": "F-1",
+      "succ": "A1520",
+      "type": "FS",
+      "lag": 0
+     }
+    ]
+   },
+   "drafts": [
+    {
+     "activities": [
+      {
+       "id": "F-1",
+       "name": "PV-ready blocking and added roof insulation - addition",
+       "duration": 12
+      }
+     ],
+     "relationships": [
+      {
+       "pred": "A1470",
+       "succ": "F-1",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-1",
+       "succ": "A1520",
+       "type": "FS",
+       "lag": 0
+      }
+     ]
+    },
+    {
+     "activities": [
+      {
+       "id": "F-1",
+       "name": "PV-ready blocking and added roof insulation - addition",
+       "duration": 12
+      }
+     ],
+     "relationships": [
+      {
+       "pred": "A1470",
+       "succ": "F-1",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-1",
+       "succ": "A1520",
+       "type": "FS",
+       "lag": 0
+      }
+     ]
+    },
+    {
+     "activities": [
+      {
+       "id": "F-1",
+       "name": "PV-ready blocking and added roof insulation - addition",
+       "duration": 12
+      }
+     ],
+     "relationships": [
+      {
+       "pred": "A1470",
+       "succ": "F-1",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-1",
+       "succ": "A1520",
+       "type": "FS",
+       "lag": 0
+      }
+     ]
+    }
+   ],
+   "notes": [],
+   "error": null,
+   "seconds": 213.2
+  },
+  {
+   "id": "CP-0407",
+   "split": "test",
+   "scenario": "On critical path, Architect-caused, padded claim",
+   "key_delay": 7,
+   "draft_delay": 7,
+   "key_critical": true,
+   "draft_critical": true,
+   "delay_exact": true,
+   "delay_within_2": true,
+   "critical_same": true,
+   "links_same": true,
+   "agreed": true,
+   "fragnet": {
+    "activities": [
+     {
+      "id": "F-1",
+      "name": "Install storefront head subframing (RFI-233)",
+      "duration": 4
+     }
+    ],
+    "relationships": [
+     {
+      "pred": "A1510",
+      "succ": "F-1",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "pred": "F-1",
+      "succ": "A1530",
+      "type": "FS",
+      "lag": 0
+     }
+    ]
+   },
+   "drafts": [
+    {
+     "activities": [
+      {
+       "id": "F-1",
+       "name": "Install storefront head subframing (RFI-233)",
+       "duration": 4
+      }
+     ],
+     "relationships": [
+      {
+       "pred": "A1510",
+       "succ": "F-1",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-1",
+       "succ": "A1530",
+       "type": "FS",
+       "lag": 0
+      }
+     ]
+    },
+    {
+     "activities": [
+      {
+       "id": "F-1",
+       "name": "Install storefront head subframing (RFI-233)",
+       "duration": 4
+      }
+     ],
+     "relationships": [
+      {
+       "pred": "A1510",
+       "succ": "F-1",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-1",
+       "succ": "A1530",
+       "type": "FS",
+       "lag": 0
+      }
+     ]
+    },
+    {
+     "activities": [
+      {
+       "id": "F-1",
+       "name": "Install storefront head subframing (RFI-233)",
+       "duration": 4
+      }
+     ],
+     "relationships": [
+      {
+       "pred": "A1510",
+       "succ": "F-1",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-1",
+       "succ": "A1530",
+       "type": "FS",
+       "lag": 0
+      }
+     ]
+    }
+   ],
+   "notes": [],
+   "error": null,
+   "seconds": 217.5
+  },
+  {
+   "id": "CP-0408",
+   "split": "dev",
+   "scenario": "Partial float consumption, Architect-caused, padded claim",
+   "key_delay": 7,
+   "draft_delay": 7,
+   "key_critical": true,
+   "draft_critical": true,
+   "delay_exact": true,
+   "delay_within_2": true,
+   "critical_same": true,
+   "links_same": true,
+   "agreed": true,
+   "fragnet": {
+    "activities": [
+     {
+      "id": "F-1",
+      "name": "Reroute sprinkler mains - addition (ASI-070)",
+      "duration": 9
+     }
+    ],
+    "relationships": [
+     {
+      "pred": "A1640",
+      "succ": "F-1",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "pred": "F-1",
+      "succ": "A1685",
+      "type": "FS",
+      "lag": 0
+     }
+    ]
+   },
+   "drafts": [
+    {
+     "activities": [
+      {
+       "id": "F-1",
+       "name": "Reroute sprinkler mains - addition (ASI-070)",
+       "duration": 9
+      }
+     ],
+     "relationships": [
+      {
+       "pred": "A1640",
+       "succ": "F-1",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-1",
+       "succ": "A1685",
+       "type": "FS",
+       "lag": 0
+      }
+     ]
+    },
+    {
+     "activities": [
+      {
+       "id": "F-1",
+       "name": "Reroute sprinkler mains - addition (ASI-070)",
+       "duration": 9
+      }
+     ],
+     "relationships": [
+      {
+       "pred": "A1640",
+       "succ": "F-1",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-1",
+       "succ": "A1685",
+       "type": "FS",
+       "lag": 0
+      }
+     ]
+    },
+    {
+     "activities": [
+      {
+       "id": "F-1",
+       "name": "Reroute sprinkler mains - addition (ASI-070)",
+       "duration": 9
+      }
+     ],
+     "relationships": [
+      {
+       "pred": "A1640",
+       "succ": "F-1",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-1",
+       "succ": "A1685",
+       "type": "FS",
+       "lag": 0
+      }
+     ]
+    }
+   ],
+   "notes": [],
+   "error": null,
+   "seconds": 212.2
+  },
+  {
+   "id": "CP-0409",
+   "split": "dev",
+   "scenario": "On critical path, contractor-caused (no extension)",
+   "key_delay": 10,
+   "draft_delay": 10,
+   "key_critical": true,
+   "draft_critical": true,
+   "delay_exact": true,
+   "delay_within_2": true,
+   "critical_same": true,
+   "links_same": true,
+   "agreed": true,
+   "fragnet": {
+    "activities": [
+     {
+      "id": "F-1",
+      "name": "Wait for erector's crane (erector's commitment elsewhere)",
+      "duration": 5
+     }
+    ],
+    "relationships": [
+     {
+      "pred": "A1430",
+      "succ": "F-1",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "pred": "F-1",
+      "succ": "A1460",
+      "type": "FS",
+      "lag": 0
+     }
+    ]
+   },
+   "drafts": [
+    {
+     "activities": [
+      {
+       "id": "F-1",
+       "name": "Wait for erector's crane (erector's commitment elsewhere)",
+       "duration": 5
+      }
+     ],
+     "relationships": [
+      {
+       "pred": "A1430",
+       "succ": "F-1",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-1",
+       "succ": "A1460",
+       "type": "FS",
+       "lag": 0
+      }
+     ]
+    },
+    {
+     "activities": [
+      {
+       "id": "F-1",
+       "name": "Wait for erector's crane (erector's commitment elsewhere)",
+       "duration": 5
+      }
+     ],
+     "relationships": [
+      {
+       "pred": "A1430",
+       "succ": "F-1",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-1",
+       "succ": "A1460",
+       "type": "FS",
+       "lag": 0
+      }
+     ]
+    },
+    {
+     "activities": [
+      {
+       "id": "F-1",
+       "name": "Wait for erector's crane (erector's commitment elsewhere)",
+       "duration": 5
+      }
+     ],
+     "relationships": [
+      {
+       "pred": "A1430",
+       "succ": "F-1",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-1",
+       "succ": "A1460",
+       "type": "FS",
+       "lag": 0
+      }
+     ]
+    }
+   ],
+   "notes": [],
+   "error": null,
+   "seconds": 217.8
+  },
+  {
+   "id": "CP-0410",
+   "split": "test",
+   "scenario": "Off critical path, contractor-caused, days claimed",
+   "key_delay": 0,
+   "draft_delay": 0,
+   "key_critical": false,
+   "draft_critical": false,
+   "delay_exact": true,
+   "delay_within_2": true,
+   "critical_same": true,
+   "links_same": true,
+   "agreed": true,
+   "fragnet": {
+    "activities": [
+     {
+      "id": "F-1",
+      "name": "Flatwork crew unavailable (subcontractor shortage)",
+      "duration": 8
+     }
+    ],
+    "relationships": [
+     {
+      "pred": "A2110",
+      "succ": "F-1",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "pred": "F-1",
+      "succ": "A2130",
+      "type": "FS",
+      "lag": 0
+     }
+    ]
+   },
+   "drafts": [
+    {
+     "activities": [
+      {
+       "id": "F-1",
+       "name": "Flatwork crew unavailable (subcontractor shortage)",
+       "duration": 8
+      }
+     ],
+     "relationships": [
+      {
+       "pred": "A2110",
+       "succ": "F-1",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-1",
+       "succ": "A2130",
+       "type": "FS",
+       "lag": 0
+      }
+     ]
+    },
+    {
+     "activities": [
+      {
+       "id": "F-1",
+       "name": "Flatwork crew unavailable (subcontractor shortage)",
+       "duration": 8
+      }
+     ],
+     "relationships": [
+      {
+       "pred": "A2110",
+       "succ": "F-1",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-1",
+       "succ": "A2130",
+       "type": "FS",
+       "lag": 0
+      }
+     ]
+    },
+    {
+     "activities": [
+      {
+       "id": "F-1",
+       "name": "Flatwork crew unavailable (subcontractor shortage)",
+       "duration": 8
+      }
+     ],
+     "relationships": [
+      {
+       "pred": "A2110",
+       "succ": "F-1",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-1",
+       "succ": "A2130",
+       "type": "FS",
+       "lag": 0
+      }
+     ]
+    }
+   ],
+   "notes": [],
+   "error": null,
+   "seconds": 229.4
+  },
+  {
+   "id": "CP-0411",
+   "split": "dev",
+   "scenario": "On critical path, weather (neither party), accurate claim",
+   "key_delay": 7,
+   "draft_delay": 7,
+   "key_critical": true,
+   "draft_critical": true,
+   "delay_exact": true,
+   "delay_within_2": true,
+   "critical_same": true,
+   "links_same": true,
+   "agreed": true,
+   "fragnet": {
+    "activities": [
+     {
+      "id": "F-1",
+      "name": "Weather standby - abnormal rainfall at addition footprint",
+      "duration": 4
+     }
+    ],
+    "relationships": [
+     {
+      "pred": "A1340",
+      "succ": "F-1",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "pred": "F-1",
+      "succ": "A1400",
+      "type": "FS",
+      "lag": 0
+     }
+    ]
+   },
+   "drafts": [
+    {
+     "activities": [
+      {
+       "id": "F-1",
+       "name": "Weather standby - abnormal rainfall at addition footprint",
+       "duration": 4
+      }
+     ],
+     "relationships": [
+      {
+       "pred": "A1340",
+       "succ": "F-1",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-1",
+       "succ": "A1400",
+       "type": "FS",
+       "lag": 0
+      }
+     ]
+    },
+    {
+     "activities": [
+      {
+       "id": "F-1",
+       "name": "Weather standby - abnormal rainfall at addition footprint",
+       "duration": 4
+      }
+     ],
+     "relationships": [
+      {
+       "pred": "A1340",
+       "succ": "F-1",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-1",
+       "succ": "A1400",
+       "type": "FS",
+       "lag": 0
+      }
+     ]
+    },
+    {
+     "activities": [
+      {
+       "id": "F-1",
+       "name": "Weather standby - abnormal rainfall at addition footprint",
+       "duration": 4
+      }
+     ],
+     "relationships": [
+      {
+       "pred": "A1340",
+       "succ": "F-1",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-1",
+       "succ": "A1400",
+       "type": "FS",
+       "lag": 0
+      }
+     ]
+    }
+   ],
+   "notes": [],
+   "error": null,
+   "seconds": 207.9
+  },
+  {
+   "id": "CP-0412",
+   "split": "test",
+   "scenario": "Partial float consumption, weather (neither party), padded claim",
+   "key_delay": 7,
+   "draft_delay": 7,
+   "key_critical": true,
+   "draft_critical": true,
+   "delay_exact": true,
+   "delay_within_2": true,
+   "critical_same": true,
+   "links_same": true,
+   "agreed": true,
+   "fragnet": {
+    "activities": [
+     {
+      "id": "F-1",
+      "name": "Dewater and re-excavate flooded underslab utility trench",
+      "duration": 15
+     }
+    ],
+    "relationships": [
+     {
+      "pred": "A1410",
+      "succ": "F-1",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "pred": "F-1",
+      "succ": "A1430",
+      "type": "FS",
+      "lag": 0
+     }
+    ]
+   },
+   "drafts": [
+    {
+     "activities": [
+      {
+       "id": "F-1",
+       "name": "Dewater and re-excavate flooded underslab utility trench",
+       "duration": 15
+      }
+     ],
+     "relationships": [
+      {
+       "pred": "A1410",
+       "succ": "F-1",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-1",
+       "succ": "A1430",
+       "type": "FS",
+       "lag": 0
+      }
+     ]
+    },
+    {
+     "activities": [
+      {
+       "id": "F-1",
+       "name": "Dewater and re-excavate flooded underslab utility trench",
+       "duration": 15
+      }
+     ],
+     "relationships": [
+      {
+       "pred": "A1410",
+       "succ": "F-1",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-1",
+       "succ": "A1430",
+       "type": "FS",
+       "lag": 0
+      }
+     ]
+    },
+    {
+     "activities": [
+      {
+       "id": "F-1",
+       "name": "Dewater and re-excavate flooded underslab utility trench",
+       "duration": 15
+      }
+     ],
+     "relationships": [
+      {
+       "pred": "A1410",
+       "succ": "F-1",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-1",
+       "succ": "A1430",
+       "type": "FS",
+       "lag": 0
+      }
+     ]
+    }
+   ],
+   "notes": [],
+   "error": null,
+   "seconds": 214.3
+  },
+  {
+   "id": "CP-0413",
+   "split": "dev",
+   "scenario": "Concurrent delay: Owner flooring change and flooring sub crew shortage",
+   "key_delay": 11,
+   "draft_delay": 11,
+   "key_critical": true,
+   "draft_critical": true,
+   "delay_exact": true,
+   "delay_within_2": true,
+   "critical_same": true,
+   "links_same": true,
+   "agreed": true,
+   "fragnet": {
+    "activities": [
+     {
+      "id": "F-1",
+      "name": "Resubmit and deliver rubber flooring (Owner change)",
+      "duration": 6
+     },
+     {
+      "id": "F-2",
+      "name": "Flooring crew shortage (subcontractor)",
+      "duration": 6
+     }
+    ],
+    "relationships": [
+     {
+      "pred": "A1740",
+      "succ": "F-1",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "pred": "F-1",
+      "succ": "A1790",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "pred": "A1740",
+      "succ": "F-2",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "pred": "F-2",
+      "succ": "A1790",
+      "type": "FS",
+      "lag": 0
+     }
+    ]
+   },
+   "drafts": [
+    {
+     "activities": [
+      {
+       "id": "F-1",
+       "name": "Resubmit and deliver rubber flooring (Owner change)",
+       "duration": 6
+      },
+      {
+       "id": "F-2",
+       "name": "Flooring crew shortage (subcontractor)",
+       "duration": 6
+      }
+     ],
+     "relationships": [
+      {
+       "pred": "A1740",
+       "succ": "F-1",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-1",
+       "succ": "A1790",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "A1740",
+       "succ": "F-2",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-2",
+       "succ": "A1790",
+       "type": "FS",
+       "lag": 0
+      }
+     ]
+    },
+    {
+     "activities": [
+      {
+       "id": "F-1",
+       "name": "Resubmit and deliver rubber flooring (Owner change)",
+       "duration": 6
+      },
+      {
+       "id": "F-2",
+       "name": "Flooring crew shortage (subcontractor)",
+       "duration": 6
+      }
+     ],
+     "relationships": [
+      {
+       "pred": "A1740",
+       "succ": "F-1",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-1",
+       "succ": "A1790",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "A1740",
+       "succ": "F-2",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-2",
+       "succ": "A1790",
+       "type": "FS",
+       "lag": 0
+      }
+     ]
+    },
+    {
+     "activities": [
+      {
+       "id": "F-1",
+       "name": "Resubmit and deliver rubber flooring (Owner change)",
+       "duration": 6
+      },
+      {
+       "id": "F-2",
+       "name": "Flooring crew shortage (subcontractor)",
+       "duration": 6
+      }
+     ],
+     "relationships": [
+      {
+       "pred": "A1740",
+       "succ": "F-1",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-1",
+       "succ": "A1790",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "A1740",
+       "succ": "F-2",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-2",
+       "succ": "A1790",
+       "type": "FS",
+       "lag": 0
+      }
+     ]
+    }
+   ],
+   "notes": [],
+   "error": null,
+   "seconds": 293.1
+  },
+  {
+   "id": "CP-0414",
+   "split": "dev",
+   "scenario": "No time claimed; work off the critical path",
+   "key_delay": 0,
+   "draft_delay": 0,
+   "key_critical": false,
+   "draft_critical": false,
+   "delay_exact": true,
+   "delay_within_2": true,
+   "critical_same": true,
+   "links_same": true,
+   "agreed": true,
+   "fragnet": {
+    "activities": [
+     {
+      "id": "F-1",
+      "name": "Install sunshades - existing building (ASI-075)",
+      "duration": 6
+     }
+    ],
+    "relationships": [
+     {
+      "pred": "A1560",
+      "succ": "F-1",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "pred": "F-1",
+      "succ": "A1580",
+      "type": "FS",
+      "lag": 0
+     }
+    ]
+   },
+   "drafts": [
+    {
+     "activities": [
+      {
+       "id": "F-1",
+       "name": "Install sunshades - existing building (ASI-075)",
+       "duration": 6
+      }
+     ],
+     "relationships": [
+      {
+       "pred": "A1560",
+       "succ": "F-1",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-1",
+       "succ": "A1580",
+       "type": "FS",
+       "lag": 0
+      }
+     ]
+    },
+    {
+     "activities": [
+      {
+       "id": "F-1",
+       "name": "Install sunshades - existing building (ASI-075)",
+       "duration": 6
+      }
+     ],
+     "relationships": [
+      {
+       "pred": "A1560",
+       "succ": "F-1",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-1",
+       "succ": "A1580",
+       "type": "FS",
+       "lag": 0
+      }
+     ]
+    },
+    {
+     "activities": [
+      {
+       "id": "F-1",
+       "name": "Install sunshades - existing building (ASI-075)",
+       "duration": 6
+      }
+     ],
+     "relationships": [
+      {
+       "pred": "A1560",
+       "succ": "F-1",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-1",
+       "succ": "A1580",
+       "type": "FS",
+       "lag": 0
+      }
+     ]
+    }
+   ],
+   "notes": [],
+   "error": null,
+   "seconds": 226.4
+  },
+  {
+   "id": "CP-0501",
+   "split": "heldout",
+   "scenario": "Held out: on critical path, Owner-caused, accurate claim, narrative without IDs",
+   "key_delay": 10,
+   "draft_delay": 10,
+   "key_critical": true,
+   "draft_critical": true,
+   "delay_exact": true,
+   "delay_within_2": true,
+   "critical_same": true,
+   "links_same": true,
+   "agreed": false,
+   "fragnet": {
+    "activities": [
+     {
+      "id": "F-1",
+      "name": "Added line set, drain, circuit, and penetrations - Room 231",
+      "duration": 5
+     },
+     {
+      "id": "F-2",
+      "name": "In-wall and above-ceiling inspection - Room 231",
+      "duration": 0
+     }
+    ],
+    "relationships": [
+     {
+      "pred": "A1630",
+      "succ": "F-1",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "pred": "F-1",
+      "succ": "F-2",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "pred": "F-2",
+      "succ": "A1685",
+      "type": "FS",
+      "lag": 0
+     }
+    ]
+   },
+   "drafts": [
+    {
+     "activities": [
+      {
+       "id": "F-1",
+       "name": "Added line set, drain, circuit, and penetrations - Room 231",
+       "duration": 5
+      },
+      {
+       "id": "F-2",
+       "name": "In-wall and above-ceiling inspection - Room 231",
+       "duration": 0
+      }
+     ],
+     "relationships": [
+      {
+       "pred": "A1630",
+       "succ": "F-1",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-1",
+       "succ": "F-2",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-2",
+       "succ": "A1685",
+       "type": "FS",
+       "lag": 0
+      }
+     ]
+    },
+    {
+     "activities": [
+      {
+       "id": "F-1",
+       "name": "Added line set, drain, circuit and penetrations - Room 231",
+       "duration": 5
+      },
+      {
+       "id": "F-2",
+       "name": "In-wall and above-ceiling inspection - Room 231",
+       "duration": 0
+      }
+     ],
+     "relationships": [
+      {
+       "pred": "A1630",
+       "succ": "F-1",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-1",
+       "succ": "F-2",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-2",
+       "succ": "A1685",
+       "type": "FS",
+       "lag": 0
+      }
+     ]
+    },
+    {
+     "activities": [
+      {
+       "id": "F-1",
+       "name": "Added line set, drain, circuit, and penetrations - Room 231",
+       "duration": 5
+      }
+     ],
+     "relationships": [
+      {
+       "pred": "A1630",
+       "succ": "F-1",
+       "type": "FS",
+       "lag": 0
+      }
+     ]
+    }
+   ],
+   "notes": [],
+   "error": null,
+   "seconds": 300.9
+  },
+  {
+   "id": "CP-0502",
+   "split": "heldout",
+   "scenario": "Held out: off critical path (Wing B float), Architect-caused, days claimed",
+   "key_delay": 0,
+   "draft_delay": 0,
+   "key_critical": false,
+   "draft_critical": false,
+   "delay_exact": true,
+   "delay_within_2": true,
+   "critical_same": true,
+   "links_same": true,
+   "agreed": true,
+   "fragnet": {
+    "activities": [
+     {
+      "id": "F-1",
+      "name": "Install collector straps and drag struts - Wing B roof diaphragm (ASI-088)",
+      "duration": 10
+     }
+    ],
+    "relationships": [
+     {
+      "pred": "A1490",
+      "succ": "F-1",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "pred": "F-1",
+      "succ": "A1620",
+      "type": "FS",
+      "lag": 0
+     }
+    ]
+   },
+   "drafts": [
+    {
+     "activities": [
+      {
+       "id": "F-1",
+       "name": "Install collector straps and drag struts - Wing B roof diaphragm (ASI-088)",
+       "duration": 10
+      }
+     ],
+     "relationships": [
+      {
+       "pred": "A1490",
+       "succ": "F-1",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-1",
+       "succ": "A1620",
+       "type": "FS",
+       "lag": 0
+      }
+     ]
+    },
+    {
+     "activities": [
+      {
+       "id": "F-1",
+       "name": "Install collector straps and drag struts - Wing B roof diaphragm (ASI-088)",
+       "duration": 10
+      }
+     ],
+     "relationships": [
+      {
+       "pred": "A1490",
+       "succ": "F-1",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-1",
+       "succ": "A1620",
+       "type": "FS",
+       "lag": 0
+      }
+     ]
+    },
+    {
+     "activities": [
+      {
+       "id": "F-1",
+       "name": "Install collector straps and drag struts - Wing B roof diaphragm (ASI-088)",
+       "duration": 10
+      }
+     ],
+     "relationships": [
+      {
+       "pred": "A1490",
+       "succ": "F-1",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-1",
+       "succ": "A1620",
+       "type": "FS",
+       "lag": 0
+      }
+     ]
+    }
+   ],
+   "notes": [],
+   "error": null,
+   "seconds": 232.2
+  },
+  {
+   "id": "CP-0503",
+   "split": "heldout",
+   "scenario": "Held out: partial float consumption, Owner-caused, padded claim, narrative without IDs",
+   "key_delay": 7,
+   "draft_delay": 0,
+   "key_critical": true,
+   "draft_critical": false,
+   "delay_exact": false,
+   "delay_within_2": false,
+   "critical_same": false,
+   "links_same": false,
+   "agreed": false,
+   "fragnet": {
+    "activities": [
+     {
+      "id": "F-1",
+      "name": "Coating, shot-blasting, and epoxy - gym slab",
+      "duration": 9
+     },
+     {
+      "id": "F-2",
+      "name": "Cure time - gym slab coating",
+      "duration": 5
+     }
+    ],
+    "relationships": [
+     {
+      "pred": "A1740",
+      "succ": "F-1",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "pred": "F-1",
+      "succ": "F-2",
+      "type": "FS",
+      "lag": 0
+     }
+    ]
+   },
+   "drafts": [
+    {
+     "activities": [
+      {
+       "id": "F-1",
+       "name": "Coating, shot-blasting, and epoxy - gym slab",
+       "duration": 9
+      },
+      {
+       "id": "F-2",
+       "name": "Cure time - gym slab coating",
+       "duration": 5
+      }
+     ],
+     "relationships": [
+      {
+       "pred": "A1740",
+       "succ": "F-1",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-1",
+       "succ": "F-2",
+       "type": "FS",
+       "lag": 0
+      }
+     ]
+    },
+    {
+     "activities": [
+      {
+       "id": "F-1",
+       "name": "Coating - RH testing, shot-blasting, and epoxy",
+       "duration": 9
+      },
+      {
+       "id": "F-2",
+       "name": "Cure - Gym floor slab",
+       "duration": 5
+      }
+     ],
+     "relationships": [
+      {
+       "pred": "A1740",
+       "succ": "F-1",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-1",
+       "succ": "F-2",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-2",
+       "succ": "A1800",
+       "type": "FS",
+       "lag": 0
+      }
+     ]
+    },
+    {
+     "activities": [
+      {
+       "id": "F-1",
+       "name": "Coating - RH testing, shot-blasting, and epoxy",
+       "duration": 9
+      },
+      {
+       "id": "F-2",
+       "name": "Cure - Gym floor slab",
+       "duration": 5
+      }
+     ],
+     "relationships": [
+      {
+       "pred": "A1740",
+       "succ": "F-1",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-1",
+       "succ": "F-2",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-2",
+       "succ": "A1800",
+       "type": "FS",
+       "lag": 0
+      }
+     ]
+    }
+   ],
+   "notes": [
+    "Dropped F-3 'Gym wood floor installation': it repeats existing activity A1800 (Gym wood floor). A fragnet only adds the change's own work.",
+    "F-2 has no successor: it can only delay the finish if it ends after it."
+   ],
+   "error": null,
+   "seconds": 298.2
+  },
+  {
+   "id": "CP-0504",
+   "split": "heldout",
+   "scenario": "Held out: on critical path, Architect-caused, field-note narrative without IDs, claim in working days",
+   "key_delay": 13,
+   "draft_delay": 0,
+   "key_critical": true,
+   "draft_critical": false,
+   "delay_exact": false,
+   "delay_within_2": false,
+   "critical_same": false,
+   "links_same": false,
+   "agreed": false,
+   "fragnet": {
+    "activities": [
+     {
+      "id": "F-1",
+      "name": "Relocate branch ducts and sprinkler heads - addition",
+      "duration": 3
+     },
+     {
+      "id": "F-2",
+      "name": "Frame, board and tape soffits - addition",
+      "duration": 5
+     }
+    ],
+    "relationships": [
+     {
+      "pred": "A1720",
+      "succ": "F-1",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "pred": "F-1",
+      "succ": "F-2",
+      "type": "FS",
+      "lag": 0
+     }
+    ]
+   },
+   "drafts": [
+    {
+     "activities": [
+      {
+       "id": "F-1",
+       "name": "Relocate branch ducts and sprinkler heads - addition",
+       "duration": 3
+      },
+      {
+       "id": "F-2",
+       "name": "Frame, board and tape soffits - addition",
+       "duration": 5
+      }
+     ],
+     "relationships": [
+      {
+       "pred": "A1720",
+       "succ": "F-1",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-1",
+       "succ": "F-2",
+       "type": "FS",
+       "lag": 0
+      }
+     ]
+    },
+    {
+     "activities": [
+      {
+       "id": "F-1",
+       "name": "Relocate branch ducts and sprinkler heads - addition",
+       "duration": 30
+      },
+      {
+       "id": "F-2",
+       "name": "Frame, board and tape soffits - addition",
+       "duration": 50
+      }
+     ],
+     "relationships": [
+      {
+       "pred": "A1720",
+       "succ": "F-1",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-1",
+       "succ": "F-2",
+       "type": "FS",
+       "lag": 0
+      }
+     ]
+    },
+    {
+     "activities": [
+      {
+       "id": "F-1",
+       "name": "Relocate branch ducts and sprinkler heads - addition",
+       "duration": 30
+      },
+      {
+       "id": "F-2",
+       "name": "Frame, board, and tape soffits - addition",
+       "duration": 50
+      }
+     ],
+     "relationships": [
+      {
+       "pred": "A1720",
+       "succ": "F-1",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-1",
+       "succ": "F-2",
+       "type": "FS",
+       "lag": 0
+      }
+     ]
+    }
+   ],
+   "notes": [
+    "Dropped F-3 'Painting - addition (Delayed by soffits)': it repeats existing activity A1760 (Painting - addition). A fragnet only adds the change's own work.",
+    "F-2 has no successor: it can only delay the finish if it ends after it."
+   ],
+   "error": null,
+   "seconds": 356.6
+  },
+  {
+   "id": "CP-0505",
+   "split": "heldout",
+   "scenario": "Held out: concurrent delay, Owner's separate vendor and controls sub rework, narrative without IDs",
+   "key_delay": 7,
+   "draft_delay": 7,
+   "key_critical": true,
+   "draft_critical": true,
+   "delay_exact": true,
+   "delay_within_2": true,
+   "critical_same": true,
+   "links_same": true,
+   "agreed": true,
+   "fragnet": {
+    "activities": [
+     {
+      "id": "F-1",
+      "name": "Integrate and demonstrate door releases",
+      "duration": 4
+     },
+     {
+      "id": "F-2",
+      "name": "Correction and retest of smoke-control sequence",
+      "duration": 4
+     }
+    ],
+    "relationships": [
+     {
+      "pred": "A2220",
+      "succ": "F-1",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "pred": "A2220",
+      "succ": "F-2",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "pred": "F-1",
+      "succ": "A2250",
+      "type": "FS",
+      "lag": 0
+     },
+     {
+      "pred": "F-2",
+      "succ": "A2250",
+      "type": "FS",
+      "lag": 0
+     }
+    ]
+   },
+   "drafts": [
+    {
+     "activities": [
+      {
+       "id": "F-1",
+       "name": "Integrate and demonstrate door releases",
+       "duration": 4
+      },
+      {
+       "id": "F-2",
+       "name": "Correction and retest of smoke-control sequence",
+       "duration": 4
+      }
+     ],
+     "relationships": [
+      {
+       "pred": "A2220",
+       "succ": "F-1",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "A2220",
+       "succ": "F-2",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-1",
+       "succ": "A2250",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-2",
+       "succ": "A2250",
+       "type": "FS",
+       "lag": 0
+      }
+     ]
+    },
+    {
+     "activities": [
+      {
+       "id": "F-1",
+       "name": "Integrate and demonstrate door releases",
+       "duration": 4
+      },
+      {
+       "id": "F-2",
+       "name": "Correction and retest of smoke-control sequence",
+       "duration": 4
+      }
+     ],
+     "relationships": [
+      {
+       "pred": "A2220",
+       "succ": "F-1",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "A2220",
+       "succ": "F-2",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-1",
+       "succ": "A2250",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-2",
+       "succ": "A2250",
+       "type": "FS",
+       "lag": 0
+      }
+     ]
+    },
+    {
+     "activities": [
+      {
+       "id": "F-1",
+       "name": "Integrate and demonstrate door releases",
+       "duration": 4
+      },
+      {
+       "id": "F-2",
+       "name": "Correction and retest of smoke-control sequence",
+       "duration": 4
+      }
+     ],
+     "relationships": [
+      {
+       "pred": "A2220",
+       "succ": "F-1",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "A2220",
+       "succ": "F-2",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-1",
+       "succ": "A2250",
+       "type": "FS",
+       "lag": 0
+      },
+      {
+       "pred": "F-2",
+       "succ": "A2250",
+       "type": "FS",
+       "lag": 0
+      }
+     ]
+    }
+   ],
+   "notes": [],
+   "error": null,
+   "seconds": 301.1
+  }
+ ]
+}

@@ -1,0 +1,1336 @@
+{
+ "meta": {
+  "model": "gemma4:12b",
+  "runs": 3
+ },
+ "score": {
+  "A": {
+   "split": "dev",
+   "right": 15,
+   "wrong": 1,
+   "missed": 0,
+   "confident_wrong": 0,
+   "verified": 15,
+   "of": 16,
+   "rows": [
+    {
+     "term": "markup_own_pct",
+     "result": "right",
+     "status": "verified",
+     "got": 10,
+     "want": 10,
+     "section": "6.5.2",
+     "want_section": "6.5.2"
+    },
+    {
+     "term": "markup_lower_pct",
+     "result": "right",
+     "status": "verified",
+     "got": 5,
+     "want": 5,
+     "section": "6.5.2",
+     "want_section": "6.5.2"
+    },
+    {
+     "term": "markup_total_pct",
+     "result": "right",
+     "status": "verified",
+     "got": 15,
+     "want": 15,
+     "section": "6.5.2",
+     "want_section": "6.5.2"
+    },
+    {
+     "term": "fee_pct",
+     "result": "right",
+     "status": "verified",
+     "got": 5,
+     "want": 5,
+     "section": "6.5.3",
+     "want_section": "6.5.3"
+    },
+    {
+     "term": "fee_allowed_on",
+     "result": "wrong",
+     "status": "check",
+     "got": [
+      "SGC items",
+      "subcontractor quotes",
+      "subcontractor quotes"
+     ],
+     "want": [
+      "CM direct costs",
+      "subcontractor quotes"
+     ],
+     "section": "6.5.3",
+     "want_section": "6.5.3"
+    },
+    {
+     "term": "labor_burden_pct",
+     "result": "right",
+     "status": "verified",
+     "got": 32,
+     "want": 32,
+     "section": "5.4",
+     "want_section": "5.4"
+    },
+    {
+     "term": "blue_book_pct",
+     "result": "right",
+     "status": "verified",
+     "got": 75,
+     "want": 75,
+     "section": "6.5.4",
+     "want_section": "6.5.4"
+    },
+    {
+     "term": "approval_limit",
+     "result": "right",
+     "status": "verified",
+     "got": 250000,
+     "want": 250000,
+     "section": "6.7",
+     "want_section": "6.7"
+    },
+    {
+     "term": "notice_days_by_cause",
+     "result": "right",
+     "status": "verified",
+     "got": {
+      "RFI response": 7,
+      "ASI": 7,
+      "Submittal return": 7,
+      "Owner direction": 7,
+      "Architect direction": 7,
+      "Concealed condition": 7,
+      "Other event": 14
+     },
+     "want": {
+      "RFI response": 7,
+      "ASI": 7,
+      "Submittal return": 7,
+      "Owner direction": 7,
+      "Architect direction": 7,
+      "Concealed condition": 7,
+      "Other event": 14
+     },
+     "section": "6.2",
+     "want_section": "6.2"
+    },
+    {
+     "term": "contract_days",
+     "result": "right",
+     "status": "verified",
+     "got": 540,
+     "want": 540,
+     "section": "3.2",
+     "want_section": "3.2"
+    },
+    {
+     "term": "liquidated_damages_per_day",
+     "result": "right",
+     "status": "verified",
+     "got": 2500,
+     "want": 2500,
+     "section": "3.3",
+     "want_section": "3.3"
+    },
+    {
+     "term": "daily_delay_rate",
+     "result": "right",
+     "status": "verified",
+     "got": 3185,
+     "want": 3185,
+     "section": "5.2",
+     "want_section": "5.2"
+    },
+    {
+     "term": "sgc_total",
+     "result": "right",
+     "status": "verified",
+     "got": 1720000,
+     "want": 1720000,
+     "section": "5.2",
+     "want_section": "5.2"
+    },
+    {
+     "term": "extension_requires_critical_path",
+     "result": "right",
+     "status": "verified",
+     "got": true,
+     "want": true,
+     "section": "6.5.6",
+     "want_section": "3.4"
+    },
+    {
+     "term": "compensable_causes",
+     "result": "right",
+     "status": "verified",
+     "got": [
+      "owner",
+      "architect"
+     ],
+     "want": [
+      "owner",
+      "architect"
+     ],
+     "section": "6.5.6",
+     "want_section": "6.5.6"
+    },
+    {
+     "term": "concurrent_delay",
+     "result": "right",
+     "status": "verified",
+     "got": "time_no_money",
+     "want": "time_no_money",
+     "section": "6.5.6",
+     "want_section": "6.5.6"
+    }
+   ]
+  },
+  "B": {
+   "split": "seen",
+   "right": 0,
+   "wrong": 0,
+   "missed": 16,
+   "confident_wrong": 0,
+   "verified": 0,
+   "of": 16,
+   "rows": [
+    {
+     "term": "markup_own_pct",
+     "result": "missed",
+     "status": "not_stated",
+     "got": null,
+     "want": 8,
+     "section": null,
+     "want_section": "7.5.2"
+    },
+    {
+     "term": "markup_lower_pct",
+     "result": "missed",
+     "status": "not_stated",
+     "got": null,
+     "want": 4,
+     "section": null,
+     "want_section": "7.5.2"
+    },
+    {
+     "term": "markup_total_pct",
+     "result": "missed",
+     "status": "not_stated",
+     "got": null,
+     "want": 12,
+     "section": null,
+     "want_section": "7.5.2"
+    },
+    {
+     "term": "fee_pct",
+     "result": "missed",
+     "status": "not_stated",
+     "got": null,
+     "want": 4.5,
+     "section": null,
+     "want_section": "7.5.3"
+    },
+    {
+     "term": "fee_allowed_on",
+     "result": "missed",
+     "status": "not_stated",
+     "got": null,
+     "want": [
+      "CM direct costs",
+      "subcontractor quotes"
+     ],
+     "section": null,
+     "want_section": "7.5.3"
+    },
+    {
+     "term": "labor_burden_pct",
+     "result": "missed",
+     "status": "not_stated",
+     "got": null,
+     "want": 30,
+     "section": null,
+     "want_section": "5.2"
+    },
+    {
+     "term": "blue_book_pct",
+     "result": "missed",
+     "status": "not_stated",
+     "got": null,
+     "want": 70,
+     "section": null,
+     "want_section": "7.5.4"
+    },
+    {
+     "term": "approval_limit",
+     "result": "missed",
+     "status": "not_stated",
+     "got": null,
+     "want": 150000,
+     "section": null,
+     "want_section": "7.7"
+    },
+    {
+     "term": "notice_days_by_cause",
+     "result": "missed",
+     "status": null,
+     "got": null,
+     "want": {
+      "RFI response": 10,
+      "ASI": 10,
+      "Submittal return": 10,
+      "Owner direction": 10,
+      "Architect direction": 10,
+      "Concealed condition": 10,
+      "Other event": 21
+     },
+     "section": null,
+     "want_section": "7.2"
+    },
+    {
+     "term": "contract_days",
+     "result": "missed",
+     "status": "not_stated",
+     "got": null,
+     "want": 420,
+     "section": null,
+     "want_section": "3.2"
+    },
+    {
+     "term": "liquidated_damages_per_day",
+     "result": "missed",
+     "status": "not_stated",
+     "got": null,
+     "want": 1800,
+     "section": null,
+     "want_section": "3.3"
+    },
+    {
+     "term": "daily_delay_rate",
+     "result": "missed",
+     "status": "not_stated",
+     "got": null,
+     "want": 2450,
+     "section": null,
+     "want_section": "5.3"
+    },
+    {
+     "term": "sgc_total",
+     "result": "missed",
+     "status": "not_stated",
+     "got": null,
+     "want": 1286000,
+     "section": null,
+     "want_section": "5.3"
+    },
+    {
+     "term": "extension_requires_critical_path",
+     "result": "missed",
+     "status": "not_stated",
+     "got": null,
+     "want": true,
+     "section": null,
+     "want_section": "3.4"
+    },
+    {
+     "term": "compensable_causes",
+     "result": "missed",
+     "status": "not_stated",
+     "got": null,
+     "want": [
+      "owner"
+     ],
+     "section": null,
+     "want_section": "7.5.6"
+    },
+    {
+     "term": "concurrent_delay",
+     "result": "missed",
+     "status": "not_stated",
+     "got": null,
+     "want": "time_no_money",
+     "section": null,
+     "want_section": "7.5.6"
+    }
+   ]
+  },
+  "C": {
+   "split": "heldout",
+   "right": 11,
+   "wrong": 4,
+   "missed": 0,
+   "confident_wrong": 1,
+   "verified": 12,
+   "of": 15,
+   "rows": [
+    {
+     "term": "markup_own_pct",
+     "result": "right",
+     "status": "verified",
+     "got": 12,
+     "want": 12,
+     "section": "",
+     "want_section": "9.4.2"
+    },
+    {
+     "term": "markup_lower_pct",
+     "result": "right",
+     "status": "verified",
+     "got": 6,
+     "want": 6,
+     "section": "",
+     "want_section": "9.4.2"
+    },
+    {
+     "term": "markup_total_pct",
+     "result": "right",
+     "status": "verified",
+     "got": 17,
+     "want": 17,
+     "section": "",
+     "want_section": "9.4.2"
+    },
+    {
+     "term": "fee_pct",
+     "result": "wrong",
+     "status": "verified",
+     "got": 4,
+     "want": 3.75,
+     "section": "",
+     "want_section": "16.3"
+    },
+    {
+     "term": "fee_allowed_on",
+     "result": "wrong",
+     "status": "check",
+     "got": [],
+     "want": [
+      "CM direct costs",
+      "subcontractor quotes",
+      "bond and insurance premiums"
+     ],
+     "section": "",
+     "want_section": "9.4.3"
+    },
+    {
+     "term": "labor_burden_pct",
+     "result": "right",
+     "status": "verified",
+     "got": 35,
+     "want": 35,
+     "section": "",
+     "want_section": "5.2"
+    },
+    {
+     "term": "blue_book_pct",
+     "result": "right",
+     "status": "verified",
+     "got": 80,
+     "want": 80,
+     "section": "",
+     "want_section": "9.4.5"
+    },
+    {
+     "term": "approval_limit",
+     "result": "wrong",
+     "status": "check",
+     "got": 7500,
+     "want": 100000,
+     "section": "",
+     "want_section": "9.6"
+    },
+    {
+     "term": "notice_days_by_cause",
+     "result": "right",
+     "status": "verified",
+     "got": {
+      "RFI response": 5,
+      "ASI": 5,
+      "Submittal return": 5,
+      "Owner direction": 5,
+      "Architect direction": 5,
+      "Concealed condition": 5,
+      "Other event": 20
+     },
+     "want": {
+      "RFI response": 5,
+      "ASI": 5,
+      "Submittal return": 5,
+      "Owner direction": 5,
+      "Architect direction": 5,
+      "Concealed condition": 5,
+      "Other event": 20
+     },
+     "section": "",
+     "want_section": "9.2"
+    },
+    {
+     "term": "contract_days",
+     "result": "right",
+     "status": "verified",
+     "got": 455,
+     "want": 455,
+     "section": "",
+     "want_section": "3.2"
+    },
+    {
+     "term": "liquidated_damages_per_day",
+     "result": "right",
+     "status": "verified",
+     "got": 2200,
+     "want": 2200,
+     "section": "",
+     "want_section": "3.3"
+    },
+    {
+     "term": "daily_delay_rate",
+     "result": "right",
+     "status": "verified",
+     "got": 2975,
+     "want": 2975,
+     "section": "",
+     "want_section": "5.3"
+    },
+    {
+     "term": "sgc_total",
+     "result": "right",
+     "status": "verified",
+     "got": 1412750,
+     "want": 1412750,
+     "section": "",
+     "want_section": "5.3"
+    },
+    {
+     "term": "compensable_causes",
+     "result": "wrong",
+     "status": "check",
+     "got": [],
+     "want": [
+      "owner",
+      "architect",
+      "concealed condition"
+     ],
+     "section": "",
+     "want_section": "9.4.7"
+    },
+    {
+     "term": "concurrent_delay",
+     "result": "right",
+     "status": "verified",
+     "got": "apportioned",
+     "want": "apportioned",
+     "section": "",
+     "want_section": "9.4.7"
+    }
+   ]
+  }
+ },
+ "readings": {
+  "A": {
+   "read": {
+    "markup_own_pct": {
+     "label": "Sub markup on its own work",
+     "kind": "pct",
+     "value": 10,
+     "quote": "A subcontractor may add overhead and profit of up to 10% on its own direct cost and up to 5% on the cost of work performed by its lower-tier subcontractors.",
+     "section": "6.5.2",
+     "status": "verified",
+     "note": "value found in a sentence about this term"
+    },
+    "markup_lower_pct": {
+     "label": "Sub markup on lower-tier work",
+     "kind": "pct",
+     "value": 5,
+     "quote": "A subcontractor may add overhead and profit of up to 10% on its own direct cost and up to 5% on the cost of work performed by its lower-tier subcontractors.",
+     "section": "6.5.2",
+     "status": "verified",
+     "note": "value found in a sentence about this term"
+    },
+    "markup_total_pct": {
+     "label": "Total sub markup cap",
+     "kind": "pct",
+     "value": 15,
+     "quote": "Total markup on any portion of the work shall not exceed 15%.",
+     "section": "6.5.2",
+     "status": "verified",
+     "note": "value found in a sentence about this term"
+    },
+    "fee_pct": {
+     "label": "CM fee",
+     "kind": "pct",
+     "value": 5,
+     "quote": "CM may add a Fee of 5% to the direct costs and subcontractor markups of a change.",
+     "section": "6.5.3",
+     "status": "verified",
+     "note": "value found in a sentence about this term"
+    },
+    "fee_allowed_on": {
+     "label": "Fee allowed on",
+     "kind": "fee_on",
+     "value": [
+      "SGC items",
+      "subcontractor quotes",
+      "subcontractor quotes"
+     ],
+     "quote": "CM may add a Fee of 5% to the direct costs and subcontractor markups of a change.",
+     "section": "6.5.3",
+     "status": "check",
+     "note": "categories need a person to confirm"
+    },
+    "labor_burden_pct": {
+     "label": "Labor burden",
+     "kind": "pct",
+     "value": 32,
+     "quote": "Reimbursable Cost of the Work includes subcontract payments, materials, CM labor at the rates in the approved labor schedule plus a fixed labor burden of 32% of direct wages, bond and insurance premiums at actual cost, Washington B&O taxes at actual cost, and permit fees.",
+     "section": "5.4",
+     "status": "verified",
+     "note": "value found in a sentence about this term"
+    },
+    "blue_book_pct": {
+     "label": "Owned equipment rate",
+     "kind": "pct",
+     "value": 75,
+     "quote": "Other CM-owned equipment is charged at 75% of the current published Blue Book rental rate, and rented equipment at the invoiced cost with no markup other than the Fee.",
+     "section": "6.5.4",
+     "status": "verified",
+     "note": "value found in a sentence about this term"
+    },
+    "approval_limit": {
+     "label": "Owner's rep approval limit",
+     "kind": "money",
+     "value": 250000,
+     "quote": "Owner's Representative may approve a CO of up to $250,000.",
+     "section": "6.7",
+     "status": "verified",
+     "note": "value found in a sentence about this term"
+    },
+    "notice_days_standard": {
+     "label": "Notice window (RFI, directions, site conditions)",
+     "kind": "days",
+     "value": 7,
+     "quote": "(a) 7 days after CM receives an RFI response, ASI, or submittal return that CM believes changes cost or time;",
+     "section": "6.2(a)",
+     "status": "verified",
+     "note": "value found in a sentence about this term"
+    },
+    "notice_days_other": {
+     "label": "Notice window (other events)",
+     "kind": "days",
+     "value": 14,
+     "quote": "(d) 14 days after CM first knew or should have known of any other event that may increase cost or time.",
+     "section": "6.2(d)",
+     "status": "verified",
+     "note": "value found in a sentence about this term"
+    },
+    "contract_days": {
+     "label": "Contract time",
+     "kind": "days",
+     "value": 540,
+     "quote": "CM shall achieve Substantial Completion within 540 days after the Notice to Proceed, and Final Completion within 60 days after Substantial Completion.",
+     "section": "3.2",
+     "status": "verified",
+     "note": "value found in a sentence about this term"
+    },
+    "liquidated_damages_per_day": {
+     "label": "Liquidated damages",
+     "kind": "money",
+     "value": 2500,
+     "quote": "If CM fails to achieve Substantial Completion on time, CM shall pay Owner $2,500 for each day of delay.",
+     "section": "3.3",
+     "status": "verified",
+     "note": "value found in a sentence about this term"
+    },
+    "daily_delay_rate": {
+     "label": "Daily rate for extended general conditions",
+     "kind": "money",
+     "value": 3185,
+     "quote": "SGC may be increased only by CO for an extension of Contract Time, at a daily rate of $3,185 per day.",
+     "section": "5.2",
+     "status": "verified",
+     "note": "value found in a sentence about this term"
+    },
+    "sgc_total": {
+     "label": "General conditions total",
+     "kind": "money",
+     "value": 1720000,
+     "quote": "SGC is $1,720,000, billed as shown in Exhibit C.",
+     "section": "5.2",
+     "status": "verified",
+     "note": "value found in a sentence about this term"
+    },
+    "extension_requires_critical_path": {
+     "label": "Extension needs the critical path",
+     "kind": "bool",
+     "value": true,
+     "quote": "A time extension is compensated only for delays caused by Owner or Architect that are on the critical path, using the SGC daily rate in Section 5.2 and with no Fee.",
+     "section": "6.5.6",
+     "status": "verified",
+     "note": "matches the sentence"
+    },
+    "compensable_causes": {
+     "label": "Delays that earn money",
+     "kind": "parties",
+     "value": [
+      "owner",
+      "architect"
+     ],
+     "quote": "A time extension is compensated only for delays caused by Owner or Architect that are on the critical path, using the SGC daily rate in Section 5.2 and with no Fee.",
+     "section": "6.5.6",
+     "status": "verified",
+     "note": "matches the sentence"
+    },
+    "concurrent_delay": {
+     "label": "Concurrent delay",
+     "kind": "concurrent",
+     "value": "time_no_money",
+     "quote": "Delays with concurrent causes receive time but no compensation.",
+     "section": "6.5.6",
+     "status": "verified",
+     "note": "matches the sentence"
+    }
+   },
+   "terms": {
+    "markup_own_pct": {
+     "value": 10,
+     "quote": "A subcontractor may add overhead and profit of up to 10% on its own direct cost and up to 5% on the cost of work performed by its lower-tier subcontractors.",
+     "section": "6.5.2",
+     "status": "verified"
+    },
+    "markup_lower_pct": {
+     "value": 5,
+     "quote": "A subcontractor may add overhead and profit of up to 10% on its own direct cost and up to 5% on the cost of work performed by its lower-tier subcontractors.",
+     "section": "6.5.2",
+     "status": "verified"
+    },
+    "markup_total_pct": {
+     "value": 15,
+     "quote": "Total markup on any portion of the work shall not exceed 15%.",
+     "section": "6.5.2",
+     "status": "verified"
+    },
+    "fee_pct": {
+     "value": 5,
+     "quote": "CM may add a Fee of 5% to the direct costs and subcontractor markups of a change.",
+     "section": "6.5.3",
+     "status": "verified"
+    },
+    "fee_allowed_on": {
+     "value": [
+      "SGC items",
+      "subcontractor quotes",
+      "subcontractor quotes"
+     ],
+     "quote": "CM may add a Fee of 5% to the direct costs and subcontractor markups of a change.",
+     "section": "6.5.3",
+     "status": "check"
+    },
+    "labor_burden_pct": {
+     "value": 32,
+     "quote": "Reimbursable Cost of the Work includes subcontract payments, materials, CM labor at the rates in the approved labor schedule plus a fixed labor burden of 32% of direct wages, bond and insurance premiums at actual cost, Washington B&O taxes at actual cost, and permit fees.",
+     "section": "5.4",
+     "status": "verified"
+    },
+    "blue_book_pct": {
+     "value": 75,
+     "quote": "Other CM-owned equipment is charged at 75% of the current published Blue Book rental rate, and rented equipment at the invoiced cost with no markup other than the Fee.",
+     "section": "6.5.4",
+     "status": "verified"
+    },
+    "approval_limit": {
+     "value": 250000,
+     "quote": "Owner's Representative may approve a CO of up to $250,000.",
+     "section": "6.7",
+     "status": "verified"
+    },
+    "contract_days": {
+     "value": 540,
+     "quote": "CM shall achieve Substantial Completion within 540 days after the Notice to Proceed, and Final Completion within 60 days after Substantial Completion.",
+     "section": "3.2",
+     "status": "verified"
+    },
+    "liquidated_damages_per_day": {
+     "value": 2500,
+     "quote": "If CM fails to achieve Substantial Completion on time, CM shall pay Owner $2,500 for each day of delay.",
+     "section": "3.3",
+     "status": "verified"
+    },
+    "daily_delay_rate": {
+     "value": 3185,
+     "quote": "SGC may be increased only by CO for an extension of Contract Time, at a daily rate of $3,185 per day.",
+     "section": "5.2",
+     "status": "verified"
+    },
+    "sgc_total": {
+     "value": 1720000,
+     "quote": "SGC is $1,720,000, billed as shown in Exhibit C.",
+     "section": "5.2",
+     "status": "verified"
+    },
+    "extension_requires_critical_path": {
+     "value": true,
+     "quote": "A time extension is compensated only for delays caused by Owner or Architect that are on the critical path, using the SGC daily rate in Section 5.2 and with no Fee.",
+     "section": "6.5.6",
+     "status": "verified"
+    },
+    "compensable_causes": {
+     "value": [
+      "owner",
+      "architect"
+     ],
+     "quote": "A time extension is compensated only for delays caused by Owner or Architect that are on the critical path, using the SGC daily rate in Section 5.2 and with no Fee.",
+     "section": "6.5.6",
+     "status": "verified"
+    },
+    "concurrent_delay": {
+     "value": "time_no_money",
+     "quote": "Delays with concurrent causes receive time but no compensation.",
+     "section": "6.5.6",
+     "status": "verified"
+    },
+    "notice_days_by_cause": {
+     "value": {
+      "RFI response": 7,
+      "ASI": 7,
+      "Submittal return": 7,
+      "Owner direction": 7,
+      "Architect direction": 7,
+      "Concealed condition": 7,
+      "Other event": 14
+     },
+     "quote": "(a) 7 days after CM receives an RFI response, ASI, or submittal return that CM believes changes cost or time;",
+     "section": "6.2",
+     "status": "verified"
+    }
+   },
+   "model": "gemma4:12b",
+   "runs": 3,
+   "seconds": 577.9,
+   "sentences": 215,
+   "failed_readings": 0
+  },
+  "B": {
+   "read": {
+    "markup_own_pct": {
+     "label": "Sub markup on its own work",
+     "kind": "pct",
+     "value": null,
+     "quote": null,
+     "section": null,
+     "status": "not_stated",
+     "note": "not stated"
+    },
+    "markup_lower_pct": {
+     "label": "Sub markup on lower-tier work",
+     "kind": "pct",
+     "value": null,
+     "quote": null,
+     "section": null,
+     "status": "not_stated",
+     "note": "not stated"
+    },
+    "markup_total_pct": {
+     "label": "Total sub markup cap",
+     "kind": "pct",
+     "value": null,
+     "quote": null,
+     "section": null,
+     "status": "not_stated",
+     "note": "not stated"
+    },
+    "fee_pct": {
+     "label": "CM fee",
+     "kind": "pct",
+     "value": null,
+     "quote": null,
+     "section": null,
+     "status": "not_stated",
+     "note": "not stated"
+    },
+    "fee_allowed_on": {
+     "label": "Fee allowed on",
+     "kind": "fee_on",
+     "value": null,
+     "quote": null,
+     "section": null,
+     "status": "not_stated",
+     "note": "not stated"
+    },
+    "labor_burden_pct": {
+     "label": "Labor burden",
+     "kind": "pct",
+     "value": null,
+     "quote": null,
+     "section": null,
+     "status": "not_stated",
+     "note": "not stated"
+    },
+    "blue_book_pct": {
+     "label": "Owned equipment rate",
+     "kind": "pct",
+     "value": null,
+     "quote": null,
+     "section": null,
+     "status": "not_stated",
+     "note": "not stated"
+    },
+    "approval_limit": {
+     "label": "Owner's rep approval limit",
+     "kind": "money",
+     "value": null,
+     "quote": null,
+     "section": null,
+     "status": "not_stated",
+     "note": "not stated"
+    },
+    "notice_days_standard": {
+     "label": "Notice window (RFI, directions, site conditions)",
+     "kind": "days",
+     "value": null,
+     "quote": null,
+     "section": null,
+     "status": "not_stated",
+     "note": "not stated"
+    },
+    "notice_days_other": {
+     "label": "Notice window (other events)",
+     "kind": "days",
+     "value": null,
+     "quote": null,
+     "section": null,
+     "status": "not_stated",
+     "note": "not stated"
+    },
+    "contract_days": {
+     "label": "Contract time",
+     "kind": "days",
+     "value": null,
+     "quote": null,
+     "section": null,
+     "status": "not_stated",
+     "note": "not stated"
+    },
+    "liquidated_damages_per_day": {
+     "label": "Liquidated damages",
+     "kind": "money",
+     "value": null,
+     "quote": null,
+     "section": null,
+     "status": "not_stated",
+     "note": "not stated"
+    },
+    "daily_delay_rate": {
+     "label": "Daily rate for extended general conditions",
+     "kind": "money",
+     "value": null,
+     "quote": null,
+     "section": null,
+     "status": "not_stated",
+     "note": "not stated"
+    },
+    "sgc_total": {
+     "label": "General conditions total",
+     "kind": "money",
+     "value": null,
+     "quote": null,
+     "section": null,
+     "status": "not_stated",
+     "note": "not stated"
+    },
+    "extension_requires_critical_path": {
+     "label": "Extension needs the critical path",
+     "kind": "bool",
+     "value": null,
+     "quote": null,
+     "section": null,
+     "status": "not_stated",
+     "note": "not stated"
+    },
+    "compensable_causes": {
+     "label": "Delays that earn money",
+     "kind": "parties",
+     "value": null,
+     "quote": null,
+     "section": null,
+     "status": "not_stated",
+     "note": "not stated"
+    },
+    "concurrent_delay": {
+     "label": "Concurrent delay",
+     "kind": "concurrent",
+     "value": null,
+     "quote": null,
+     "section": null,
+     "status": "not_stated",
+     "note": "not stated"
+    }
+   },
+   "terms": {
+    "markup_own_pct": {
+     "value": null,
+     "quote": null,
+     "section": null,
+     "status": "not_stated"
+    },
+    "markup_lower_pct": {
+     "value": null,
+     "quote": null,
+     "section": null,
+     "status": "not_stated"
+    },
+    "markup_total_pct": {
+     "value": null,
+     "quote": null,
+     "section": null,
+     "status": "not_stated"
+    },
+    "fee_pct": {
+     "value": null,
+     "quote": null,
+     "section": null,
+     "status": "not_stated"
+    },
+    "fee_allowed_on": {
+     "value": null,
+     "quote": null,
+     "section": null,
+     "status": "not_stated"
+    },
+    "labor_burden_pct": {
+     "value": null,
+     "quote": null,
+     "section": null,
+     "status": "not_stated"
+    },
+    "blue_book_pct": {
+     "value": null,
+     "quote": null,
+     "section": null,
+     "status": "not_stated"
+    },
+    "approval_limit": {
+     "value": null,
+     "quote": null,
+     "section": null,
+     "status": "not_stated"
+    },
+    "contract_days": {
+     "value": null,
+     "quote": null,
+     "section": null,
+     "status": "not_stated"
+    },
+    "liquidated_damages_per_day": {
+     "value": null,
+     "quote": null,
+     "section": null,
+     "status": "not_stated"
+    },
+    "daily_delay_rate": {
+     "value": null,
+     "quote": null,
+     "section": null,
+     "status": "not_stated"
+    },
+    "sgc_total": {
+     "value": null,
+     "quote": null,
+     "section": null,
+     "status": "not_stated"
+    },
+    "extension_requires_critical_path": {
+     "value": null,
+     "quote": null,
+     "section": null,
+     "status": "not_stated"
+    },
+    "compensable_causes": {
+     "value": null,
+     "quote": null,
+     "section": null,
+     "status": "not_stated"
+    },
+    "concurrent_delay": {
+     "value": null,
+     "quote": null,
+     "section": null,
+     "status": "not_stated"
+    }
+   },
+   "model": "gemma4:12b",
+   "runs": 3,
+   "seconds": 4062.3,
+   "sentences": 130,
+   "failed_readings": 3
+  },
+  "C": {
+   "read": {
+    "markup_own_pct": {
+     "label": "Sub markup on its own work",
+     "kind": "pct",
+     "value": 12,
+     "quote": "For changed Work performed by a Subcontractor with its own forces, the Subcontractor's overhead and profit shall not exceed twelve percent (12%) of its direct cost; for changed Work performed by its lower-tier subcontractors, the Subcontractor may add six percent (6%) to the lower-tier cost.",
+     "section": "",
+     "status": "verified",
+     "note": "value found in a sentence about this term"
+    },
+    "markup_lower_pct": {
+     "label": "Sub markup on lower-tier work",
+     "kind": "pct",
+     "value": 6,
+     "quote": "For changed Work performed by a Subcontractor with its own forces, the Subcontractor's overhead and profit shall not exceed twelve percent (12%) of its direct cost; for changed Work performed by its lower-tier subcontractors, the Subcontractor may add six percent (6%) to the lower-tier cost.",
+     "section": "",
+     "status": "verified",
+     "note": "value found in a sentence about this term"
+    },
+    "markup_total_pct": {
+     "label": "Total sub markup cap",
+     "kind": "pct",
+     "value": 17,
+     "quote": "The total of all overhead and profit markups by all tiers on any item of changed Work, excluding the Contractor's Fee, shall not exceed seventeen percent (17%).",
+     "section": "",
+     "status": "verified",
+     "note": "value found in a sentence about this term"
+    },
+    "fee_pct": {
+     "label": "CM fee",
+     "kind": "pct",
+     "value": 4,
+     "quote": "The Contractor's Fee on a Change Order shall be four percent (4%) of the sum of the Contractor's direct costs, Subcontractor quotes as marked up under Section 9.4.2, and the premiums for bonds and insurance attributable to the change.",
+     "section": "",
+     "status": "verified",
+     "note": "value found in a sentence about this term"
+    },
+    "fee_allowed_on": {
+     "label": "Fee allowed on",
+     "kind": "fee_on",
+     "value": [],
+     "quote": "The Contractor's Fee on a Change Order shall be four percent (4%) of the sum of the Contractor's direct costs, Subcontractor quotes as marked up under Section 9.4.2, and the premiums for bonds and insurance attributable to the change.",
+     "section": "",
+     "status": "check",
+     "note": "categories need a person to confirm"
+    },
+    "labor_burden_pct": {
+     "label": "Labor burden",
+     "kind": "pct",
+     "value": 35,
+     "quote": "The Cost of the Work includes payments to Subcontractors, materials and equipment incorporated in the Work, sales tax, and the wages of the Contractor's craft workers at the rates in the approved labor rate sheet, plus a labor burden of thirty-five percent (35%) of base wages for payroll taxes, industrial insurance, benefits, and union fringes.",
+     "section": "",
+     "status": "verified",
+     "note": "value found in a sentence about this term"
+    },
+    "blue_book_pct": {
+     "label": "Owned equipment rate",
+     "kind": "pct",
+     "value": 80,
+     "quote": "Equipment owned by the Contractor or an affiliate is charged at eighty percent (80%) of the rates in the current Equipment Watch Rental Rate Blue Book, using the lowest of the monthly, weekly, or daily rate that fits the period of use.",
+     "section": "",
+     "status": "verified",
+     "note": "value found in a sentence about this term"
+    },
+    "approval_limit": {
+     "label": "Owner's rep approval limit",
+     "kind": "money",
+     "value": 7500,
+     "quote": "The District's site representative may issue Field Orders for work not exceeding Seven Thousand Five Hundred Dollars ($7,500) each.",
+     "section": "",
+     "status": "check",
+     "note": "the sentence doesn't mention approv"
+    },
+    "notice_days_standard": {
+     "label": "Notice window (RFI, directions, site conditions)",
+     "kind": "days",
+     "value": 5,
+     "quote": "The Contractor shall give the District written notice of a Potential Change within five (5) days after receipt of an RFI response, Architect's supplemental instruction, submittal return, or direction from the District or the Architect, or after first observing a concealed or unknown physical condition at the site, which the Contractor shall not disturb until the District has had an opportunity to observe it.",
+     "section": "",
+     "status": "verified",
+     "note": "value found in a sentence about this term"
+    },
+    "notice_days_other": {
+     "label": "Notice window (other events)",
+     "kind": "days",
+     "value": 20,
+     "quote": "For any other event or circumstance on which the Contractor intends to base a request for additional cost or time, notice shall be given within twenty (20) days after the Contractor knew or should have known of it.",
+     "section": "",
+     "status": "verified",
+     "note": "value found in a sentence about this term"
+    },
+    "contract_days": {
+     "label": "Contract time",
+     "kind": "days",
+     "value": 455,
+     "quote": "The Contractor shall achieve Substantial Completion of the entire Work within four hundred fifty-five (455) calendar days after the date of the Notice to Proceed for Construction.",
+     "section": "",
+     "status": "verified",
+     "note": "value found in a sentence about this term"
+    },
+    "liquidated_damages_per_day": {
+     "label": "Liquidated damages",
+     "kind": "money",
+     "value": 2200,
+     "quote": "For each calendar day after the Contract Time that Substantial Completion has not been achieved, the Contractor shall pay the District Two Thousand Two Hundred Dollars ($2,200) as liquidated damages and not as a penalty.",
+     "section": "",
+     "status": "verified",
+     "note": "value found in a sentence about this term"
+    },
+    "daily_delay_rate": {
+     "label": "Daily rate for extended general conditions",
+     "kind": "money",
+     "value": 2975,
+     "quote": "If the Contract Time is extended by Change Order for a delay for which the Contractor is entitled to compensation under Section 9.4.7, the Specified General Conditions shall be increased by $2,975.00 per calendar day of the extension.",
+     "section": "",
+     "status": "verified",
+     "note": "value found in a sentence about this term"
+    },
+    "sgc_total": {
+     "label": "General conditions total",
+     "kind": "money",
+     "value": 1412750,
+     "quote": "The Specified General Conditions are a lump sum of $1,412,750 and include the project manager, superintendent, project engineer, safety coordinator, field office, temporary toilets, and project vehicles.",
+     "section": "",
+     "status": "verified",
+     "note": "value found in a sentence about this term"
+    },
+    "extension_requires_critical_path": {
+     "label": "Extension needs the critical path",
+     "kind": "bool",
+     "value": null,
+     "quote": null,
+     "section": null,
+     "status": "not_stated",
+     "note": "not stated"
+    },
+    "compensable_causes": {
+     "label": "Delays that earn money",
+     "kind": "parties",
+     "value": [],
+     "quote": "The Contractor shall be compensated for extended Specified General Conditions under Section 5.3 only for a delay caused by the District, by the Architect, or by a concealed physical condition at the site that differs materially from the Contract Documents.",
+     "section": "",
+     "status": "check",
+     "note": "the sentence reads as: architect"
+    },
+    "concurrent_delay": {
+     "label": "Concurrent delay",
+     "kind": "concurrent",
+     "value": "apportioned",
+     "quote": "Where a delay results from concurrent causes, one attributable to the District and one to the Contractor, the extension shall be granted for the full period of delay, but the compensation for extended Specified General Conditions shall be apportioned between the District and the Contractor in proportion to their respective contributions to the delay.",
+     "section": "",
+     "status": "verified",
+     "note": "matches the sentence"
+    }
+   },
+   "terms": {
+    "markup_own_pct": {
+     "value": 12,
+     "quote": "For changed Work performed by a Subcontractor with its own forces, the Subcontractor's overhead and profit shall not exceed twelve percent (12%) of its direct cost; for changed Work performed by its lower-tier subcontractors, the Subcontractor may add six percent (6%) to the lower-tier cost.",
+     "section": "",
+     "status": "verified"
+    },
+    "markup_lower_pct": {
+     "value": 6,
+     "quote": "For changed Work performed by a Subcontractor with its own forces, the Subcontractor's overhead and profit shall not exceed twelve percent (12%) of its direct cost; for changed Work performed by its lower-tier subcontractors, the Subcontractor may add six percent (6%) to the lower-tier cost.",
+     "section": "",
+     "status": "verified"
+    },
+    "markup_total_pct": {
+     "value": 17,
+     "quote": "The total of all overhead and profit markups by all tiers on any item of changed Work, excluding the Contractor's Fee, shall not exceed seventeen percent (17%).",
+     "section": "",
+     "status": "verified"
+    },
+    "fee_pct": {
+     "value": 4,
+     "quote": "The Contractor's Fee on a Change Order shall be four percent (4%) of the sum of the Contractor's direct costs, Subcontractor quotes as marked up under Section 9.4.2, and the premiums for bonds and insurance attributable to the change.",
+     "section": "",
+     "status": "verified"
+    },
+    "fee_allowed_on": {
+     "value": [],
+     "quote": "The Contractor's Fee on a Change Order shall be four percent (4%) of the sum of the Contractor's direct costs, Subcontractor quotes as marked up under Section 9.4.2, and the premiums for bonds and insurance attributable to the change.",
+     "section": "",
+     "status": "check"
+    },
+    "labor_burden_pct": {
+     "value": 35,
+     "quote": "The Cost of the Work includes payments to Subcontractors, materials and equipment incorporated in the Work, sales tax, and the wages of the Contractor's craft workers at the rates in the approved labor rate sheet, plus a labor burden of thirty-five percent (35%) of base wages for payroll taxes, industrial insurance, benefits, and union fringes.",
+     "section": "",
+     "status": "verified"
+    },
+    "blue_book_pct": {
+     "value": 80,
+     "quote": "Equipment owned by the Contractor or an affiliate is charged at eighty percent (80%) of the rates in the current Equipment Watch Rental Rate Blue Book, using the lowest of the monthly, weekly, or daily rate that fits the period of use.",
+     "section": "",
+     "status": "verified"
+    },
+    "approval_limit": {
+     "value": 7500,
+     "quote": "The District's site representative may issue Field Orders for work not exceeding Seven Thousand Five Hundred Dollars ($7,500) each.",
+     "section": "",
+     "status": "check"
+    },
+    "contract_days": {
+     "value": 455,
+     "quote": "The Contractor shall achieve Substantial Completion of the entire Work within four hundred fifty-five (455) calendar days after the date of the Notice to Proceed for Construction.",
+     "section": "",
+     "status": "verified"
+    },
+    "liquidated_damages_per_day": {
+     "value": 2200,
+     "quote": "For each calendar day after the Contract Time that Substantial Completion has not been achieved, the Contractor shall pay the District Two Thousand Two Hundred Dollars ($2,200) as liquidated damages and not as a penalty.",
+     "section": "",
+     "status": "verified"
+    },
+    "daily_delay_rate": {
+     "value": 2975,
+     "quote": "If the Contract Time is extended by Change Order for a delay for which the Contractor is entitled to compensation under Section 9.4.7, the Specified General Conditions shall be increased by $2,975.00 per calendar day of the extension.",
+     "section": "",
+     "status": "verified"
+    },
+    "sgc_total": {
+     "value": 1412750,
+     "quote": "The Specified General Conditions are a lump sum of $1,412,750 and include the project manager, superintendent, project engineer, safety coordinator, field office, temporary toilets, and project vehicles.",
+     "section": "",
+     "status": "verified"
+    },
+    "extension_requires_critical_path": {
+     "value": null,
+     "quote": null,
+     "section": null,
+     "status": "not_stated"
+    },
+    "compensable_causes": {
+     "value": [],
+     "quote": "The Contractor shall be compensated for extended Specified General Conditions under Section 5.3 only for a delay caused by the District, by the Architect, or by a concealed physical condition at the site that differs materially from the Contract Documents.",
+     "section": "",
+     "status": "check"
+    },
+    "concurrent_delay": {
+     "value": "apportioned",
+     "quote": "Where a delay results from concurrent causes, one attributable to the District and one to the Contractor, the extension shall be granted for the full period of delay, but the compensation for extended Specified General Conditions shall be apportioned between the District and the Contractor in proportion to their respective contributions to the delay.",
+     "section": "",
+     "status": "verified"
+    },
+    "notice_days_by_cause": {
+     "value": {
+      "RFI response": 5,
+      "ASI": 5,
+      "Submittal return": 5,
+      "Owner direction": 5,
+      "Architect direction": 5,
+      "Concealed condition": 5,
+      "Other event": 20
+     },
+     "quote": "The Contractor shall give the District written notice of a Potential Change within five (5) days after receipt of an RFI response, Architect's supplemental instruction, submittal return, or direction from the District or the Architect, or after first observing a concealed or unknown physical condition at the site, which the Contractor shall not disturb until the District has had an opportunity to observe it.",
+     "section": "",
+     "status": "verified"
+    }
+   },
+   "model": "gemma4:12b",
+   "runs": 3,
+   "seconds": 747.8,
+   "sentences": 206,
+   "failed_readings": 0
+  }
+ }
+}
