@@ -1,0 +1,2328 @@
+{
+ "meta": {
+  "model": "gemma4:12b",
+  "date": "2026-12-04",
+  "synthetic": true
+ },
+ "summary": {
+  "dev/plain": {
+   "of": 36,
+   "cause_in_candidates": 36,
+   "cause_right": 36,
+   "governing_precision": 0.377,
+   "flagged_numbers": 2
+  },
+  "dev/blind": {
+   "of": 36,
+   "cause_in_candidates": 36,
+   "cause_right": 34,
+   "governing_precision": 0.409,
+   "flagged_numbers": 4
+  },
+  "test/plain": {
+   "of": 15,
+   "cause_in_candidates": 15,
+   "cause_right": 14,
+   "governing_precision": 0.283,
+   "flagged_numbers": 1
+  },
+  "test/blind": {
+   "of": 15,
+   "cause_in_candidates": 15,
+   "cause_right": 13,
+   "governing_precision": 0.271,
+   "flagged_numbers": 2
+  }
+ },
+ "rows": [
+  {
+   "id": "CP-0201",
+   "split": "dev",
+   "variant": "plain",
+   "retrieved": true,
+   "truth_cause": [
+    "RFI-112"
+   ],
+   "cause": "RFI-112",
+   "cause_right": true,
+   "governing": [
+    "Contract A|2.3",
+    "Contract A|6.4",
+    "Section 22 14 26|1.01.A",
+    "Section 22 14 26|2.02.A"
+   ],
+   "governing_right": 1,
+   "governing_n": 4,
+   "notes": [],
+   "scope": "Furnish and install two overflow roof drains at the gym roof with 2-inch water dams and 4-inch cast iron leaders to daylight at the north wall. This scope is required per the RFI-112 response and ASI-007, as the original Drawing P-201 only indicated four primary roof drains.",
+   "error": null,
+   "seconds": 258.7
+  },
+  {
+   "id": "CP-0201",
+   "split": "dev",
+   "variant": "blind",
+   "retrieved": true,
+   "truth_cause": [
+    "RFI-112"
+   ],
+   "cause": "ASI-007",
+   "cause_right": false,
+   "governing": [
+    "Contract A|2.3",
+    "Contract A|6.4",
+    "Section 22 14 26|2.02.A",
+    "Section 22 14 26|2.03.A"
+   ],
+   "governing_right": 1,
+   "governing_n": 4,
+   "notes": [],
+   "scope": "Furnish and install two overflow roof drains at the gym roof next to primary drains RD-2 and RD-4. The installation includes 2-inch water dams and 4-inch cast iron leaders to daylight at the north wall as required by the response to RFI-112.",
+   "error": null,
+   "seconds": 242.1
+  },
+  {
+   "id": "CP-0202",
+   "split": "dev",
+   "variant": "plain",
+   "retrieved": true,
+   "truth_cause": [
+    "ASI-014"
+   ],
+   "cause": "ASI-014",
+   "cause_right": true,
+   "governing": [
+    "Contract A|6.2",
+    "Contract A|6.8",
+    "Contract A|7.4",
+    "Section 08 71 00|2.03.B"
+   ],
+   "governing_right": 3,
+   "governing_n": 4,
+   "notes": [],
+   "scope": "Per ASI-014, corridor doors C101 to C108 are revised to 90-minute labeled assemblies. The hardware set HW-2 is replaced with hardware set HW-2R, which includes three ball-bearing hinges, a fire-rated latchset, a surface closer, and positive-pressure gasketing.",
+   "error": null,
+   "seconds": 279.6
+  },
+  {
+   "id": "CP-0202",
+   "split": "dev",
+   "variant": "blind",
+   "retrieved": true,
+   "truth_cause": [
+    "ASI-014"
+   ],
+   "cause": "ASI-014",
+   "cause_right": true,
+   "governing": [
+    "Contract A|6.2",
+    "Contract A|6.8",
+    "Contract A|7.4",
+    "Section 08 71 00|2.03.B"
+   ],
+   "governing_right": 3,
+   "governing_n": 4,
+   "notes": [],
+   "scope": "The scope involves upgrading corridor doors C101 to C108 from standard non-rated hardware to 90-minute labeled assemblies. This requires replacing hardware set HW-2 with set HW-2R, which includes three ball-bearing hinges, a fire-rated latchset, a surface closer, and positive-pressure gasketing.",
+   "error": null,
+   "seconds": 281.4
+  },
+  {
+   "id": "CP-0203",
+   "split": "dev",
+   "variant": "plain",
+   "retrieved": true,
+   "truth_cause": [
+    "OE-2020-04-06"
+   ],
+   "cause": "OE-2020-04-06",
+   "cause_right": true,
+   "governing": [
+    "Contract A|2.3",
+    "Contract A|6.4",
+    "Contract A|6.5.2",
+    "Contract A|Exhibit D"
+   ],
+   "governing_right": 1,
+   "governing_n": 4,
+   "notes": [],
+   "scope": "Provide 24 additional data drops in the library as directed by the Owner's Representative. This scope is in addition to the 12 data drops currently shown on Drawing T-101.",
+   "error": null,
+   "seconds": 242.4
+  },
+  {
+   "id": "CP-0203",
+   "split": "dev",
+   "variant": "blind",
+   "retrieved": true,
+   "truth_cause": [
+    "OE-2020-04-06"
+   ],
+   "cause": "OE-2020-04-06",
+   "cause_right": true,
+   "governing": [
+    "Contract A|2.3",
+    "Contract A|6.4",
+    "Contract A|6.5.2",
+    "Contract A|Exhibit D"
+   ],
+   "governing_right": 1,
+   "governing_n": 4,
+   "notes": [],
+   "scope": "Provide 24 additional data drops in the library as directed by the Owner's Representative. This scope is in addition to the 12 data drops currently shown on Drawing T-101.",
+   "error": null,
+   "seconds": 42.3
+  },
+  {
+   "id": "CP-0204",
+   "split": "dev",
+   "variant": "plain",
+   "retrieved": true,
+   "truth_cause": [
+    "OL-2020-05-04"
+   ],
+   "cause": "OL-2020-05-04",
+   "cause_right": true,
+   "governing": [
+    "Contract A|5.1",
+    "Contract A|6.5.3"
+   ],
+   "governing_right": 1,
+   "governing_n": 2,
+   "notes": [],
+   "scope": "This proposal reflects the deletion of the covered walkway canopy at the bus loop as directed by the District. The scope includes a deductive credit for the 60-foot steel canopy shown on Drawing S-401, with a corresponding 5% reduction in the CM's Fee.",
+   "error": null,
+   "seconds": 254.6
+  },
+  {
+   "id": "CP-0204",
+   "split": "dev",
+   "variant": "blind",
+   "retrieved": true,
+   "truth_cause": [
+    "OL-2020-05-04"
+   ],
+   "cause": "OL-2020-05-04",
+   "cause_right": true,
+   "governing": [
+    "Contract A|6.3",
+    "Contract A|6.5.3"
+   ],
+   "governing_right": 2,
+   "governing_n": 2,
+   "notes": [],
+   "scope": "This proposal reflects the deletion of the covered walkway canopy at the bus loop as directed by the District. The scope includes a deductive credit for the 60-foot steel canopy shown on Drawing S-401, with a corresponding 5% reduction in the CM's Fee.",
+   "error": null,
+   "seconds": 44.8
+  },
+  {
+   "id": "CP-0205",
+   "split": "dev",
+   "variant": "plain",
+   "retrieved": true,
+   "truth_cause": [
+    "09 22 16-02"
+   ],
+   "cause": "09 22 16-02",
+   "cause_right": true,
+   "governing": [
+    "Contract A|6.2",
+    "Contract A|6.4",
+    "Section 09 22 16|2.01.B"
+   ],
+   "governing_right": 2,
+   "governing_n": 3,
+   "notes": [],
+   "scope": "The Architect's review of the framing submittal required 18-gauge (43 mil) studs for the gym walls (gridlines G1 to G6) instead of the 20-gauge studs permitted by Specification 09 22 16. This change requires a price adjustment for the heavier gauge material and the use of a rented scissor lift for installation.",
+   "error": null,
+   "seconds": 253.6
+  },
+  {
+   "id": "CP-0205",
+   "split": "dev",
+   "variant": "blind",
+   "retrieved": true,
+   "truth_cause": [
+    "09 22 16-02"
+   ],
+   "cause": "09 22 16-02",
+   "cause_right": true,
+   "governing": [
+    "Contract A|6.2",
+    "Contract A|6.4",
+    "Section 09 22 16|2.01.B"
+   ],
+   "governing_right": 2,
+   "governing_n": 3,
+   "notes": [],
+   "scope": "The Architect's review of the metal stud framing submittal required 18-gauge studs at the gym walls (gridlines G1 to G6) instead of the 20-gauge studs permitted by the specifications. This change requires a price adjustment for the heavier gauge material and the use of a rented scissor lift for installation.",
+   "error": null,
+   "seconds": 51.4
+  },
+  {
+   "id": "CP-0206",
+   "split": "dev",
+   "variant": "plain",
+   "retrieved": true,
+   "truth_cause": [
+    "RFI-131"
+   ],
+   "cause": "RFI-131",
+   "cause_right": true,
+   "governing": [
+    "Contract A|2.3",
+    "Contract A|6.5.7",
+    "Section 01 26 00|1.05.A"
+   ],
+   "governing_right": 2,
+   "governing_n": 3,
+   "notes": [],
+   "scope": "Provide 14 flush, gypsum-board-faced access panels, 24 x 24 inches, in the existing corridors at locations specified on sketch SK-131. This work is performed on a time-and-materials basis as the reflected ceiling plan A-501 did not include access panels in these areas.",
+   "error": null,
+   "seconds": 285.6
+  },
+  {
+   "id": "CP-0206",
+   "split": "dev",
+   "variant": "blind",
+   "retrieved": true,
+   "truth_cause": [
+    "RFI-131"
+   ],
+   "cause": "RFI-131",
+   "cause_right": true,
+   "governing": [
+    "Contract A|2.3",
+    "Contract A|6.5.7",
+    "Section 01 26 00|1.05.A"
+   ],
+   "governing_right": 2,
+   "governing_n": 3,
+   "notes": [],
+   "scope": "Provide and install 14 corridor access panels to provide access to valves, fire dampers, and VAV boxes. This work is performed on a time-and-material basis as the reflected ceiling plan A-501 did not include these panels.",
+   "error": null,
+   "seconds": 287.4
+  },
+  {
+   "id": "CP-0207",
+   "split": "dev",
+   "variant": "plain",
+   "retrieved": true,
+   "truth_cause": [
+    "FO-07"
+   ],
+   "cause": "FO-07",
+   "cause_right": true,
+   "governing": [
+    "Contract A|6.1",
+    "Contract A|6.5.2",
+    "Contract A|6.5.4"
+   ],
+   "governing_right": 1,
+   "governing_n": 3,
+   "notes": [],
+   "scope": "Provide and install a 4-inch reinforced concrete pad measuring 6 x 10 feet for the emergency generator. The pad is to be set 2 inches above finished grade, as the original drawing E-001 showed the generator on grade without a pad.",
+   "error": null,
+   "seconds": 246.6
+  },
+  {
+   "id": "CP-0207",
+   "split": "dev",
+   "variant": "blind",
+   "retrieved": true,
+   "truth_cause": [
+    "FO-07"
+   ],
+   "cause": "FO-07",
+   "cause_right": true,
+   "governing": [
+    "Contract A|6.1",
+    "Contract A|6.5.2",
+    "Contract A|6.5.4"
+   ],
+   "governing_right": 1,
+   "governing_n": 3,
+   "notes": [],
+   "scope": "Provide and install a 4-inch reinforced concrete pad, 6 x 10 feet, for the emergency generator. The pad is to be set 2 inches above finished grade, as the generator was originally shown on grade on Drawing E-001.",
+   "error": null,
+   "seconds": 41.0
+  },
+  {
+   "id": "CP-0208",
+   "split": "dev",
+   "variant": "plain",
+   "retrieved": true,
+   "truth_cause": [
+    "ASI-022"
+   ],
+   "cause": "ASI-022",
+   "cause_right": true,
+   "governing": [
+    "Contract A|2.3",
+    "Contract A|5.4",
+    "Contract A|6.5.3"
+   ],
+   "governing_right": 1,
+   "governing_n": 3,
+   "notes": [],
+   "scope": "Provide and install upright sprinkler heads above the stage rigging grid on a new branch line from the stage main. This scope includes the required fire marshal permit revision fee, bond and insurance, and B&O tax, as the original drawing FP-102 did not show heads in this area.",
+   "error": null,
+   "seconds": 290.9
+  },
+  {
+   "id": "CP-0208",
+   "split": "dev",
+   "variant": "blind",
+   "retrieved": true,
+   "truth_cause": [
+    "ASI-022"
+   ],
+   "cause": "ASI-022",
+   "cause_right": true,
+   "governing": [
+    "Contract A|2.3",
+    "Contract A|5.4",
+    "Contract A|6.5.3"
+   ],
+   "governing_right": 1,
+   "governing_n": 3,
+   "notes": [],
+   "scope": "Provide and install upright sprinkler heads above the stage rigging grid on a new branch line from the stage main. This scope includes the fire marshal permit revision fee, bond and insurance premiums, and B&O tax, excluding CM Fee.",
+   "error": null,
+   "seconds": 283.5
+  },
+  {
+   "id": "CP-0209",
+   "split": "dev",
+   "variant": "plain",
+   "retrieved": true,
+   "truth_cause": [
+    "RFI-140"
+   ],
+   "cause": "RFI-140",
+   "cause_right": true,
+   "governing": [
+    "Contract A|2.3",
+    "Contract A|4.1",
+    "Contract A|6.5.2"
+   ],
+   "governing_right": 1,
+   "governing_n": 3,
+   "notes": [],
+   "scope": "Provide three additional floor drains in the kitchen at the dish machine, tilting kettle, and walk-in cooler. These drains are to be connected to the grease waste line as directed in the response to RFI-140.",
+   "error": null,
+   "seconds": 257.2
+  },
+  {
+   "id": "CP-0209",
+   "split": "dev",
+   "variant": "blind",
+   "retrieved": true,
+   "truth_cause": [
+    "RFI-140"
+   ],
+   "cause": "RFI-140",
+   "cause_right": true,
+   "governing": [
+    "Contract A|2.3",
+    "Contract A|4.1",
+    "Contract A|6.5.2"
+   ],
+   "governing_right": 1,
+   "governing_n": 3,
+   "notes": [],
+   "scope": "Provide three additional floor drains in the kitchen to serve the dish machine, tilting kettle, and walk-in cooler condensate line. These drains are to be connected to the grease waste line as per the RFI response.",
+   "error": null,
+   "seconds": 258.2
+  },
+  {
+   "id": "CP-0210",
+   "split": "dev",
+   "variant": "plain",
+   "retrieved": true,
+   "truth_cause": [
+    "OE-2020-07-20"
+   ],
+   "cause": "OE-2020-07-20",
+   "cause_right": true,
+   "governing": [
+    "Contract A|1.1",
+    "Contract A|2.3",
+    "Contract A|6.5.2"
+   ],
+   "governing_right": 1,
+   "governing_n": 3,
+   "notes": [],
+   "scope": "Provide blocking and power for 16 classroom smartboards as directed by the Owner. This work is an addition to the contract as the original drawings only specified whiteboards.",
+   "error": null,
+   "seconds": 260.3
+  },
+  {
+   "id": "CP-0210",
+   "split": "dev",
+   "variant": "blind",
+   "retrieved": true,
+   "truth_cause": [
+    "OE-2020-07-20"
+   ],
+   "cause": "OE-2020-07-20",
+   "cause_right": true,
+   "governing": [
+    "Contract A|1.1",
+    "Contract A|2.3",
+    "Contract A|6.5.2"
+   ],
+   "governing_right": 1,
+   "governing_n": 3,
+   "notes": [],
+   "scope": "Provide blocking and power for 16 classroom smartboards as directed by the Owner. This scope is an addition to the contract, as the original drawings only specified whiteboards.",
+   "error": null,
+   "seconds": 41.0
+  },
+  {
+   "id": "CP-0211",
+   "split": "dev",
+   "variant": "plain",
+   "retrieved": true,
+   "truth_cause": [
+    "OE-2020-08-03"
+   ],
+   "cause": "OE-2020-08-03",
+   "cause_right": true,
+   "governing": [
+    "Contract A|1.1",
+    "Contract A|5.4",
+    "Contract A|6.5.3"
+   ],
+   "governing_right": 1,
+   "governing_n": 3,
+   "notes": [],
+   "scope": "Provide and install four pole lights at the staff parking lot to match the site fixtures shown on Drawing E-100. This work is an addition to the project as Drawing E-100 does not currently show lighting at the staff lot.",
+   "error": null,
+   "seconds": 253.9
+  },
+  {
+   "id": "CP-0211",
+   "split": "dev",
+   "variant": "blind",
+   "retrieved": true,
+   "truth_cause": [
+    "OE-2020-08-03"
+   ],
+   "cause": "OE-2020-08-03",
+   "cause_right": true,
+   "governing": [
+    "Contract A|1.1",
+    "Contract A|12.1",
+    "Contract A|5.4",
+    "Contract A|6.5.3"
+   ],
+   "governing_right": 1,
+   "governing_n": 4,
+   "notes": [],
+   "scope": "Provide four pole lights at the staff parking lot as directed by the Owner. This work is an addition to the project scope as Drawing E-100 does not show lighting at this location.",
+   "error": null,
+   "seconds": 43.4
+  },
+  {
+   "id": "CP-0212",
+   "split": "dev",
+   "variant": "plain",
+   "retrieved": true,
+   "truth_cause": [
+    "FR-33"
+   ],
+   "cause": "FR-33",
+   "cause_right": true,
+   "governing": [
+    "Contract A|4.1",
+    "Contract A|6.3",
+    "Section 02 82 00|1.04.A"
+   ],
+   "governing_right": 1,
+   "governing_n": 3,
+   "notes": [],
+   "scope": "This change covers the additional haul-off and disposal costs for asbestos-containing mastic discovered under the flooring in classrooms 110 to 116. The hazardous materials survey did not identify this material, necessitating the procurement of additional dumpsters and haul-off services beyond the original abatement scope.",
+   "error": null,
+   "seconds": 291.4
+  },
+  {
+   "id": "CP-0212",
+   "split": "dev",
+   "variant": "blind",
+   "retrieved": true,
+   "truth_cause": [
+    "FR-33"
+   ],
+   "cause": "FR-33",
+   "cause_right": true,
+   "governing": [
+    "Contract A|4.1",
+    "Contract A|6.3",
+    "Section 02 82 00|1.04.A"
+   ],
+   "governing_right": 1,
+   "governing_n": 3,
+   "notes": [],
+   "scope": "This change covers the additional haul-off and disposal costs for asbestos-containing mastic discovered under the flooring in classrooms 110 to 116. The hazardous materials survey did not identify this material, necessitating the procurement of additional dumpsters and haul-off services beyond the original abatement scope.",
+   "error": null,
+   "seconds": 55.9
+  },
+  {
+   "id": "CP-0213",
+   "split": "dev",
+   "variant": "plain",
+   "retrieved": true,
+   "truth_cause": [
+    "OE-2020-08-17"
+   ],
+   "cause": "OE-2020-08-17",
+   "cause_right": true,
+   "governing": [
+    "Contract A|5.1",
+    "Contract A|Exhibit A"
+   ],
+   "governing_right": 0,
+   "governing_n": 2,
+   "notes": [],
+   "scope": "Provide wall padding on the east and west gym walls to match the north wall padding. This work is in addition to the padding on the north wall included in Specification 11 66 23.",
+   "error": null,
+   "seconds": 255.6
+  },
+  {
+   "id": "CP-0213",
+   "split": "dev",
+   "variant": "blind",
+   "retrieved": true,
+   "truth_cause": [
+    "OE-2020-08-17"
+   ],
+   "cause": "OE-2020-08-17",
+   "cause_right": true,
+   "governing": [
+    "Contract A|5.1",
+    "Contract A|Exhibit A"
+   ],
+   "governing_right": 0,
+   "governing_n": 2,
+   "notes": [],
+   "scope": "Provide wall padding on the east and west gym walls to match the north wall padding. This work is an addition to the scope defined in Section 11 66 23, which only includes padding on the north wall.",
+   "error": null,
+   "seconds": 37.9
+  },
+  {
+   "id": "CP-0214",
+   "split": "dev",
+   "variant": "plain",
+   "retrieved": true,
+   "truth_cause": [
+    "ASI-031"
+   ],
+   "cause": "ASI-031",
+   "cause_right": true,
+   "governing": [
+    "Contract A|1.3",
+    "Contract A|6.2",
+    "Contract A|6.3"
+   ],
+   "governing_right": 2,
+   "governing_n": 3,
+   "notes": [],
+   "scope": "This proposal covers the revision of casework in science rooms 201 and 203 as directed by ASI-031. The scope includes adding one accessible-height work section with knee space in each room and updating the tall storage units to feature chemical-resistant tops.",
+   "error": null,
+   "seconds": 268.3
+  },
+  {
+   "id": "CP-0214",
+   "split": "dev",
+   "variant": "blind",
+   "retrieved": true,
+   "truth_cause": [
+    "ASI-031"
+   ],
+   "cause": "ASI-031",
+   "cause_right": true,
+   "governing": [
+    "Contract A|1.3",
+    "Contract A|5.5",
+    "Contract A|6.2",
+    "Contract A|6.3"
+   ],
+   "governing_right": 2,
+   "governing_n": 4,
+   "notes": [],
+   "scope": "Revise casework in science rooms 201 and 203 to include one accessible-height work section (34 inches) with knee space in each room. Additionally, change the tall storage units to feature chemical-resistant tops.",
+   "error": null,
+   "seconds": 265.3
+  },
+  {
+   "id": "CP-0215",
+   "split": "dev",
+   "variant": "plain",
+   "retrieved": true,
+   "truth_cause": [
+    "RFI-152"
+   ],
+   "cause": "RFI-152",
+   "cause_right": true,
+   "governing": [
+    "Contract A|1.3",
+    "Contract A|2.1",
+    "Contract A|5.5"
+   ],
+   "governing_right": 0,
+   "governing_n": 3,
+   "notes": [],
+   "scope": "Replace the rubber stair nosings at both existing stairs with aluminum abrasive nosings as directed in RFI-152. The scope includes anchoring the aluminum nosings into the concrete and providing epoxy fill at the chipped edges.",
+   "error": null,
+   "seconds": 285.9
+  },
+  {
+   "id": "CP-0215",
+   "split": "dev",
+   "variant": "blind",
+   "retrieved": true,
+   "truth_cause": [
+    "RFI-152"
+   ],
+   "cause": "RFI-152",
+   "cause_right": true,
+   "governing": [
+    "Contract A|1.3",
+    "Contract A|2.1",
+    "Contract A|5.5"
+   ],
+   "governing_right": 0,
+   "governing_n": 3,
+   "notes": [],
+   "scope": "Replace the rubber stair nosings at both existing stairs with aluminum abrasive nosings. The new nosings are to be anchored into the concrete with epoxy fill applied to the chipped edges.",
+   "error": null,
+   "seconds": 280.8
+  },
+  {
+   "id": "CP-0216",
+   "split": "dev",
+   "variant": "plain",
+   "retrieved": true,
+   "truth_cause": [
+    "RFI-158"
+   ],
+   "cause": "RFI-158",
+   "cause_right": true,
+   "governing": [
+    "Contract A|2.1",
+    "Contract A|2.3",
+    "Contract A|5.5"
+   ],
+   "governing_right": 0,
+   "governing_n": 3,
+   "notes": [],
+   "scope": "This change covers the substitution of wedge anchors with 5/8 inch diameter epoxy adhesive anchors for the telescoping bleachers as required by RFI-158. The scope includes the necessary materials and the use of a project pickup truck for material runs.",
+   "error": null,
+   "seconds": 248.1
+  },
+  {
+   "id": "CP-0216",
+   "split": "dev",
+   "variant": "blind",
+   "retrieved": true,
+   "truth_cause": [
+    "RFI-158"
+   ],
+   "cause": "RFI-158",
+   "cause_right": true,
+   "governing": [
+    "Contract A|2.3",
+    "Contract A|5.5"
+   ],
+   "governing_right": 0,
+   "governing_n": 2,
+   "notes": [],
+   "scope": "The scope involves a revision to the bleacher anchors from wedge anchors, as shown on Drawing S-310, to epoxy adhesive anchors. This change is required due to the gym slab testing below the assumed capacity for wedge anchors. The work includes the provision of 5/8 inch diameter epoxy anchors with 5 inch embedment at the spacing shown on S-310.",
+   "error": null,
+   "seconds": 256.1
+  },
+  {
+   "id": "CP-0217",
+   "split": "dev",
+   "variant": "plain",
+   "retrieved": true,
+   "truth_cause": [
+    "FR-41"
+   ],
+   "cause": "FR-41",
+   "cause_right": true,
+   "governing": [
+    "Contract A|6.5.2",
+    "Contract A|6.5.4",
+    "Contract A|Exhibit E 01 26 00"
+   ],
+   "governing_right": 1,
+   "governing_n": 3,
+   "notes": [],
+   "scope": "Excavation for the storm line to the playfield encountered an abandoned concrete vault not shown on civil drawing C-201. The storm line was rerouted around the vault per the civil engineer's sketch, requiring the use of a CM-owned excavator.",
+   "error": null,
+   "seconds": 234.2
+  },
+  {
+   "id": "CP-0217",
+   "split": "dev",
+   "variant": "blind",
+   "retrieved": true,
+   "truth_cause": [
+    "FR-41"
+   ],
+   "cause": "FR-41",
+   "cause_right": true,
+   "governing": [
+    "Contract A|6.5.2",
+    "Contract A|6.5.4",
+    "Contract A|Exhibit E 01 26 00"
+   ],
+   "governing_right": 1,
+   "governing_n": 3,
+   "notes": [],
+   "scope": "Excavation for the storm line to the playfield encountered an abandoned concrete vault not shown on Civil Drawing C-201. The storm line was rerouted around the vault per the civil engineer's sketch, requiring the use of a CM-owned excavator.",
+   "error": null,
+   "seconds": 46.7
+  },
+  {
+   "id": "CP-0218",
+   "split": "dev",
+   "variant": "plain",
+   "retrieved": true,
+   "truth_cause": [
+    "RFI-166"
+   ],
+   "cause": "RFI-166",
+   "cause_right": true,
+   "governing": [
+    "Contract A|2.3",
+    "Contract A|5.4",
+    "Contract A|6.3",
+    "Contract A|6.5.4"
+   ],
+   "governing_right": 2,
+   "governing_n": 4,
+   "notes": [],
+   "scope": "Provide manufactured curb adapters for rooftop units RTU-3 and RTU-4 to accommodate the larger footprint of the scheduled units on the existing curbs. The scope includes 6 hours of mobile hoisting to lift the adapters into place.",
+   "error": null,
+   "seconds": 248.4
+  },
+  {
+   "id": "CP-0218",
+   "split": "dev",
+   "variant": "blind",
+   "retrieved": true,
+   "truth_cause": [
+    "RFI-166"
+   ],
+   "cause": "ASI-034",
+   "cause_right": false,
+   "governing": [
+    "Contract A|2.3",
+    "Contract A|5.4",
+    "Contract A|6.3",
+    "Contract A|6.5.4"
+   ],
+   "governing_right": 2,
+   "governing_n": 4,
+   "notes": [],
+   "scope": "Provide manufactured curb adapters for rooftop units RTU-3 and RTU-4 to accommodate the scheduled units on existing curbs as specified in the revised detail on Drawing M-501. The scope includes 6 hours of mobile hoisting to lift the adapters into place.",
+   "error": null,
+   "seconds": 251.8
+  },
+  {
+   "id": "CP-0219",
+   "split": "dev",
+   "variant": "plain",
+   "retrieved": true,
+   "truth_cause": [
+    "ASI-036"
+   ],
+   "cause": "ASI-036",
+   "cause_right": true,
+   "governing": [
+    "Contract A|1.3",
+    "Contract A|2.3",
+    "Contract A|5.4",
+    "Contract A|6.5.1"
+   ],
+   "governing_right": 0,
+   "governing_n": 4,
+   "notes": [],
+   "scope": "Provide and install single-compartment stainless steel sinks with gooseneck faucets in classrooms 105 and 107. The scope includes the installation of in-wall blocking, supply, and waste lines as required by ASI-036, which were not included in the original Drawing P-210.",
+   "error": null,
+   "seconds": 274.8
+  },
+  {
+   "id": "CP-0219",
+   "split": "dev",
+   "variant": "blind",
+   "retrieved": true,
+   "truth_cause": [
+    "ASI-036"
+   ],
+   "cause": "ASI-036",
+   "cause_right": true,
+   "governing": [
+    "Contract A|1.3",
+    "Contract A|2.3",
+    "Contract A|5.4",
+    "Contract A|6.5.1"
+   ],
+   "governing_right": 0,
+   "governing_n": 4,
+   "notes": [],
+   "scope": "Provide and install a single-compartment stainless steel sink with a gooseneck faucet in classrooms 105 and 107. The scope includes the installation of in-wall blocking, supply lines, and waste lines as required by the revised drawings.",
+   "error": null,
+   "seconds": 263.0
+  },
+  {
+   "id": "CP-0220",
+   "split": "dev",
+   "variant": "plain",
+   "retrieved": true,
+   "truth_cause": [
+    "OE-2020-11-02"
+   ],
+   "cause": "OE-2020-11-02",
+   "cause_right": true,
+   "governing": [
+    "Contract A|2.3",
+    "Contract A|6.2",
+    "Contract A|6.4"
+   ],
+   "governing_right": 1,
+   "governing_n": 3,
+   "notes": [],
+   "scope": "Provide and install solar control window film at the south classrooms as directed by the Owner. This work is an addition to the contract, as Specification 08 80 00 originally specified clear glazing with no film.",
+   "error": null,
+   "seconds": 255.7
+  },
+  {
+   "id": "CP-0220",
+   "split": "dev",
+   "variant": "blind",
+   "retrieved": true,
+   "truth_cause": [
+    "OE-2020-11-02"
+   ],
+   "cause": "OE-2020-11-02",
+   "cause_right": true,
+   "governing": [
+    "Contract A|2.3",
+    "Contract A|6.2",
+    "Contract A|6.4"
+   ],
+   "governing_right": 1,
+   "governing_n": 3,
+   "notes": [],
+   "scope": "Provide and install solar control window film at the south classrooms as directed by the Owner. This work is an addition to the contract, as Specification 08 80 00 originally specified clear glazing with no film.",
+   "error": null,
+   "seconds": 42.9
+  },
+  {
+   "id": "CP-0221",
+   "split": "dev",
+   "variant": "plain",
+   "retrieved": true,
+   "truth_cause": [
+    "OE-2020-11-09"
+   ],
+   "cause": "OE-2020-11-09",
+   "cause_right": true,
+   "governing": [
+    "Contract A|2.3",
+    "Contract A|6.5.7",
+    "Section 01 26 00|1.05.A"
+   ],
+   "governing_right": 2,
+   "governing_n": 3,
+   "notes": [],
+   "scope": "Installation of additional duplex outlets in the corridors at 20-foot spacing between the outlets shown on Drawing E-201. This work is performed on a time-and-materials basis as directed by the Owner.",
+   "error": null,
+   "seconds": 259.1
+  },
+  {
+   "id": "CP-0221",
+   "split": "dev",
+   "variant": "blind",
+   "retrieved": true,
+   "truth_cause": [
+    "OE-2020-11-09"
+   ],
+   "cause": "OE-2020-11-09",
+   "cause_right": true,
+   "governing": [
+    "Contract A|2.3",
+    "Contract A|6.3",
+    "Contract A|6.5.7",
+    "Section 01 26 00|1.05.A"
+   ],
+   "governing_right": 3,
+   "governing_n": 4,
+   "notes": [],
+   "scope": "Installation of additional duplex outlets in the corridors at 20-foot spacing between the outlets shown on Drawing E-201. This work is performed on a time-and-materials basis per the Owner's direction.",
+   "error": null,
+   "seconds": 49.1
+  },
+  {
+   "id": "CP-0222",
+   "split": "dev",
+   "variant": "plain",
+   "retrieved": true,
+   "truth_cause": [
+    "RFI-171"
+   ],
+   "cause": "RFI-171",
+   "cause_right": true,
+   "governing": [
+    "Contract A|1.2",
+    "Contract A|2.3",
+    "Contract A|6.2"
+   ],
+   "governing_right": 1,
+   "governing_n": 3,
+   "notes": [],
+   "scope": "Provide horn/strobe devices in all classrooms in place of the horn-only devices shown on Drawing FA-101. This scope includes the addition of fire alarm strobes as directed in the RFI-171 response.",
+   "error": null,
+   "seconds": 253.0
+  },
+  {
+   "id": "CP-0222",
+   "split": "dev",
+   "variant": "blind",
+   "retrieved": true,
+   "truth_cause": [
+    "RFI-171"
+   ],
+   "cause": "RFI-171",
+   "cause_right": true,
+   "governing": [
+    "Contract A|1.2",
+    "Contract A|2.3",
+    "Contract A|6.2"
+   ],
+   "governing_right": 1,
+   "governing_n": 3,
+   "notes": [
+    "The scope has numbers that aren't in the note or the cited entries: 171. Removed or check them."
+   ],
+   "scope": "Provide horn/strobe devices in all classrooms in place of the horn-only devices shown on Drawing FA-101. This change follows the RFI-171 response confirming that occupied spaces require visible notification.",
+   "error": null,
+   "seconds": 249.6
+  },
+  {
+   "id": "CP-0223",
+   "split": "dev",
+   "variant": "plain",
+   "retrieved": true,
+   "truth_cause": [
+    "RFI-175"
+   ],
+   "cause": "RFI-175",
+   "cause_right": true,
+   "governing": [
+    "Contract A|6.4",
+    "Contract A|Exhibit E 01 26 00",
+    "Section 08 71 00|1.01.A",
+    "Section 08 71 00|2.03.C"
+   ],
+   "governing_right": 1,
+   "governing_n": 4,
+   "notes": [],
+   "scope": "Provide surface closers for corridor doors C201 through C212. This scope is based on the RFI-175 response confirming that closers are required per hardware set HW-4.",
+   "error": null,
+   "seconds": 242.5
+  },
+  {
+   "id": "CP-0223",
+   "split": "dev",
+   "variant": "blind",
+   "retrieved": true,
+   "truth_cause": [
+    "RFI-175"
+   ],
+   "cause": "RFI-175",
+   "cause_right": true,
+   "governing": [
+    "Contract A|6.4",
+    "Contract A|Exhibit E 01 26 00",
+    "Section 08 71 00|1.01.A",
+    "Section 08 71 00|2.03.C"
+   ],
+   "governing_right": 1,
+   "governing_n": 4,
+   "notes": [],
+   "scope": "Provide surface closers for corridor doors C201 through C212 as required by hardware set HW-4. This scope follows the confirmation that closers are mandatory for these specific door locations.",
+   "error": null,
+   "seconds": 243.2
+  },
+  {
+   "id": "CP-0224",
+   "split": "dev",
+   "variant": "plain",
+   "retrieved": true,
+   "truth_cause": [
+    "PERMIT-2020-01-18"
+   ],
+   "cause": "PERMIT-2020-01-18",
+   "cause_right": true,
+   "governing": [
+    "Contract A|3.4",
+    "Contract A|5.2",
+    "Contract A|6.5.3",
+    "Contract A|6.5.6"
+   ],
+   "governing_right": 2,
+   "governing_n": 4,
+   "notes": [
+    "The scope has numbers that aren't in the note or the cited entries: 18. Removed or check them."
+   ],
+   "scope": "The building permit was issued on 2020-01-18, which was 12 days after the mobilization date of 2020-01-06 established in the baseline schedule. This delay impacted the critical path, resulting in a request for 12 days of extended Specified General Conditions (SGC) at the contract daily rate with no fee.",
+   "error": null,
+   "seconds": 302.6
+  },
+  {
+   "id": "CP-0224",
+   "split": "dev",
+   "variant": "blind",
+   "retrieved": true,
+   "truth_cause": [
+    "PERMIT-2020-01-18"
+   ],
+   "cause": "PERMIT-2020-01-18",
+   "cause_right": true,
+   "governing": [
+    "Contract A|3.4",
+    "Contract A|5.2",
+    "Contract A|6.5.3",
+    "Contract A|6.5.6"
+   ],
+   "governing_right": 2,
+   "governing_n": 4,
+   "notes": [],
+   "scope": "The building permit, which was the Owner's responsibility to obtain, was issued 12 days after the date required by the baseline schedule. This delay impacted the mobilization of the site office and trailers, which is a critical path activity.",
+   "error": null,
+   "seconds": 296.9
+  },
+  {
+   "id": "CP-0225",
+   "split": "dev",
+   "variant": "plain",
+   "retrieved": true,
+   "truth_cause": [
+    "FR-12"
+   ],
+   "cause": "FR-12",
+   "cause_right": true,
+   "governing": [
+    "Contract A|1.3",
+    "Contract A|2.3"
+   ],
+   "governing_right": 0,
+   "governing_n": 2,
+   "notes": [],
+   "scope": "During excavation at gym footing F-12, soft organic silt was discovered at a depth of 3 to 6 feet, contradicting the geotechnical report's assumption of medium-dense sand. The scope includes over-excavating the affected area to reach firm native soil and replacing the material with structural fill as recommended by the geotechnical engineer.",
+   "error": null,
+   "seconds": 261.8
+  },
+  {
+   "id": "CP-0225",
+   "split": "dev",
+   "variant": "blind",
+   "retrieved": true,
+   "truth_cause": [
+    "FR-12"
+   ],
+   "cause": "FR-12",
+   "cause_right": true,
+   "governing": [
+    "Contract A|1.3",
+    "Contract A|2.3"
+   ],
+   "governing_right": 0,
+   "governing_n": 2,
+   "notes": [],
+   "scope": "During excavation at gym footing F-12, soft organic silt was discovered at a depth of 3 to 6 feet, contradicting the geotechnical report's assumption of medium-dense sand. The scope includes over-excavation of the affected area and replacement with structural fill as recommended by the geotechnical engineer.",
+   "error": null,
+   "seconds": 44.3
+  },
+  {
+   "id": "CP-0226",
+   "split": "dev",
+   "variant": "plain",
+   "retrieved": true,
+   "truth_cause": [
+    "ASI-040"
+   ],
+   "cause": "ASI-040",
+   "cause_right": true,
+   "governing": [
+    "Contract A|1.1",
+    "Contract A|6.3",
+    "Contract A|6.5.4",
+    "Contract A|9.4"
+   ],
+   "governing_right": 1,
+   "governing_n": 4,
+   "notes": [],
+   "scope": "Provide seismic bracing for ductwork, piping, conduit racks, and suspended equipment throughout the building as required by the building official's plan review. This scope exceeds the original contract drawings, which only specified seismic bracing for rooftop equipment.",
+   "error": null,
+   "seconds": 269.0
+  },
+  {
+   "id": "CP-0226",
+   "split": "dev",
+   "variant": "blind",
+   "retrieved": true,
+   "truth_cause": [
+    "ASI-040"
+   ],
+   "cause": "ASI-040",
+   "cause_right": true,
+   "governing": [
+    "Contract A|1.1",
+    "Contract A|6.3",
+    "Contract A|6.4"
+   ],
+   "governing_right": 1,
+   "governing_n": 3,
+   "notes": [],
+   "scope": "Provide seismic bracing for ductwork, piping, conduit racks, and suspended equipment throughout the building as required by the building official's plan review comments. This scope expands beyond the original contract drawings, which only specified bracing for rooftop equipment.",
+   "error": null,
+   "seconds": 260.5
+  },
+  {
+   "id": "CP-0227",
+   "split": "dev",
+   "variant": "plain",
+   "retrieved": true,
+   "truth_cause": [
+    "NL-09"
+   ],
+   "cause": "NL-09",
+   "cause_right": true,
+   "governing": [
+    "Contract A|3.4",
+    "Contract A|5.2",
+    "Contract A|6.5.6"
+   ],
+   "governing_right": 2,
+   "governing_n": 3,
+   "notes": [],
+   "scope": "This proposal accounts for a 6-day extension of General Conditions due to sustained rain and wind conditions that prevented the installation of the roofing membrane. The roofing work is currently on the critical path as of November. The requested costs are based on the daily SGC rate as specified in the contract.",
+   "error": null,
+   "seconds": 277.8
+  },
+  {
+   "id": "CP-0227",
+   "split": "dev",
+   "variant": "blind",
+   "retrieved": true,
+   "truth_cause": [
+    "NL-09"
+   ],
+   "cause": "NL-09",
+   "cause_right": true,
+   "governing": [
+    "Contract A|3.4",
+    "Contract A|5.2",
+    "Contract A|6.5.6"
+   ],
+   "governing_right": 2,
+   "governing_n": 3,
+   "notes": [],
+   "scope": "The contractor is requesting a time extension and compensation for six days of extended general conditions due to sustained rain and wind on specific dates in November. These weather conditions prevented the roofing crew from installing the membrane on the critical path.",
+   "error": null,
+   "seconds": 41.9
+  },
+  {
+   "id": "CP-0228",
+   "split": "dev",
+   "variant": "plain",
+   "retrieved": true,
+   "truth_cause": [
+    "RFI-180"
+   ],
+   "cause": "RFI-180",
+   "cause_right": true,
+   "governing": [
+    "Contract A|5.3",
+    "Contract A|6.3",
+    "Contract A|6.5.4"
+   ],
+   "governing_right": 2,
+   "governing_n": 3,
+   "notes": [],
+   "scope": "Relocate the kitchen exhaust hood from the east wall to the south wall as directed in RFI-180 to clear a roof beam obstruction. This scope includes NSS dumpster fees, CM-owned forklift usage at Blue Book rates, and Project Engineer coordination hours.",
+   "error": null,
+   "seconds": 239.2
+  },
+  {
+   "id": "CP-0228",
+   "split": "dev",
+   "variant": "blind",
+   "retrieved": true,
+   "truth_cause": [
+    "RFI-180"
+   ],
+   "cause": "RFI-180",
+   "cause_right": true,
+   "governing": [
+    "Contract A|4.1",
+    "Contract A|5.3",
+    "Contract A|6.3",
+    "Contract A|6.5.4"
+   ],
+   "governing_right": 2,
+   "governing_n": 4,
+   "notes": [],
+   "scope": "Relocate the kitchen exhaust hood from the east wall to the south wall as directed in RFI-180 to clear a structural beam. This scope includes NSS dumpster fees, CM-owned forklift usage at Blue Book rates, and Project Engineer coordination hours.",
+   "error": null,
+   "seconds": 240.0
+  },
+  {
+   "id": "CP-0229",
+   "split": "dev",
+   "variant": "plain",
+   "retrieved": true,
+   "truth_cause": [
+    "ASI-044"
+   ],
+   "cause": "ASI-044",
+   "cause_right": true,
+   "governing": [
+    "Contract A|6.2",
+    "Contract A|6.5.2"
+   ],
+   "governing_right": 2,
+   "governing_n": 2,
+   "notes": [],
+   "scope": "The scope involves the installation of two additional toilet partitions in restroom 140 to increase the total count from six to eight. This work is performed in accordance with ASI-044 and Drawing A-120.",
+   "error": null,
+   "seconds": 239.6
+  },
+  {
+   "id": "CP-0229",
+   "split": "dev",
+   "variant": "blind",
+   "retrieved": true,
+   "truth_cause": [
+    "ASI-044"
+   ],
+   "cause": "ASI-044",
+   "cause_right": true,
+   "governing": [
+    "Contract A|6.2",
+    "Contract A|6.5.2"
+   ],
+   "governing_right": 2,
+   "governing_n": 2,
+   "notes": [
+    "The scope has numbers that aren't in the note or the cited entries: 044. Removed or check them."
+   ],
+   "scope": "Provide two additional toilet partitions in restroom 140 to match the existing six partitions, for a total of eight compartments. This work is based on the requirements specified in ASI-044 and Drawing A-120.",
+   "error": null,
+   "seconds": 239.2
+  },
+  {
+   "id": "CP-0230",
+   "split": "dev",
+   "variant": "plain",
+   "retrieved": true,
+   "truth_cause": [
+    "OE-2020-06-08"
+   ],
+   "cause": "OE-2020-06-08",
+   "cause_right": true,
+   "governing": [
+    "Contract A|14.2",
+    "Contract A|6.2",
+    "Contract A|6.3",
+    "Section 01 26 00|1.04.A"
+   ],
+   "governing_right": 3,
+   "governing_n": 4,
+   "notes": [],
+   "scope": "This proposal covers the addition of acoustic wall panels in the gym as directed by the Owner. The panels are to be installed on the upper half of the east and west walls per the recommendation of the District's acoustic consultant.",
+   "error": null,
+   "seconds": 263.7
+  },
+  {
+   "id": "CP-0230",
+   "split": "dev",
+   "variant": "blind",
+   "retrieved": true,
+   "truth_cause": [
+    "OE-2020-06-08"
+   ],
+   "cause": "OE-2020-06-08",
+   "cause_right": true,
+   "governing": [
+    "Contract A|14.2",
+    "Contract A|6.2",
+    "Contract A|6.3",
+    "Section 01 26 00|1.04.A"
+   ],
+   "governing_right": 3,
+   "governing_n": 4,
+   "notes": [],
+   "scope": "This proposal covers the addition of acoustic wall panels in the gym as directed by the Owner. The panels are to be installed on the upper half of the east and west walls per the acoustic consultant's recommendation, as these panels are not included in Specification 09 84 00.",
+   "error": null,
+   "seconds": 57.2
+  },
+  {
+   "id": "CP-0231",
+   "split": "dev",
+   "variant": "plain",
+   "retrieved": true,
+   "truth_cause": [
+    "RFI-183"
+   ],
+   "cause": "RFI-183",
+   "cause_right": true,
+   "governing": [
+    "Contract A|2.3",
+    "Contract A|6.3"
+   ],
+   "governing_right": 1,
+   "governing_n": 2,
+   "notes": [],
+   "scope": "Provide and install a solenoid emergency gas shutoff valve with a push-button station at the exit door of science rooms 201 and 203. This addition is required to meet fire code requirements as the original drawing P-220 did not include room shutoffs.",
+   "error": null,
+   "seconds": 234.9
+  },
+  {
+   "id": "CP-0231",
+   "split": "dev",
+   "variant": "blind",
+   "retrieved": true,
+   "truth_cause": [
+    "RFI-183"
+   ],
+   "cause": "RFI-183",
+   "cause_right": true,
+   "governing": [
+    "Contract A|2.3",
+    "Contract A|6.3"
+   ],
+   "governing_right": 1,
+   "governing_n": 2,
+   "notes": [],
+   "scope": "Provide and install a solenoid emergency gas shutoff valve with a push-button station at the exit door of science rooms 201 and 203. This addition is required to meet fire code requirements as the original drawing P-220 did not include room shutoffs.",
+   "error": null,
+   "seconds": 236.3
+  },
+  {
+   "id": "CP-0232",
+   "split": "dev",
+   "variant": "plain",
+   "retrieved": true,
+   "truth_cause": [
+    "OE-2020-06-29"
+   ],
+   "cause": "OE-2020-06-29",
+   "cause_right": true,
+   "governing": [
+    "Contract A|14.2",
+    "Contract A|2.1",
+    "Contract A|2.3",
+    "Contract A|Exhibit E 01 31 00"
+   ],
+   "governing_right": 0,
+   "governing_n": 4,
+   "notes": [],
+   "scope": "Relocation of locker room benches from the north wall to the center of each locker room as directed by the Owner. This scope includes 10 hours of coordination by the CM Project Manager.",
+   "error": null,
+   "seconds": 280.9
+  },
+  {
+   "id": "CP-0232",
+   "split": "dev",
+   "variant": "blind",
+   "retrieved": true,
+   "truth_cause": [
+    "OE-2020-06-29"
+   ],
+   "cause": "OE-2020-06-29",
+   "cause_right": true,
+   "governing": [
+    "Contract A|2.1",
+    "Contract A|2.3",
+    "Contract A|Exhibit E 01 31 00"
+   ],
+   "governing_right": 0,
+   "governing_n": 3,
+   "notes": [],
+   "scope": "Relocation of locker room benches from the north wall to the center of each locker room as directed by the Owner. This scope includes 10 hours of project management coordination by J. Park.",
+   "error": null,
+   "seconds": 41.3
+  },
+  {
+   "id": "CP-0233",
+   "split": "dev",
+   "variant": "plain",
+   "retrieved": true,
+   "truth_cause": [
+    "ASI-047"
+   ],
+   "cause": "ASI-047",
+   "cause_right": true,
+   "governing": [
+    "Contract A|14.2",
+    "Contract A|2.3",
+    "Contract A|4.1"
+   ],
+   "governing_right": 0,
+   "governing_n": 3,
+   "notes": [
+    "The scope has numbers that aren't in the note or the cited entries: 12. Removed or check them."
+   ],
+   "scope": "Provide four 12-foot porcelain-steel whiteboards with map rails for rooms 210 to 213. This scope replaces the tackboards shown on Drawing A-301 and includes the cost of pickup from the supplier's yard.",
+   "error": null,
+   "seconds": 256.6
+  },
+  {
+   "id": "CP-0233",
+   "split": "dev",
+   "variant": "blind",
+   "retrieved": true,
+   "truth_cause": [
+    "ASI-047"
+   ],
+   "cause": "ASI-047",
+   "cause_right": true,
+   "governing": [
+    "Contract A|14.2",
+    "Contract A|2.3",
+    "Contract A|4.1"
+   ],
+   "governing_right": 0,
+   "governing_n": 3,
+   "notes": [
+    "The scope has numbers that aren't in the note or the cited entries: 12, 4. Removed or check them."
+   ],
+   "scope": "Provide four 4 x 12 foot porcelain-steel whiteboards with map rails for rooms 210 to 213. This scope replaces the tackboards originally shown on Drawing A-301 and includes the specialty sub's cost for picking up the boards from the supplier's yard.",
+   "error": null,
+   "seconds": 259.2
+  },
+  {
+   "id": "CP-0234",
+   "split": "dev",
+   "variant": "plain",
+   "retrieved": true,
+   "truth_cause": [
+    "OE-2020-07-13"
+   ],
+   "cause": "OE-2020-07-13",
+   "cause_right": true,
+   "governing": [
+    "Contract A|14.2",
+    "Contract A|2.3",
+    "Contract A|6.5.2"
+   ],
+   "governing_right": 1,
+   "governing_n": 3,
+   "notes": [],
+   "scope": "Provide electrical and structural support for four high-volume, low-speed ceiling fans in the gym as directed by the Owner. This work is an addition to the project, as Drawing E-301 does not include fans in the gym area.",
+   "error": null,
+   "seconds": 246.2
+  },
+  {
+   "id": "CP-0234",
+   "split": "dev",
+   "variant": "blind",
+   "retrieved": true,
+   "truth_cause": [
+    "OE-2020-07-13"
+   ],
+   "cause": "OE-2020-07-13",
+   "cause_right": true,
+   "governing": [
+    "Contract A|14.2",
+    "Contract A|2.3",
+    "Contract A|6.5.2"
+   ],
+   "governing_right": 1,
+   "governing_n": 3,
+   "notes": [],
+   "scope": "Provide electrical and structural support for four high-volume, low-speed ceiling fans in the gym as directed by the Owner. This work is an addition to the project scope as Drawing E-301 does not include fans in the gym area.",
+   "error": null,
+   "seconds": 48.8
+  },
+  {
+   "id": "CP-0235",
+   "split": "dev",
+   "variant": "plain",
+   "retrieved": true,
+   "truth_cause": [
+    "ASI-050"
+   ],
+   "cause": "ASI-050",
+   "cause_right": true,
+   "governing": [
+    "Contract A|6.4",
+    "Contract A|9.4",
+    "Section 02 82 00|3.06.A"
+   ],
+   "governing_right": 1,
+   "governing_n": 3,
+   "notes": [],
+   "scope": "Patch and paint walls opened or damaged during abatement in Wing A and Wing B to match adjacent finishes. The work shall utilize the paint system specified in Section 09 91 23 for new gypsum board as directed by ASI-050.",
+   "error": null,
+   "seconds": 255.7
+  },
+  {
+   "id": "CP-0235",
+   "split": "dev",
+   "variant": "blind",
+   "retrieved": true,
+   "truth_cause": [
+    "ASI-050"
+   ],
+   "cause": "ASI-050",
+   "cause_right": true,
+   "governing": [
+    "Contract A|6.4",
+    "Contract A|9.4",
+    "Section 02 82 00|3.06.A"
+   ],
+   "governing_right": 1,
+   "governing_n": 3,
+   "notes": [
+    "The scope has numbers that aren't in the note or the cited entries: 050. Removed or check them."
+   ],
+   "scope": "Provide patching and painting of walls opened or damaged during abatement in Wing A and Wing B to match adjacent finishes. The work shall utilize the paint system specified in Section 09 91 23 for new gypsum board as directed by ASI-050.",
+   "error": null,
+   "seconds": 257.8
+  },
+  {
+   "id": "CP-0236",
+   "split": "dev",
+   "variant": "plain",
+   "retrieved": true,
+   "truth_cause": [
+    "OE-2020-07-27"
+   ],
+   "cause": "OE-2020-07-27",
+   "cause_right": true,
+   "governing": [
+    "Contract A|1.3",
+    "Contract A|2.3",
+    "Contract A|6.3",
+    "Contract A|6.5.7"
+   ],
+   "governing_right": 2,
+   "governing_n": 4,
+   "notes": [],
+   "scope": "Installation of four additional hose bibbs at the courtyard, which exceeds the two hose bibbs shown on Drawing P-102. The work was performed on a time-and-materials basis per the Owner's direction.",
+   "error": null,
+   "seconds": 254.0
+  },
+  {
+   "id": "CP-0236",
+   "split": "dev",
+   "variant": "blind",
+   "retrieved": true,
+   "truth_cause": [
+    "OE-2020-07-27"
+   ],
+   "cause": "OE-2020-07-27",
+   "cause_right": true,
+   "governing": [
+    "Contract A|6.3",
+    "Contract A|6.5.2",
+    "Contract A|6.5.7",
+    "Section 01 26 00|1.05.A"
+   ],
+   "governing_right": 4,
+   "governing_n": 4,
+   "notes": [],
+   "scope": "Installation of four additional hose bibbs at the courtyard, which exceeds the two bibbs shown on Drawing P-102. The work was performed on a time-and-materials basis per the Owner's direction.",
+   "error": null,
+   "seconds": 47.7
+  },
+  {
+   "id": "CP-0401",
+   "split": "test",
+   "variant": "plain",
+   "retrieved": true,
+   "truth_cause": [
+    "OE-2020-06-08"
+   ],
+   "cause": "OE-2020-06-08",
+   "cause_right": true,
+   "governing": [
+    "Contract A|6.2",
+    "Contract A|6.3"
+   ],
+   "governing_right": 2,
+   "governing_n": 2,
+   "notes": [],
+   "scope": "Provide excavation, formwork, and concrete for a hydraulic stage lift pit in the addition's multipurpose room. This work is an addition to the project as Drawing S-101 currently specifies a flat slab on grade without a pit.",
+   "error": null,
+   "seconds": 245.4
+  },
+  {
+   "id": "CP-0401",
+   "split": "test",
+   "variant": "blind",
+   "retrieved": true,
+   "truth_cause": [
+    "OE-2020-06-08"
+   ],
+   "cause": "OE-2020-06-08",
+   "cause_right": true,
+   "governing": [
+    "Contract A|6.2",
+    "Contract A|6.3"
+   ],
+   "governing_right": 2,
+   "governing_n": 2,
+   "notes": [],
+   "scope": "Provide excavation, formwork, and concrete for a hydraulic stage lift pit in the addition multipurpose room. This work is an addition to the project as Drawing S-101 currently shows a flat slab on grade without a pit.",
+   "error": null,
+   "seconds": 39.3
+  },
+  {
+   "id": "CP-0402",
+   "split": "test",
+   "variant": "plain",
+   "retrieved": true,
+   "truth_cause": [
+    "RFI-214"
+   ],
+   "cause": "RFI-214",
+   "cause_right": true,
+   "governing": [
+    "Contract A|1.3",
+    "Contract A|10.1",
+    "Contract A|6.2"
+   ],
+   "governing_right": 1,
+   "governing_n": 3,
+   "notes": [],
+   "scope": "The scope involves the modification of gym roof truss bearings at the existing masonry wall due to a detailing error in Drawing S-301, Detail 4. Per RFI-214 and ASI-058, the standard bearing plates are replaced with slotted bearing assemblies to accommodate the existing wall's anchor layout, requiring field-welding after the trusses are set and a special inspection of the welds.",
+   "error": null,
+   "seconds": 249.5
+  },
+  {
+   "id": "CP-0402",
+   "split": "test",
+   "variant": "blind",
+   "retrieved": true,
+   "truth_cause": [
+    "RFI-214"
+   ],
+   "cause": "ASI-058",
+   "cause_right": false,
+   "governing": [
+    "Contract A|1.3",
+    "Contract A|6.2",
+    "Contract A|6.4"
+   ],
+   "governing_right": 1,
+   "governing_n": 3,
+   "notes": [],
+   "scope": "Provide slotted bearing assemblies at each gym roof truss bearing on the existing masonry wall to resolve a detailing conflict between Drawing S-301 and the field anchor layout. The scope includes field-welding the assemblies after the trusses are set and providing a special inspection of the welds.",
+   "error": null,
+   "seconds": 247.7
+  },
+  {
+   "id": "CP-0403",
+   "split": "test",
+   "variant": "plain",
+   "retrieved": true,
+   "truth_cause": [
+    "OL-2020-06-15"
+   ],
+   "cause": "OL-2020-06-15",
+   "cause_right": true,
+   "governing": [
+    "Contract A|1.2",
+    "Contract A|14.2",
+    "Contract A|2.3"
+   ],
+   "governing_right": 0,
+   "governing_n": 3,
+   "notes": [],
+   "scope": "Provide fabric-wrapped acoustic wall panels and wall blocking in the addition's music room 205 and band room 206. The panels are to be installed full height to the deck, replacing the painted gypsum board shown on the original drawings.",
+   "error": null,
+   "seconds": 238.9
+  },
+  {
+   "id": "CP-0403",
+   "split": "test",
+   "variant": "blind",
+   "retrieved": true,
+   "truth_cause": [
+    "OL-2020-06-15"
+   ],
+   "cause": "OL-2020-06-15",
+   "cause_right": true,
+   "governing": [
+    "Contract A|1.2",
+    "Contract A|14.2",
+    "Contract A|2.3"
+   ],
+   "governing_right": 0,
+   "governing_n": 3,
+   "notes": [],
+   "scope": "Provide and install fabric-wrapped acoustic wall panels and wall blocking in the addition's music room 205 and band room 206. The panels are to be installed full height to the deck, replacing the painted gypsum board shown on the original drawings.",
+   "error": null,
+   "seconds": 43.9
+  },
+  {
+   "id": "CP-0404",
+   "split": "test",
+   "variant": "plain",
+   "retrieved": true,
+   "truth_cause": [
+    "OE-2020-06-17"
+   ],
+   "cause": "OE-2020-06-17",
+   "cause_right": true,
+   "governing": [
+    "Contract A|2.3",
+    "Contract A|6.4",
+    "Contract A|6.5.2"
+   ],
+   "governing_right": 1,
+   "governing_n": 3,
+   "notes": [],
+   "scope": "The scope involves the addition of a second play structure and associated safety surfacing at the primary playground. This work is an addition to the original scope, which only included one play structure as shown on Drawing L-201.",
+   "error": null,
+   "seconds": 250.3
+  },
+  {
+   "id": "CP-0404",
+   "split": "test",
+   "variant": "blind",
+   "retrieved": true,
+   "truth_cause": [
+    "OE-2020-06-17"
+   ],
+   "cause": "OE-2020-06-17",
+   "cause_right": true,
+   "governing": [
+    "Contract A|2.3",
+    "Contract A|6.4",
+    "Contract A|6.5.2"
+   ],
+   "governing_right": 1,
+   "governing_n": 3,
+   "notes": [],
+   "scope": "The scope includes the addition of a second play structure and associated safety surfacing at the primary playground. This work is an addition to the original scope, which only provided for one play structure as shown on Drawing L-201.",
+   "error": null,
+   "seconds": 44.2
+  },
+  {
+   "id": "CP-0405",
+   "split": "test",
+   "variant": "plain",
+   "retrieved": true,
+   "truth_cause": [
+    "ASI-061"
+   ],
+   "cause": "ASI-061",
+   "cause_right": true,
+   "governing": [
+    "Contract A|2.3",
+    "Contract A|6.4",
+    "Contract A|Exhibit E 01 26 00"
+   ],
+   "governing_right": 0,
+   "governing_n": 3,
+   "notes": [],
+   "scope": "The framing subcontractor will provide new in-wall blocking for casework relocated to the exterior walls of rooms 110 to 118. The scope also includes patching the abandoned blocking locations at the original corridor wall positions as directed by ASI-061.",
+   "error": null,
+   "seconds": 246.7
+  },
+  {
+   "id": "CP-0405",
+   "split": "test",
+   "variant": "blind",
+   "retrieved": true,
+   "truth_cause": [
+    "ASI-061"
+   ],
+   "cause": "ASI-061",
+   "cause_right": true,
+   "governing": [
+    "Contract A|2.3",
+    "Contract A|6.4",
+    "Contract A|Exhibit E 01 26 00",
+    "Section 01 26 00|1.03.B"
+   ],
+   "governing_right": 0,
+   "governing_n": 4,
+   "notes": [],
+   "scope": "Relocate casework in rooms 110 to 118 from the corridor walls to the exterior walls as directed. The scope includes providing new in-wall blocking at the new locations and patching the abandoned blocking locations.",
+   "error": null,
+   "seconds": 250.3
+  },
+  {
+   "id": "CP-0406",
+   "split": "test",
+   "variant": "plain",
+   "retrieved": true,
+   "truth_cause": [
+    "OL-2020-06-22"
+   ],
+   "cause": "OL-2020-06-22",
+   "cause_right": true,
+   "governing": [
+    "Contract A|2.3",
+    "Contract A|4.1",
+    "Contract A|6.4"
+   ],
+   "governing_right": 0,
+   "governing_n": 3,
+   "notes": [],
+   "scope": "The owner directed a PV-ready roof upgrade for the addition, requiring the addition of blocking, conduit sleeves, and an increase in insulation to R-38 under the membrane. This scope exceeds the standard TPO roof with R-30 insulation and no solar provisions specified in Spec 07 54 23.",
+   "error": null,
+   "seconds": 297.9
+  },
+  {
+   "id": "CP-0406",
+   "split": "test",
+   "variant": "blind",
+   "retrieved": true,
+   "truth_cause": [
+    "OL-2020-06-22"
+   ],
+   "cause": "OL-2020-06-22",
+   "cause_right": true,
+   "governing": [
+    "Contract A|2.3",
+    "Contract A|4.1",
+    "Contract A|6.4"
+   ],
+   "governing_right": 0,
+   "governing_n": 3,
+   "notes": [],
+   "scope": "The scope involves upgrading the addition roof to be PV-ready per Owner direction. This includes the installation of additional blocking, conduit sleeves, and increasing the insulation thickness to R-38 under the membrane, which exceeds the standard R-30 insulation specified in Spec 07 54 23.",
+   "error": null,
+   "seconds": 47.0
+  },
+  {
+   "id": "CP-0407",
+   "split": "test",
+   "variant": "plain",
+   "retrieved": true,
+   "truth_cause": [
+    "RFI-233"
+   ],
+   "cause": "RFI-233",
+   "cause_right": true,
+   "governing": [
+    "Contract A|1.2",
+    "Contract A|2.3",
+    "Contract A|6.4",
+    "Section 07 62 00|3.02.A"
+   ],
+   "governing_right": 1,
+   "governing_n": 4,
+   "notes": [],
+   "scope": "Provide steel subframing (HSS 4x4) above every storefront opening at the addition as revised in RFI-233. This scope replaces the original design on Drawing A-501 Detail 7, which showed storefront heads anchored directly to the framing.",
+   "error": null,
+   "seconds": 242.7
+  },
+  {
+   "id": "CP-0407",
+   "split": "test",
+   "variant": "blind",
+   "retrieved": true,
+   "truth_cause": [
+    "RFI-233"
+   ],
+   "cause": "RFI-233",
+   "cause_right": true,
+   "governing": [
+    "Contract A|2.3",
+    "Contract A|6.4",
+    "Section 07 62 00|1.01.A",
+    "Section 07 62 00|3.02.A"
+   ],
+   "governing_right": 1,
+   "governing_n": 4,
+   "notes": [],
+   "scope": "Provide steel subframing (HSS 4x4) above every storefront opening at the addition to accommodate wind loads. This scope includes the installation of head flashing per Section 07 62 00 paragraph 3.02.A as specified in the RFI response.",
+   "error": null,
+   "seconds": 246.0
+  },
+  {
+   "id": "CP-0408",
+   "split": "test",
+   "variant": "plain",
+   "retrieved": true,
+   "truth_cause": [
+    "ASI-070"
+   ],
+   "cause": "ASI-070",
+   "cause_right": true,
+   "governing": [
+    "Contract A|1.1",
+    "Contract A|2.3",
+    "Contract A|6.4"
+   ],
+   "governing_right": 0,
+   "governing_n": 3,
+   "notes": [],
+   "scope": "Reroute the addition sprinkler mains around the revised duct mains and through the classroom ceiling spaces. This scope includes the addition of two zones with zone control valves as directed in ASI-070.",
+   "error": null,
+   "seconds": 232.0
+  },
+  {
+   "id": "CP-0408",
+   "split": "test",
+   "variant": "blind",
+   "retrieved": true,
+   "truth_cause": [
+    "ASI-070"
+   ],
+   "cause": "ASI-070",
+   "cause_right": true,
+   "governing": [
+    "Contract A|1.1",
+    "Contract A|14.2",
+    "Contract A|2.3"
+   ],
+   "governing_right": 0,
+   "governing_n": 3,
+   "notes": [
+    "The scope has numbers that aren't in the note or the cited entries: 070. Removed or check them."
+   ],
+   "scope": "Reroute the addition sprinkler mains around the revised duct mains through the classroom ceiling spaces. This scope includes the addition of two zones with zone control valves as directed in ASI-070.",
+   "error": null,
+   "seconds": 225.0
+  },
+  {
+   "id": "CP-0409",
+   "split": "test",
+   "variant": "plain",
+   "retrieved": true,
+   "truth_cause": [
+    "LTR-ERECTOR-2020-06-10"
+   ],
+   "cause": "LTR-ERECTOR-2020-06-10",
+   "cause_right": true,
+   "governing": [
+    "Contract A|10.1",
+    "Contract A|6.2",
+    "Contract A|6.3"
+   ],
+   "governing_right": 2,
+   "governing_n": 3,
+   "notes": [],
+   "scope": "The steel erector has advised that its crawler crane is committed to another project and will arrive at the site five working days later than planned for the structural steel addition. This delay exceeds the three-day mobilization requirement specified in the subcontractor agreement, necessitating a request for a schedule adjustment and standby costs.",
+   "error": null,
+   "seconds": 268.3
+  },
+  {
+   "id": "CP-0409",
+   "split": "test",
+   "variant": "blind",
+   "retrieved": true,
+   "truth_cause": [
+    "LTR-ERECTOR-2020-06-10"
+   ],
+   "cause": "LTR-ERECTOR-2020-06-10",
+   "cause_right": true,
+   "governing": [
+    "Contract A|10.1",
+    "Contract A|6.2",
+    "Contract A|6.3"
+   ],
+   "governing_right": 2,
+   "governing_n": 3,
+   "notes": [],
+   "scope": "The steel erector's crawler crane is committed to another project and will arrive at the site five working days later than planned for the structural steel addition. This delay exceeds the three-day mobilization requirement specified in the subcontractor agreement, necessitating a schedule adjustment and standby costs.",
+   "error": null,
+   "seconds": 49.8
+  },
+  {
+   "id": "CP-0410",
+   "split": "test",
+   "variant": "plain",
+   "retrieved": true,
+   "truth_cause": [
+    "LTR-FLATWORK-2020-06-15"
+   ],
+   "cause": "LTR-FLATWORK-2020-06-15",
+   "cause_right": true,
+   "governing": [
+    "Contract A|1.3",
+    "Contract A|10.1",
+    "Contract A|3.4"
+   ],
+   "governing_right": 1,
+   "governing_n": 3,
+   "notes": [],
+   "scope": "Cornerstone Flatwork reported a crew shortage and will delay the start of curbs and sidewalks by 8 working days. The subcontract schedule requires flatwork to follow site electrical directly.",
+   "error": null,
+   "seconds": 266.8
+  },
+  {
+   "id": "CP-0410",
+   "split": "test",
+   "variant": "blind",
+   "retrieved": true,
+   "truth_cause": [
+    "LTR-FLATWORK-2020-06-15"
+   ],
+   "cause": "LTR-FLATWORK-2020-06-15",
+   "cause_right": true,
+   "governing": [
+    "Contract A|1.3",
+    "Contract A|10.1",
+    "Contract A|3.4"
+   ],
+   "governing_right": 1,
+   "governing_n": 3,
+   "notes": [],
+   "scope": "The flatwork subcontractor reports a crew shortage and will delay the start of curbs and sidewalks by 8 working days. Per the subcontract schedule, flatwork is required to follow site electrical directly.",
+   "error": null,
+   "seconds": 43.6
+  },
+  {
+   "id": "CP-0411",
+   "split": "test",
+   "variant": "plain",
+   "retrieved": true,
+   "truth_cause": [
+    "DR-2020-06-03",
+    "DR-2020-06-04",
+    "DR-2020-06-05",
+    "DR-2020-06-08"
+   ],
+   "cause": "OAC-19",
+   "cause_right": false,
+   "governing": [
+    "Contract A|3.4",
+    "Contract A|5.2",
+    "Contract A|6.5.6"
+   ],
+   "governing_right": 2,
+   "governing_n": 3,
+   "notes": [],
+   "scope": "The addition footprint was flooded due to abnormal rainfall between 2020-06-03 and 2020-06-08, which exceeded the ten-year average at the nearest NOAA station. The contractor is requesting a time extension for the period during which the site was pumped and excavation work was delayed.",
+   "error": null,
+   "seconds": 292.3
+  },
+  {
+   "id": "CP-0411",
+   "split": "test",
+   "variant": "blind",
+   "retrieved": true,
+   "truth_cause": [
+    "DR-2020-06-03",
+    "DR-2020-06-04",
+    "DR-2020-06-05",
+    "DR-2020-06-08"
+   ],
+   "cause": "OAC-19",
+   "cause_right": false,
+   "governing": [
+    "Contract A|1.3",
+    "Contract A|3.4",
+    "Contract A|5.2",
+    "Contract A|6.5.6"
+   ],
+   "governing_right": 2,
+   "governing_n": 4,
+   "notes": [],
+   "scope": "The addition footprint was flooded due to abnormal rainfall between 2020-06-03 and 2020-06-08, which exceeded the ten-year average at the nearest NOAA station. The contractor is requesting a time extension for the period the site was pumped and the footprint was inaccessible for excavation and shoring.",
+   "error": null,
+   "seconds": 52.6
+  },
+  {
+   "id": "CP-0412",
+   "split": "test",
+   "variant": "plain",
+   "retrieved": true,
+   "truth_cause": [
+    "DR-2020-06-26",
+    "DR-2020-06-29",
+    "DR-2020-06-30"
+   ],
+   "cause": "DR-2020-06-26",
+   "cause_right": true,
+   "governing": [
+    "Contract A|3.4",
+    "Contract A|5.2",
+    "Contract A|6.5.6"
+   ],
+   "governing_right": 2,
+   "governing_n": 3,
+   "notes": [],
+   "scope": "A second abnormal storm flooded the open underslab utility trench at the addition, causing the bedding to wash out over approximately 140 feet. The scope of work includes dewatering the trench, re-excavating the area, and replacing the saturated bedding.",
+   "error": null,
+   "seconds": 276.9
+  },
+  {
+   "id": "CP-0412",
+   "split": "test",
+   "variant": "blind",
+   "retrieved": true,
+   "truth_cause": [
+    "DR-2020-06-26",
+    "DR-2020-06-29",
+    "DR-2020-06-30"
+   ],
+   "cause": "DR-2020-06-26",
+   "cause_right": true,
+   "governing": [
+    "Contract A|3.4",
+    "Contract A|5.2",
+    "Contract A|6.5.6"
+   ],
+   "governing_right": 2,
+   "governing_n": 3,
+   "notes": [],
+   "scope": "A second abnormal storm flooded the open underslab utility trench at the addition, causing the bedding to wash out. The scope of work includes dewatering the trench, re-excavating the area, and replacing the saturated bedding.",
+   "error": null,
+   "seconds": 44.8
+  },
+  {
+   "id": "CP-0413",
+   "split": "test",
+   "variant": "plain",
+   "retrieved": true,
+   "truth_cause": [
+    "OE-2020-06-29"
+   ],
+   "cause": "OE-2020-06-29",
+   "cause_right": true,
+   "governing": [
+    "Contract A|1.2",
+    "Contract A|1.3",
+    "Contract A|2.3",
+    "Contract A|6.2"
+   ],
+   "governing_right": 1,
+   "governing_n": 4,
+   "notes": [
+    "The scope has numbers that aren't in the note or the cited entries: 6. Removed or check them."
+   ],
+   "scope": "The Owner directed a change in the flooring material for classrooms 201 to 212 from VCT to rubber tile. This change requires a new submittal and involves a 6-week lead time from the supplier, concurrent with a reported crew shortage from the flooring subcontractor.",
+   "error": null,
+   "seconds": 257.6
+  },
+  {
+   "id": "CP-0413",
+   "split": "test",
+   "variant": "blind",
+   "retrieved": true,
+   "truth_cause": [
+    "OE-2020-06-29"
+   ],
+   "cause": "OE-2020-06-29",
+   "cause_right": true,
+   "governing": [
+    "Contract A|1.2",
+    "Contract A|1.3",
+    "Contract A|2.3",
+    "Contract A|6.2"
+   ],
+   "governing_right": 1,
+   "governing_n": 4,
+   "notes": [
+    "The scope has numbers that aren't in the note or the cited entries: 6. Removed or check them."
+   ],
+   "scope": "The Owner directed a change in flooring for classrooms 201 to 212 from VCT to rubber tile. This change requires a new submittal and involves a 6-week lead time from the supplier, concurrent with a reported crew shortage from the flooring subcontractor.",
+   "error": null,
+   "seconds": 52.9
+  },
+  {
+   "id": "CP-0414",
+   "split": "test",
+   "variant": "plain",
+   "retrieved": true,
+   "truth_cause": [
+    "ASI-075"
+   ],
+   "cause": "ASI-075",
+   "cause_right": true,
+   "governing": [
+    "Contract A|2.3",
+    "Contract A|6.4"
+   ],
+   "governing_right": 0,
+   "governing_n": 2,
+   "notes": [],
+   "scope": "Provide and install aluminum horizontal sunshades above the south-facing replacement windows in the existing building. This work is an addition to the scope as Drawing A-210 did not originally include sunshades for the existing building.",
+   "error": null,
+   "seconds": 270.7
+  },
+  {
+   "id": "CP-0414",
+   "split": "test",
+   "variant": "blind",
+   "retrieved": true,
+   "truth_cause": [
+    "ASI-075"
+   ],
+   "cause": "ASI-075",
+   "cause_right": true,
+   "governing": [
+    "Contract A|2.3",
+    "Contract A|6.4"
+   ],
+   "governing_right": 0,
+   "governing_n": 2,
+   "notes": [],
+   "scope": "Provide and install aluminum horizontal sunshades above the south-facing replacement windows of the existing building. The sunshades are to be anchored through the new head flashing, as the original Drawing A-210 did not include sunshades for the existing building.",
+   "error": null,
+   "seconds": 271.3
+  },
+  {
+   "id": "CP-0415",
+   "split": "test",
+   "variant": "plain",
+   "retrieved": true,
+   "truth_cause": [
+    "OE-2020-06-23"
+   ],
+   "cause": "OE-2020-06-23",
+   "cause_right": true,
+   "governing": [
+    "Contract A|1.1",
+    "Contract A|1.2",
+    "Contract A|2.3",
+    "Contract A|6.4"
+   ],
+   "governing_right": 0,
+   "governing_n": 4,
+   "notes": [],
+   "scope": "The scope involves the addition of 16 data drops in the Wing B administration offices as directed by the Owner. This work utilizes the existing MEP rough-in for Wing B and is in addition to the 20 data drops shown on Drawing T-102.",
+   "error": null,
+   "seconds": 299.1
+  },
+  {
+   "id": "CP-0415",
+   "split": "test",
+   "variant": "blind",
+   "retrieved": true,
+   "truth_cause": [
+    "OE-2020-06-23"
+   ],
+   "cause": "OE-2020-06-23",
+   "cause_right": true,
+   "governing": [
+    "Contract A|1.1",
+    "Contract A|1.2",
+    "Contract A|2.3",
+    "Contract A|6.4"
+   ],
+   "governing_right": 0,
+   "governing_n": 4,
+   "notes": [],
+   "scope": "The scope involves the addition of 16 data drops in the Wing B administration offices as directed by the Owner. This work utilizes the existing MEP rough-in for Wing B and supplements the 20 data drops originally shown on Drawing T-102.",
+   "error": null,
+   "seconds": 50.4
+  }
+ ]
+}

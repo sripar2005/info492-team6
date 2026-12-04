@@ -484,7 +484,7 @@
 
   /* ---------- W7 the AI step: draft, citations, receipt ---------- */
   var savedRuns = null;
-  function loadSavedRuns() { if (savedRuns) return Promise.resolve(savedRuns); return fetch('/record/results/draft_llama3.1_8b.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (j) { savedRuns = j || { rows: [] }; return savedRuns; }); }
+  function loadSavedRuns() { if (savedRuns) return Promise.resolve(savedRuns); return fetch('/record/results/draft_gemma4_12b.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (j) { savedRuns = j || { rows: [] }; return savedRuns; }); }
   function draftFromRecord() {
     var c = T.c, t = trailItems(T.trail), note = (T.evs.filter(function (x) { return x.kind === 'note'; })[0] || {}).body || '';
     var cites = [], lines = ['Change proposal ' + c.number + ': ' + c.title, ''];
