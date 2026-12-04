@@ -12,6 +12,7 @@
 # Baselines without AI: keyword search's top excerpt as the "citation" (for 2), and always answering the more common
 # of yes/no (for 3).
 import glob, json, os, re, statistics
+BASE = os.environ.get('REAL_BASE', 'data/real')   # data/real = Demo 4 set; data/real/set2 = Demo 5 set
 
 def norm(s): return ' '.join(re.findall(r'[a-z0-9]+', (s or '').lower()))
 
@@ -40,10 +41,10 @@ def f1(a, b):
     p, r = common / len(x), common / len(y); return 2 * p * r / (p + r)
 
 def main():
-    R = json.load(open('data/real/rfis.json'))
-    docs = {p['project']: {x['id']: x for x in json.load(open('data/real/docs/%s.json' % p['project']))['pieces']} for p in R['projects']}
+    R = json.load(open(BASE + '/rfis.json'))
+    docs = {p['project']: {x['id']: x for x in json.load(open(BASE + '/docs/%s.json' % p['project']))['pieces']} for p in R['projects']}
     runs = {}
-    for f in glob.glob('data/real/results/*/*.json'):
+    for f in glob.glob(BASE + '/results/*/*.json'):
         if f.endswith('summary.json'): continue
         d = json.load(open(f)); runs.setdefault(d['model'], []).append(d)
     gold = {r['id']: r for r in R['rfis']}
@@ -122,8 +123,8 @@ def main():
             'median_seconds_per_rfi': statistics.median(secs) if secs else None,
             'search': sorted({d.get('search') for d in files}), 'embed_model': sorted({str(d.get('embed_model')) for d in files}),
         }
-    os.makedirs('data/real/results', exist_ok=True)
-    json.dump(summary, open('data/real/results/summary.json', 'w'), indent=1)
+    os.makedirs(BASE + '/results', exist_ok=True)
+    json.dump(summary, open(BASE + '/results/summary.json', 'w'), indent=1)
     print('RFIs: %d; with a checkable reference: %d; with a yes/no answer: %d; needing new information: %d' % (len(R['rfis']), len(ref_ids), len(yn), len(newinfo)))
     print('baseline:', summary['baselines'])
     for m, s in summary['models'].items():

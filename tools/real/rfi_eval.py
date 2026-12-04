@@ -3,6 +3,7 @@
 # Free local models through Ollama; no API key.
 #   python3 tools/real/rfi_eval.py --model qwen3.5:9b --project maine-2995-capitol-garage
 import argparse, json, math, os, re, time, urllib.request, hashlib
+BASE = os.environ.get('REAL_BASE', 'data/real')   # data/real = Demo 4 set; data/real/set2 = Demo 5 set
 
 OLLAMA = os.environ.get('OLLAMA_HOST', 'http://localhost:11434')
 EMBED = os.environ.get('EMBED_MODEL', 'qwen3-embedding:0.6b')
@@ -100,11 +101,11 @@ def main():
     ap.add_argument('--model', required=True); ap.add_argument('--project'); ap.add_argument('--limit', type=int)
     ap.add_argument('--search', default='hybrid', choices=['hybrid', 'bm25', 'embed'])
     a = ap.parse_args()
-    R = json.load(open('data/real/rfis.json'))
+    R = json.load(open(BASE + '/rfis.json'))
     projects = [p for p in R['projects'] if not a.project or p['project'] == a.project]
-    outdir = 'data/real/results/%s' % re.sub(r'[^A-Za-z0-9._-]', '_', a.model); os.makedirs(outdir, exist_ok=True)
+    outdir = BASE + '/results/%s' % re.sub(r'[^A-Za-z0-9._-]', '_', a.model); os.makedirs(outdir, exist_ok=True)
     for P in projects:
-        D = json.load(open('data/real/docs/%s.json' % P['project']))
+        D = json.load(open(BASE + '/docs/%s.json' % P['project']))
         S = Search(D['pieces'], a.search != 'bm25')
         rows = [r for r in R['rfis'] if r['project'] == P['project']][:a.limit]
         # Search everything first, then unload the search model, so it never shares memory with the answering model.
