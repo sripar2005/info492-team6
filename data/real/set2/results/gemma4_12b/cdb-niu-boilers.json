@@ -1,0 +1,766 @@
+{
+ "model": "gemma4:12b",
+ "project": "cdb-niu-boilers",
+ "search": "hybrid",
+ "embed_model": "qwen3-embedding:0.6b",
+ "k": 6,
+ "system_prompt": "You answer contractors' requests for information (RFIs) on a public construction project, for the owner and design team.\nUse ONLY the document excerpts provided. Each excerpt has an id.\nReturn JSON only, with these keys:\n  \"decision\": \"yes\" if the answer to the question is yes/confirmed, \"no\" if it is no/not required/not allowed, otherwise \"other\".\n  \"answer\": a short, direct response (1-3 sentences) as the owner or design team would write it.\n  \"citations\": a list of {\"piece\": \"<excerpt id>\", \"quote\": \"<4 to 30 words copied exactly from that excerpt>\"} that support the answer. Empty if nothing in the excerpts applies.\n  \"needs_person\": true if the excerpts don't settle it and the architect, engineer or owner must decide or supply new information.\n  \"route\": \"architect/engineer\" for design and technical questions, \"owner\" for contract, bidding, schedule and commercial questions.\nNever cite an id that was not provided. Never invent section numbers.",
+ "ran": "2026-12-04T05:41:14Z",
+ "complete": true,
+ "rows": [
+  {
+   "id": "cdb-niu-boilers:niu-boiler-plant:1",
+   "question": "Are there ACM testing reports available for the work areas? Specifically, the boilers to be removed in both the East and West Heating Plants. Have they identified asbestos materials inside the boilers and/or the outer insulation (between the vessel and jacket)?",
+   "official_answer": "The current asbestos management plan along with recent test reports has been posted to the project's web page.",
+   "discipline": null,
+   "retrieved": [
+    "15b535781e",
+    "ecf5ac0d62",
+    "66ae836c41",
+    "ceec369a88",
+    "e87b295ebe",
+    "d167790259"
+   ],
+   "prompt_sha": "2c93b44b0a4c",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not contain information regarding ACM testing reports or the presence of asbestos materials in the boilers or insulation. Please refer to the project's environmental reports or contact the project manager for these specific records.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 272.6,
+   "eval_count": 85,
+   "prompt_eval_count": 2218
+  },
+  {
+   "id": "cdb-niu-boilers:niu-boiler-plant:2",
+   "question": "Revised Project Manual, Section 074213.19, 1.4, B, #4: Calls out for exterior finish of IMPs to be a 3 coat Kynar system with a metallic color coat. Please advise if a manufacturer's standard 2 coat Kynar finish panel can be used, as the 3 coat metallic finish is much more costly.",
+   "official_answer": "This will be changed to a 2 coat finish by Amendment.",
+   "discipline": null,
+   "retrieved": [
+    "c857cfc191",
+    "e87b295ebe",
+    "ad36d1b73e",
+    "79d1f9ba39",
+    "66ae836c41",
+    "f8f08f8790"
+   ],
+   "prompt_sha": "d15a13b0f78f",
+   "output": {
+    "decision": "other",
+    "answer": "The provided excerpts do not contain the specific technical requirements for the IMP exterior finish or the 3-coat Kynar system mentioned in Section 074213.19. Please consult the project specifications for the required finish standards.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 270.9,
+   "eval_count": 93,
+   "prompt_eval_count": 2270
+  },
+  {
+   "id": "cdb-niu-boilers:niu-boiler-plant:3",
+   "question": "Revised Project Manual, Section 074213.19, 1.4, B, #5: Calls out for interior finish of IMPs to be a Kynar color. Please advise if the manufacturer's standard interior finish of IMPs is a standard silicone modified polyester wash coat in off white is acceptable, as a Kynar interior skin is much more costly.",
+   "official_answer": "This will be changed to a standard interior finish of silicone modified polyester wash coat in off white by Amendment.",
+   "discipline": null,
+   "retrieved": [
+    "e87b295ebe",
+    "66ae836c41",
+    "79d1f9ba39",
+    "7bc2bc6e2b",
+    "2f9ba18d1e",
+    "08aff08987"
+   ],
+   "prompt_sha": "cf0c04a6ca4f",
+   "output": {
+    "decision": "other",
+    "answer": "The provided excerpts do not contain the specific technical specifications for IMP interior finishes or the Kynar color requirements mentioned in Section 074213.19. Please refer to the project manual for the specific requirements or contact the design team for a formal determination.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 293.2,
+   "eval_count": 98,
+   "prompt_eval_count": 2435
+  },
+  {
+   "id": "cdb-niu-boilers:niu-boiler-plant:4",
+   "question": "Revised Project Manual, Section 074213.19, 1.4, B, #1: Calls out for the panel edges to be wrapped. Since these panels are not being installed in a vertical fashion only the tongue and groove interlocking sides of the panel are wrapped edges. Please confirm that the top and bottom of the panel do not need to have their panel edges wrapped as this is much more costly.",
+   "official_answer": "The top and bottom of the panels do not need to have their panel edges wrapped.",
+   "discipline": null,
+   "retrieved": [
+    "c857cfc191",
+    "3dc1d96dbe",
+    "3e4e4bd7ff",
+    "a61e5091a4",
+    "84a6f62745",
+    "d959a0dd3c"
+   ],
+   "prompt_sha": "42f923cf81a6",
+   "output": {
+    "decision": "other",
+    "answer": "The provided excerpts do not contain the specific technical specifications for Section 074213.19 or instructions regarding the wrapping of panel edges. Please refer to the project's technical specifications for this detail.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 286.9,
+   "eval_count": 87,
+   "prompt_eval_count": 2405
+  },
+  {
+   "id": "cdb-niu-boilers:niu-boiler-plant:5",
+   "question": "In various locations of the specifications there is reference to the NIU Design and Construction Standards. Please provide these documents for our review.",
+   "official_answer": "The complete NIU Standards, current as of 1/26/2016, may be downloaded in PDF format: www.niu.edu/aes/resources/standards",
+   "discipline": null,
+   "retrieved": [
+    "e87b295ebe",
+    "44a7243557",
+    "f8f08f8790",
+    "d20d8383ea",
+    "0571736aa3",
+    "3e4e4bd7ff"
+   ],
+   "prompt_sha": "e09ceb1e3591",
+   "output": {
+    "decision": "other",
+    "answer": "The provided excerpts do not contain the NIU Design and Construction Standards. Please contact the project team to request these specific documents.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 269.7,
+   "eval_count": 68,
+   "prompt_eval_count": 2317
+  },
+  {
+   "id": "cdb-niu-boilers:niu-boiler-plant:6",
+   "question": "Revised Project Manual, Section 003132 Geotechnical Data, 1.1, B - references a geotechnical investigation report that is appended to this document. The geotechnical report was not included, please provide this.",
+   "official_answer": "Report of Soils Exploration completed by Testing Services Corporation/TSC dated August 27, 2019 will be included in an Amendment.",
+   "discipline": null,
+   "retrieved": [
+    "7bc2bc6e2b",
+    "8474f9efab",
+    "725caf1b89",
+    "d959a0dd3c",
+    "3dc1d96dbe",
+    "93df62d721"
+   ],
+   "prompt_sha": "830a89d8f1bf",
+   "output": {
+    "decision": "other",
+    "answer": "The provided excerpts do not contain the geotechnical investigation report or specific instructions regarding its inclusion. Please contact the design team to provide the missing report referenced in Section 003132.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 265.3,
+   "eval_count": 81,
+   "prompt_eval_count": 2259
+  },
+  {
+   "id": "cdb-niu-boilers:niu-boiler-plant:7",
+   "question": "Please advise if soil testing has occurred for the area of work in order to legally dispose of excess spoils offsite.",
+   "official_answer": "Report of Soils Exploration completed by Testing Services Corporation/TSC dated August 27, 2019 will be included in an Amendment. This has been posted to the webpage (see above).",
+   "discipline": null,
+   "retrieved": [
+    "ceec369a88",
+    "39f03e2e39",
+    "ecf5ac0d62",
+    "55b0948995",
+    "40b0a888e0",
+    "c040b3fd8a"
+   ],
+   "prompt_sha": "0043f39ae46c",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not contain information regarding whether soil testing has been completed for the area of work. Please refer to the project's geotechnical reports or site investigation records.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 235.0,
+   "eval_count": 77,
+   "prompt_eval_count": 1990
+  },
+  {
+   "id": "cdb-niu-boilers:niu-boiler-plant:8",
+   "question": "Per the Revised Bridging Document Project Manual Section 235233 H2. Says, \"2. Needs to be remotely viewable a. Similar to existing Burner Management System (new /East Boilers 1 & 2, 2016)\" The East Boilers 1 and 2 do not have a remote operator interface (i.e. control room). Please clarify a control room for the two new boilers is requested and whether ethernet connection to the PLCs located at the boilers is acceptable or if hard control wiring to PLC for key points is required.",
+   "official_answer": "Drawing A-2 shows a control across from the future boiler #3 and the intention is for this to be included. Typically, each boiler will have a cabinet with hard wired control elements, sensors, and alarms. Ideally, each boiler should have a Local/Remote switch so that in the event of a Plant Master failure the boiler can be run in Hand or Auto by itself without need of P",
+   "discipline": null,
+   "retrieved": [
+    "16ffccaf33",
+    "15b535781e",
+    "08aff08987",
+    "93df62d721",
+    "c857cfc191",
+    "b5423a15fd"
+   ],
+   "prompt_sha": "31ba14034f1e",
+   "output": {
+    "decision": "other",
+    "answer": "The provided excerpts do not contain specific information regarding the requirement for a physical control room or the specific wiring requirements (Ethernet vs. hard control) for the new boilers. Please refer to the bridging documents or contact the design team for clarification on these technical requirements.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 294.7,
+   "eval_count": 95,
+   "prompt_eval_count": 2438
+  },
+  {
+   "id": "cdb-niu-boilers:niu-boiler-plant:9",
+   "question": "Per the Revised Bridging Document Project Manual Section 012300 D Alternate Bid No. 4: \u2026Concrete equipment pad to remain.\" D-2 drawing also says in note 1 \"existing concrete pad to remain.\" Please clarify this pad is still requested to remain.",
+   "official_answer": "Existing concrete pad to remain.",
+   "discipline": null,
+   "retrieved": [
+    "9f9170df66",
+    "0571736aa3",
+    "d959a0dd3c",
+    "0c38560225",
+    "81afeaf273",
+    "3e4e4bd7ff"
+   ],
+   "prompt_sha": "16a82adbc737",
+   "output": {
+    "decision": "other",
+    "answer": "The provided excerpts do not contain the specific project manual sections or drawings (D-2) referenced in your request to confirm the status of the concrete equipment pad. Please refer to the specific project documents mentioned in your RFI for confirmation.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 285.6,
+   "eval_count": 90,
+   "prompt_eval_count": 2349
+  },
+  {
+   "id": "cdb-niu-boilers:niu-boiler-plant:10",
+   "question": "Please provide existing electrical one line drawings of West and East plant. Use E-1 drawing in Bridging Documents/Existing drawings are not available. (UPDATED 08/19/2021)",
+   "official_answer": "The requested drawings will be provided and posted to the web page for this project in the next couple of days.",
+   "discipline": null,
+   "retrieved": [
+    "291ef0fa5d",
+    "d959a0dd3c",
+    "3e4e4bd7ff",
+    "0571736aa3",
+    "66ae836c41",
+    "ad36d1b73e"
+   ],
+   "prompt_sha": "f704a95e312a",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not contain the existing electrical one-line drawings for the West and East plants. Please refer to the Bridging Documents for any available preliminary specifications and drawings.",
+    "citations": [
+     {
+      "piece": "01-db-revised-rfp-822-010-127.pdf, SECTION 00 23 00 DEFINITIONS",
+      "quote": "\"Bridging Documents\" are the preliminary specifications and drawings prepared by the Bridging Firm for this project."
+     }
+    ],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 298.8,
+   "eval_count": 157,
+   "prompt_eval_count": 2345
+  },
+  {
+   "id": "cdb-niu-boilers:niu-boiler-plant:11",
+   "question": "Please provide any additional existing structural steel drawings of the South and North wall of the West Heating Plant.",
+   "official_answer": "Additional existing structural steel drawings of the South and North wall of the West Heating Plant are not available. Refer to Sheets A-2, A-3 and A-4 dated 2-16-1973 of the adjacent Central Incineration Plant for additional information. These will be posted to the web page for this project.",
+   "discipline": null,
+   "retrieved": [
+    "e87b295ebe",
+    "3e4e4bd7ff",
+    "f8f08f8790",
+    "15b535781e",
+    "291ef0fa5d",
+    "ad36d1b73e"
+   ],
+   "prompt_sha": "802f76e00f5d",
+   "output": {
+    "decision": "other",
+    "answer": "The provided excerpts do not contain information regarding the availability of additional existing structural steel drawings for the West Heating Plant. Please contact the design team to confirm if further drawings are available.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 265.3,
+   "eval_count": 78,
+   "prompt_eval_count": 2222
+  },
+  {
+   "id": "cdb-niu-boilers:niu-boiler-plant:12",
+   "question": "Requested ramp rate for the boilers. We do not see a required lb/hr steam ramp rate up/down for the new 75,000 lb/hr boilers.",
+   "official_answer": "As we understand it, the ramp rate is typically determined by the boiler, burner management system, and/or controls manufacturer. With that said, we would want the ramp rate to be as quick as safely possible.",
+   "discipline": null,
+   "retrieved": [
+    "15b535781e",
+    "49791b2dce",
+    "a61e5091a4",
+    "aa313a46cb",
+    "828e6a7098",
+    "d167790259"
+   ],
+   "prompt_sha": "cc8985a51004",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not specify a required lb/hr steam ramp rate for the new 75,000 lb/hr boilers. Please refer to the technical specifications or contact the design team for this requirement.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 309.5,
+   "eval_count": 87,
+   "prompt_eval_count": 2558
+  },
+  {
+   "id": "cdb-niu-boilers:niu-boiler-plant:13",
+   "question": "Optional hot stand by \u2013 does NIU want the new boilers to have hot standby capabilities? Per 235233-2, Watertube Boiler, 1.3.J.3.d: It is unclear as to whether a flue gas stack damper is required as this section pertains to combustion air. If the boiler is to be in hot standby, then stack dampers will be required.",
+   "official_answer": "Currently, offline boilers are kept \"hot\" by introduction low pressure steam at approximately 5 psig into the top vents. Unless they were already built-in and do not add cost, we do not see a need to include heat exchangers int the mud drums to keep the boilers hot. Dampers may be beneficial on this project in order to protect the economizer. It would need to include methods for determining damper position (visually and via sensors) when the boiler is operating to ensure that it had not failed.",
+   "discipline": null,
+   "retrieved": [
+    "15b535781e",
+    "66ae836c41",
+    "7bc2bc6e2b",
+    "d167790259",
+    "e87b295ebe",
+    "b3f6774da5"
+   ],
+   "prompt_sha": "1e7fa623a9a4",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not specify whether the new boilers are required to have hot standby capabilities or if flue gas stack dampers are required for that purpose. Please consult the design team to confirm these requirements.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 301.0,
+   "eval_count": 82,
+   "prompt_eval_count": 2481
+  },
+  {
+   "id": "cdb-niu-boilers:niu-boiler-plant:14",
+   "question": "Table 9.1 in BOD. The maximum emission rates lb/hr per boiler is specified. Does NIU project this to apply to all loads of the boiler? Or only control load to full load? What would the low load control load for the 75,000 lb/hr new boiler be expected to be?",
+   "official_answer": "Follow Air Permit requirements but these are for a base loaded unit at maximum load. Boiler supplier to provide part load emissions that comply with the Air Permit restrictions.",
+   "discipline": null,
+   "retrieved": [
+    "15b535781e",
+    "2f9ba18d1e",
+    "291ef0fa5d",
+    "f8f08f8790",
+    "40b0a888e0",
+    "355f974355"
+   ],
+   "prompt_sha": "44ceb847d12a",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not contain Table 9.1 of the Basis of Design (BOD) or specific emission rate requirements for the boilers. Please refer to the BOD document for these specific technical parameters.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 293.6,
+   "eval_count": 84,
+   "prompt_eval_count": 2420
+  },
+  {
+   "id": "cdb-niu-boilers:niu-boiler-plant:15",
+   "question": "Please provide the Architectural life safety plan, including wall ratings, for new structure.",
+   "official_answer": "Refer to sheet G-2 for Life Safety Plan with wall ratings.",
+   "discipline": null,
+   "retrieved": [
+    "e87b295ebe",
+    "16ffccaf33",
+    "f8f08f8790",
+    "a495b2eeac",
+    "ad36d1b73e",
+    "3e4e4bd7ff"
+   ],
+   "prompt_sha": "aafef00ffd79",
+   "output": {
+    "decision": "other",
+    "answer": "The RFP requires the contractor to include a Life Safety analysis in the architectural narrative and provide a Fire Resistance Statement detailing required fire resistance criteria for the structural system and the proposed method of meeting those requirements.",
+    "citations": [
+     {
+      "piece": "e87b295ebe",
+      "quote": "Include a Life Safety analysis in the narrative."
+     },
+     {
+      "piece": "f8f08f8790",
+      "quote": "State the required fire resistance criteria for all portions of the structural system and the proposed method of meeting these requirements."
+     }
+    ],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 287.2,
+   "eval_count": 172,
+   "prompt_eval_count": 2198
+  },
+  {
+   "id": "cdb-niu-boilers:niu-boiler-plant:16",
+   "question": "Please provide a set of Bridging document plans in a .dwg format.",
+   "official_answer": "These have been posted to the web page for this project.",
+   "discipline": null,
+   "retrieved": [
+    "0571736aa3",
+    "de0047be2f",
+    "649a19e973",
+    "ad36d1b73e",
+    "0814217218",
+    "44a7243557"
+   ],
+   "prompt_sha": "9e68e223d5b7",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents confirm that bridging documents are included in the RFP, but they do not specify the availability of these documents in .dwg format. Please contact the design team to confirm if a .dwg version is available for distribution.",
+    "citations": [
+     {
+      "piece": "01-db-revised-rfp-822-010-127.pdf, SECTION 00 21 16 INSTRUCTIONS TO PROPOSERS",
+      "quote": "Also included is a bridging document which contains technical specifications, a topographic survey, a geotechnical report, a boundary survey (when appropriate), and CDB requirements."
+     }
+    ],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 319.5,
+   "eval_count": 183,
+   "prompt_eval_count": 2415
+  },
+  {
+   "id": "cdb-niu-boilers:niu-boiler-plant:17",
+   "question": "Section 00 42 10-C-5 of RFP for this project refers to specific \"page limits\" for each proposal section. These are defined in Phase 1. We do not see any page Maximums define for Phase 2 proposal. Are there Maximum page numbers for Phase 2 proposal sections? If so, what are the amounts, by section?",
+   "official_answer": "There are no page limits within Phase II proposal.",
+   "discipline": null,
+   "retrieved": [
+    "a61e5091a4",
+    "9457f27e8b",
+    "d959a0dd3c",
+    "fb43c4d317",
+    "00b4ae0495",
+    "49624ba987"
+   ],
+   "prompt_sha": "9b26146bbb2d",
+   "output": {
+    "decision": "other",
+    "answer": "The provided excerpts do not specify maximum page limits for Phase II proposal sections. While the documents state that Proposal Sections 2 and 3 shall not exceed the page limits stated, those specific limits are not listed in the provided text.",
+    "citations": [
+     {
+      "piece": "a61e5091a4",
+      "quote": "Proposal Sections 2 and 3 shall not exceed the page limits stated."
+     }
+    ],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 308.9,
+   "eval_count": 134,
+   "prompt_eval_count": 2458
+  },
+  {
+   "id": "cdb-niu-boilers:niu-boiler-plant:18",
+   "question": "Page 25 of 32, 11.11.A - Note that the site gas pressure step down station is currently set to reduce from 60 psig to 20 psig. Please confirm if it is possible to reconfigure the outlet pressure to 30 psig for valve train sizing.",
+   "official_answer": "Changes to site gas pressure will require Contractor to work and contract with NiCOR on changes to utility owned equipment.",
+   "discipline": null,
+   "retrieved": [
+    "66ae836c41",
+    "d20d8383ea",
+    "3e4e4bd7ff",
+    "d167790259",
+    "49791b2dce",
+    "670e761674"
+   ],
+   "prompt_sha": "ca4500becb0f",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not contain specific information regarding the reconfiguration of the site gas pressure step down station or the feasibility of adjusting the outlet pressure to 30 psig.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 305.2,
+   "eval_count": 76,
+   "prompt_eval_count": 2560
+  },
+  {
+   "id": "cdb-niu-boilers:niu-boiler-plant:19",
+   "question": "235233-2, Watertube Boiler, 1.3.H.2: Remotely viewable can be done with either a 4-20mA output signal of the drum level process variable for continuous remote monitoring of drum level or through an Eye-Hye. Need clarification as to what type of remote viewing is required.",
+   "official_answer": "This is a design detail that will be determined by the Design-Build contractor.",
+   "discipline": null,
+   "retrieved": [
+    "d167790259",
+    "7bc2bc6e2b",
+    "3e4e4bd7ff",
+    "c857cfc191",
+    "291ef0fa5d",
+    "0814217218"
+   ],
+   "prompt_sha": "a41330e5ea08",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not specify the required type of remote viewing (4-20mA signal vs. Eye-Hye) for the Watertube Boiler drum level. Please refer to the technical specifications for the specific monitoring requirements.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 313.8,
+   "eval_count": 90,
+   "prompt_eval_count": 2557
+  },
+  {
+   "id": "cdb-niu-boilers:niu-boiler-plant:20",
+   "question": "235233-2, Watertube Boiler, 1.3.H.2.a: What is similar to existing Burner Management System (new/East boilers 1 & 2 2016). The specification does not state what is existing BMS on new/East boilers 1 & 2.",
+   "official_answer": "The current product in use at the East Heating Plant is Advanced BMS stand-alone device with its own PLC and touch screen but it is not tied into a Plant Master currently.",
+   "discipline": null,
+   "retrieved": [
+    "16ffccaf33",
+    "08aff08987",
+    "40b0a888e0",
+    "291ef0fa5d",
+    "ecf5ac0d62",
+    "7a4b229caf"
+   ],
+   "prompt_sha": "818cb377b0e0",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not specify the existing Burner Management System (BMS) for the new/East boilers 1 & 2. Please refer to the bridging documents or provide a description of the proposed Direct Digital Controls (DDC) system as required in the submission instructions.",
+    "citations": [
+     {
+      "piece": "16ffccaf33",
+      "quote": "A description of the proposed Direct Digital Controls System (DDC) to be used, if applicable."
+     }
+    ],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 317.9,
+   "eval_count": 148,
+   "prompt_eval_count": 2502
+  },
+  {
+   "id": "cdb-niu-boilers:niu-boiler-plant:21",
+   "question": "235233-2, Watertube Boiler, 1.3.J.3.d: It is unclear as to whether a flue gas stack damper is required as this section pertains to combustion air. If the boiler is to be in hot standby, then stack dampers will be required. Please confirm if a flue gas stack damper is to be included or not.",
+   "official_answer": "Currently, offline boilers are kept \"hot\" by introduction low pressure steam at approximately 5 psig into the top vents. Unless they were already built-in and do not add cost, we do not see a need to include heat exchangers int the mud drums to keep the boilers hot. Dampers may be beneficial on this project in order to protect the economizer. It would need to include methods for determining damper position (visually and via sensors) when the boiler is operating to ensure that it had not failed.",
+   "discipline": null,
+   "retrieved": [
+    "66ae836c41",
+    "15b535781e",
+    "e87b295ebe",
+    "7bc2bc6e2b",
+    "f8f08f8790",
+    "d167790259"
+   ],
+   "prompt_sha": "4e2eeba61305",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not specify whether a flue gas stack damper is required for the Watertube Boiler. Please refer to the bridging documents or provide further clarification from the design team.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 297.9,
+   "eval_count": 79,
+   "prompt_eval_count": 2486
+  },
+  {
+   "id": "cdb-niu-boilers:niu-boiler-plant:22",
+   "question": "The design criteria on the General Notes of the Structural Drawings do not prescribe anything for the exterior curtainwall with respect to Windborne Debris-Impact Resistance nor Blast Mitigation. Item 1.3 B of Specification Section 084413 \u2013 Glazed Aluminum Curtainwalls lists ASTM E1886 for Windborne Debris-Impact Resistance and ASTM F1642 for Blast Mitigation and also refers to Florida Building Code while project is located in Illinois. Please clarify the design intent and design criteria for both blast mitigation and windborne debris impact.",
+   "official_answer": "Refer to Revised Section 08 44 13 \u2013 Glazed Aluminum Curtain Walls.",
+   "discipline": null,
+   "retrieved": [
+    "f8f08f8790",
+    "3e4e4bd7ff",
+    "e87b295ebe",
+    "15b535781e",
+    "0571736aa3",
+    "ad36d1b73e"
+   ],
+   "prompt_sha": "cb7a8b1910c6",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not specify the design criteria for windborne debris-impact resistance or blast mitigation for the exterior curtainwall. Please refer to the bridging documents or provide further clarification on the applicable codes for this project.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 277.8,
+   "eval_count": 86,
+   "prompt_eval_count": 2304
+  },
+  {
+   "id": "cdb-niu-boilers:niu-boiler-plant:23",
+   "question": "Also, please clarify the above requested design criteria for the building envelope with respect to the items in 4.3 C-D \u2013 E on pages 7 and 9 of 32 of the Basis of Design Document dated 03/09/2021 issued with the bid documents. Please include which openings on which elevations are impacted or not by this unique design requirement.",
+   "official_answer": "BOD 4.3 Building Envelope Characteristics C. Boiler Room Building area curtain wall will be provided as specified within Revised Section 08 44 13 - Glazed Aluminum Curtain Walls.",
+   "discipline": null,
+   "retrieved": [
+    "44a7243557",
+    "f8f08f8790",
+    "e87b295ebe",
+    "82ab3baf77",
+    "f04cf14f7a",
+    "d20d8383ea"
+   ],
+   "prompt_sha": "32839eced2e8",
+   "output": {
+    "decision": "other",
+    "answer": "The provided excerpts do not contain the specific design criteria for the building envelope or the details regarding which openings on which elevations are impacted by the requirements in 4.3 C-D \u2013 E of the Basis of Design Document.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 278.9,
+   "eval_count": 88,
+   "prompt_eval_count": 2300
+  },
+  {
+   "id": "cdb-niu-boilers:niu-boiler-plant:24",
+   "question": "CDB \u201cDesign Build Pricing Schedule\u201d makes allowances to tabulate Bridging document base pricing, Betterments and Deviations. We do not see a section for tabulating listed Alternates. How would you like the Alternates listed to allow for objective evaluati",
+   "official_answer": "A new Design-Build Schedule of Betterments & Alternates (DBSBA) will be issued by Amendment on 08/27/21. Betterments and Alternates will not play a role in evaluation scoring of the cost proposal and will only come into play after a team has been selected when determining the final scope/cost of the contract.",
+   "discipline": null,
+   "retrieved": [
+    "db984f0335",
+    "7a4b229caf",
+    "3dc1d96dbe",
+    "82ab3baf77",
+    "49624ba987",
+    "0571736aa3"
+   ],
+   "prompt_sha": "86e984010a47",
+   "output": {
+    "decision": "yes",
+    "answer": "Costs and credits for proposed alternatives (pre-award value engineering) shall be listed by the offeror as an option addendum to the price schedule in the RFP.",
+    "citations": [
+     {
+      "piece": "7a4b229caf",
+      "quote": "Costs and or credits, by item, shall be listed by the offeror as an option addendum to the price schedule in the RFP."
+     }
+    ],
+    "needs_person": false,
+    "route": "owner"
+   },
+   "seconds": 275.6,
+   "eval_count": 132,
+   "prompt_eval_count": 2229
+  },
+  {
+   "id": "cdb-niu-boilers:niu-boiler-plant:25",
+   "question": "CDB RFI responses published 4-15-21 refer to a pending soil report to be issued by Amendment. To date, we have not seen this amendment issued. Has Amendment been issued? If so, what is location?",
+   "official_answer": "This report as been posted with other supplemental materials above.",
+   "discipline": null,
+   "retrieved": [
+    "670e761674",
+    "7bc2bc6e2b",
+    "d959a0dd3c",
+    "08aff08987",
+    "3e4e4bd7ff",
+    "81afeaf273"
+   ],
+   "prompt_sha": "3713d678a4af",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not contain information regarding the status or location of a specific soil report amendment. Please refer to the CDB website for the latest updates and amendments.",
+    "citations": [
+     {
+      "piece": "670e761674",
+      "quote": "All information relating to this RFP, including pertinent changes/amendments and other applicable information will be posted a minimum of three (3) days prior to the date set for receipt of proposals in CDB\u2019s volume of the Illinois Procurement Bulletin available in the CDB website"
+     }
+    ],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 331.0,
+   "eval_count": 159,
+   "prompt_eval_count": 2566
+  },
+  {
+   "id": "cdb-niu-boilers:niu-boiler-plant:26",
+   "question": "Regarding submission of Volume II Pricing. The DBPS, page 2, allows for breakout of Betterment and Deviation items for evaluation by CDB. There is no breakout listing for required \u201cAlternates\u201d, Only a summary of costs under column H. Alternates, Betterments and Deviations typically stand alone and may be selected individually based on best interest of CDB/NIU. How would you like the Alternates to be listed on the bid form to best allow for CDB evaluation and selection?",
+   "official_answer": "A new Design-Build Schedule of Betterments & Alternates (DBSBA) will be issued by Amendment on 08/27/21. Betterments and Alternates will not play a role in evaluation scoring of the cost proposal and will only come into play after a team has been selected when determining the final scope/cost of the contract.",
+   "discipline": null,
+   "retrieved": [
+    "db984f0335",
+    "7a4b229caf",
+    "3dc1d96dbe",
+    "00b4ae0495",
+    "82ab3baf77",
+    "81afeaf273"
+   ],
+   "prompt_sha": "4a348d02c876",
+   "output": {
+    "decision": "yes",
+    "answer": "Costs and credits for alternatives should be listed by the offeror as an option addendum to the price schedule in the RFP.",
+    "citations": [
+     {
+      "piece": "7a4b229caf",
+      "quote": "Costs and or credits, by item, shall be listed by the offeror as an option addendum to the price schedule in the RFP."
+     }
+    ],
+    "needs_person": false,
+    "route": "owner"
+   },
+   "seconds": 292.2,
+   "eval_count": 124,
+   "prompt_eval_count": 2374
+  },
+  {
+   "id": "cdb-niu-boilers:niu-boiler-plant:27",
+   "question": "Regarding submission of Volume II Pricing. Project RFP calls for Technical and Cost submitted as \u201ctwo separate documents\u201d. Is the intent for proposal submission to be a single posting with two separate documents, or two completely separate postings?",
+   "official_answer": "The intent is a single posting containing multiple documents. One file for each of the Volumes of the proposal.",
+   "discipline": null,
+   "retrieved": [
+    "802e84aa62",
+    "9457f27e8b",
+    "aa313a46cb",
+    "95ad1c7a1b",
+    "49791b2dce",
+    "00b4ae0495"
+   ],
+   "prompt_sha": "fb4e82cc049c",
+   "output": {
+    "decision": "other",
+    "answer": "The RFP specifies that the technical and cost proposals shall be submitted as two separate documents. However, the provided excerpts do not specify whether these should be submitted as a single posting or two completely separate postings.",
+    "citations": [
+     {
+      "piece": "802e84aa62",
+      "quote": "the technical and cost proposals shall be submitted as two separate documents."
+     }
+    ],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 296.1,
+   "eval_count": 125,
+   "prompt_eval_count": 2367
+  },
+  {
+   "id": "cdb-niu-boilers:niu-boiler-plant:28",
+   "question": "Regarding low voltage wiring systems. ITB docs defer to RFP (basis of design) documents. There is no information on the bridging documents regarding these systems. We can furnish if NIU provides direction. If no information is provided for scope of work, we cannot provide these systems. Please identify Type/category, connectors, quantities and locations of IT drops.",
+   "official_answer": "Please refer to NIU Standard 27 0000 Communications on the NIU Facilities Management and Campus Services site ( https://www.niu.edu/facilities/aes/standards.shtml ). IT connections to be included are as follows: lighting control, BAS connection, phone connections, data drops, and wifi connection.",
+   "discipline": null,
+   "retrieved": [
+    "c857cfc191",
+    "66ae836c41",
+    "e87b295ebe",
+    "0571736aa3",
+    "3e4e4bd7ff",
+    "d20d8383ea"
+   ],
+   "prompt_sha": "e0962cc594db",
+   "output": {
+    "decision": "other",
+    "answer": "The RFP requires the Offeror to describe in detail the proposed method of conformance with all elements of the Communications and Special Systems requirements (including computer networking) in the design submittal. The Offeror must provide a narrative addressing all aspects of the Communications system to show understanding of the requirements.",
+    "citations": [
+     {
+      "piece": "c857cfc191",
+      "quote": "Describe in detail the proposed method of conformance with all elements of the Communications and Special Systems requirements detailed in the Technical Specifications section of the RFP (audio visual, security systems, computer networking, etc.)."
+     }
+    ],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 307.3,
+   "eval_count": 171,
+   "prompt_eval_count": 2349
+  }
+ ]
+}

@@ -1,0 +1,1827 @@
+{
+ "model": "gemma4:12b",
+ "project": "cdb-stevenson-yard",
+ "search": "hybrid",
+ "embed_model": "qwen3-embedding:0.6b",
+ "k": 6,
+ "system_prompt": "You answer contractors' requests for information (RFIs) on a public construction project, for the owner and design team.\nUse ONLY the document excerpts provided. Each excerpt has an id.\nReturn JSON only, with these keys:\n  \"decision\": \"yes\" if the answer to the question is yes/confirmed, \"no\" if it is no/not required/not allowed, otherwise \"other\".\n  \"answer\": a short, direct response (1-3 sentences) as the owner or design team would write it.\n  \"citations\": a list of {\"piece\": \"<excerpt id>\", \"quote\": \"<4 to 30 words copied exactly from that excerpt>\"} that support the answer. Empty if nothing in the excerpts applies.\n  \"needs_person\": true if the excerpts don't settle it and the architect, engineer or owner must decide or supply new information.\n  \"route\": \"architect/engineer\" for design and technical questions, \"owner\" for contract, bidding, schedule and commercial questions.\nNever cite an id that was not provided. Never invent section numbers.",
+ "ran": "2026-12-04T07:33:51Z",
+ "complete": true,
+ "rows": [
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:1",
+   "question": "Do the attachment forms count as pages in the RFP? It notes that for section 2, 25 pages maximum exclusive of PPEQs/Past Performance MBE Phase 1 Utilizations. What about other forms?",
+   "official_answer": "Not all sections of the submittal have page limitations placed on them. It is important to note the limitations identified for specific sections or portions of sections as explained in the RFP. For example there are no page limits placed on Section 1 of the submittal but Section 2 is limited to 25 pages (excluding those specific documents identified).",
+   "discipline": null,
+   "retrieved": [
+    "f9f0eb50f5",
+    "fb2abc535b",
+    "05975779fc",
+    "bcf4baf7c6",
+    "a4a96e7db2",
+    "fdabe735ed"
+   ],
+   "prompt_sha": "d22d8488f737",
+   "output": {
+    "decision": "yes",
+    "answer": "Yes, the page limits for Section 2 include all appendices, charts, graphs, diagrams, tables, photographs, and the Design-Build Entity Qualifications Form (DBQ). Only the Past Performance Evaluation Questionnaires and the Past Performance MBE/WBE/VBE Phase I Utilization Plan are explicitly excluded from the 25-page limit.",
+    "citations": [
+     {
+      "piece": "f9f0eb50f5",
+      "quote": "The page limits include all appendices, charts, graphs, diagrams, tables, photographs, etc. except as noted elsewhere in the instructions."
+     },
+     {
+      "piece": "fb2abc535b",
+      "quote": "The Past Performance section of the proposal is limited to a maximum of 25 pages, exclusive of the Past Performance Evaluation Questionnaires and Past Performance MBE/WBE/VBE Phase I Utilization Plan. It includes the offeror\u2019s Design-Build Entity Qualifications Form (DBQ)"
+     }
+    ],
+    "needs_person": false,
+    "route": "architect/engineer"
+   },
+   "seconds": 280.9,
+   "eval_count": 254,
+   "prompt_eval_count": 2337
+  },
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:2",
+   "question": "Page 1 of the RFP under the \u201cattachments\u201d list item 2 \u2013 DBPS\u2014Is this required to be included in the Phase 1 submission?",
+   "official_answer": "The Design-Build Proposal Transmittal Form (DB-PTF) should be included in both the Phase I Submittal as well as the Phase II Proposal.",
+   "discipline": null,
+   "retrieved": [
+    "a4a96e7db2",
+    "fdabe735ed",
+    "69d9039116",
+    "a49ebdeac0",
+    "8fb69cb303",
+    "6983270c76"
+   ],
+   "prompt_sha": "67c14c54eeda",
+   "output": {
+    "decision": "other",
+    "answer": "The provided excerpts list the Design-Build Pricing Schedule (DBPS) as an attachment to the RFP, but they do not explicitly state whether it must be included in the Phase I submission. The instructions for Phase I submittal contents focus on General Documents, the DB-PTF, and references.",
+    "citations": [
+     {
+      "piece": "a4a96e7db2",
+      "quote": "2. DESIGN-BUILD PRICING SCHEDULE (DBPS)"
+     },
+     {
+      "piece": "8fb69cb303",
+      "quote": "QUALIFICATION SUBMITTAL CONTENTS \u2013 PHASE I"
+     }
+    ],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 237.5,
+   "eval_count": 182,
+   "prompt_eval_count": 2243
+  },
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:3",
+   "question": "The website has a PLA to download, but you cannot download anything. Is this required?",
+   "official_answer": "The link to the PLA document should now be active.",
+   "discipline": null,
+   "retrieved": [
+    "8626ebf9d8",
+    "c1adf06bbd",
+    "84a6f62745",
+    "121999a19a",
+    "916624842e",
+    "8417fa0fe1"
+   ],
+   "prompt_sha": "edd57dbdfc4b",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not specify whether a PLA (Project Labor Agreement) is required for this project. Please clarify if a PLA is a mandatory requirement for this contract.",
+    "citations": [],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 249.2,
+   "eval_count": 74,
+   "prompt_eval_count": 2647
+  },
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:4",
+   "question": "Can you please confirm if it is required to have references for each design firm/partner/consultant? If so, how many are required? Note that there is a maximum of 7 references total.",
+   "official_answer": "You must have at least 5 but no more than 7 references. At least 3 of those must reflect the experience of the \"Offeror\" and at least 2 of those must reflect the experience of the \"Design Team\". The 2 additional references that are allowed beyond the minimum of 5 required may be allocated as you deem appropriate.",
+   "discipline": null,
+   "retrieved": [
+    "29821da68f",
+    "05975779fc",
+    "a49ebdeac0",
+    "a9f84898b7",
+    "916624842e",
+    "fb2abc535b"
+   ],
+   "prompt_sha": "387203ad02f8",
+   "output": {
+    "decision": "yes",
+    "answer": "Yes, the design team must provide a minimum of two (2) references. The total number of references for the Offeror must be between five (5) and seven (7).",
+    "citations": [
+     {
+      "piece": "29821da68f",
+      "quote": "a minimum of three (3) references must reflect the experience of the Offeror and a minimum of two (2) references must reflect the experience of the design team."
+     },
+     {
+      "piece": "29821da68f",
+      "quote": "Failure to submit a minimum of five (5) and a maximum of seven (7) performance questionnaires for Offeror will be a technical deficiency"
+     }
+    ],
+    "needs_person": false,
+    "route": "owner"
+   },
+   "seconds": 255.0,
+   "eval_count": 201,
+   "prompt_eval_count": 2333
+  },
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:5",
+   "question": "Regarding Project # 630-128-005, is the reference section also limited to projects within the last 10 years? Or does that timeframe requirement only apply to the Offeror's team experience (section 3)?",
+   "official_answer": "References are not subject to the same time restrictions as experience, however, current or recent references would likely carry more weight than references for work that was completed more than a decade ago.",
+   "discipline": null,
+   "retrieved": [
+    "238e1638db",
+    "29821da68f",
+    "ba3bb04c45",
+    "05975779fc",
+    "a9f84898b7",
+    "9dfa248960"
+   ],
+   "prompt_sha": "12723b5d6c14",
+   "output": {
+    "decision": "yes",
+    "answer": "The 10-year timeframe requirement applies to both the Past Performance section and the Offeror's Team Experience (Section 3). Specifically, the Past Performance section states that information shall be limited to the period beginning ten years prior to the RFP release date.",
+    "citations": [
+     {
+      "piece": "05975779fc",
+      "quote": "The information, if provided, shall be limited to the period beginning ten (10) years prior to the RFP release date."
+     },
+     {
+      "piece": "a9f84898b7",
+      "quote": "Example projects must have been completed no later than ten (10) years prior to the date of the RFP."
+     }
+    ],
+    "needs_person": false,
+    "route": "owner"
+   },
+   "seconds": 263.9,
+   "eval_count": 203,
+   "prompt_eval_count": 2293
+  },
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:6",
+   "question": "Is there an opportunity to waive the percentage of self-performed work requirements?",
+   "official_answer": "This will be addressed in an upcoming Amendment.",
+   "discipline": null,
+   "retrieved": [
+    "26d2d9889b",
+    "2953f5bd8b",
+    "8417fa0fe1",
+    "fba903670d",
+    "f8ea361341",
+    "c040b3fd8a"
+   ],
+   "prompt_sha": "b553abe3023a",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not state whether the percentage of self-performed work requirements can be waived. The documents focus on the criteria for MBE/WBE/VBE participation and the requirements for performing a 'commercially useful function'.",
+    "citations": [],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 255.7,
+   "eval_count": 89,
+   "prompt_eval_count": 2491
+  },
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:7",
+   "question": "If we, as the Architect, become the offeror, do the percentages of self-performing work apply?",
+   "official_answer": "This will be addressed in an upcoming Amendment.",
+   "discipline": null,
+   "retrieved": [
+    "26d2d9889b",
+    "278b87a14e",
+    "9dfa248960",
+    "fba903670d",
+    "238e1638db",
+    "c040b3fd8a"
+   ],
+   "prompt_sha": "90d94790f20b",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not specify whether the self-performing work percentages apply if the Architect becomes the offeror. The requirements for self-performing work are currently defined for the Prime Bidding Contractor and designated protected subcontractors.",
+    "citations": [
+     {
+      "piece": "278b87a14e",
+      "quote": "The Prime Bidding Contractor and the designated protected subcontractors shall perform the work at the site employing not less than the following amount of its own forces."
+     }
+    ],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 278.3,
+   "eval_count": 145,
+   "prompt_eval_count": 2591
+  },
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:8",
+   "question": "Is the entire proposal limited to 25 pages, or does the 25 page limit only apply to Phase 1 Section 2 (Past Performance)?",
+   "official_answer": "Q.Is the entire proposal limited to 25 pages, or does the 25 page limit only apply to Phase 1 Section 2 (Past Performance)?",
+   "discipline": null,
+   "retrieved": [
+    "f9f0eb50f5",
+    "fdabe735ed",
+    "c076d1d2ae",
+    "69d9039116",
+    "e7c35d3f62",
+    "fb2abc535b"
+   ],
+   "prompt_sha": "ade0e79f4f7d",
+   "output": {
+    "decision": "no",
+    "answer": "The 25-page limit applies specifically to Section 2 (Past Performance) of the proposal, not the entire proposal. This limit excludes the Past Performance Evaluation Questionnaires and the Past Performance MBE/WBE/VBE Phase I Utilization Plan.",
+    "citations": [
+     {
+      "piece": "fb2abc535b",
+      "quote": "The Past Performance section of the proposal is limited to a maximum of 25 pages"
+     }
+    ],
+    "needs_person": false,
+    "route": "owner"
+   },
+   "seconds": 208.3,
+   "eval_count": 139,
+   "prompt_eval_count": 2207
+  },
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:9",
+   "question": "Who fills out the DB PTF? Just the offeror and then the additional design team companies provide the following attachments? Standard Business Terms and Conditions and Standard Certifications, Illinois State Board of Elections Certification, and Financial Disclosures and Conflicts of Interest.",
+   "official_answer": "The DB-PTF is completed by the Offeror. The other listed documents must be provided for each firm identitied on the DB-PTF.",
+   "discipline": null,
+   "retrieved": [
+    "8fb69cb303",
+    "c076d1d2ae",
+    "a4a96e7db2",
+    "ff21eff262",
+    "1f22b07500",
+    "fb2abc535b"
+   ],
+   "prompt_sha": "d09da6b2ed77",
+   "output": {
+    "decision": "yes",
+    "answer": "The offeror must complete the 'Offeror' portion of the DB-PTF. For each firm identified on the DB-PTF, the submittal must include the Standard Business Terms and Conditions and Standard Certifications, Illinois State Board of Elections Certificate, and Financial Disclosures and Conflicts of Interest.",
+    "citations": [
+     {
+      "piece": "8fb69cb303",
+      "quote": "Complete the \u201cOfferor\u201d portion of the DB-PTF."
+     },
+     {
+      "piece": "8fb69cb303",
+      "quote": "For each firm identified on the DB PTF include in this section of your submittal"
+     },
+     {
+      "piece": "c076d1d2ae",
+      "quote": "i. Proposal Transmittal Form (DB-PTF) ii. Standard Business Terms and Conditions and Standard Certifications iii. Financial Disclosures and Conflicts of Interests iv. Illinois State Board of Elections Certificate"
+     }
+    ],
+    "needs_person": false,
+    "route": "owner"
+   },
+   "seconds": 261.4,
+   "eval_count": 260,
+   "prompt_eval_count": 2392
+  },
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:10",
+   "question": "Who from the offeror\u2019s firm should be signing all forms that require a signature?",
+   "official_answer": "The DP-PTF and all other forms requiring a signature should be signed by someone with the authority to contractually bind the company or organization.",
+   "discipline": null,
+   "retrieved": [
+    "0c38560225",
+    "8fb69cb303",
+    "835dd11c22",
+    "9dfa248960",
+    "84a6f62745",
+    "1f22b07500"
+   ],
+   "prompt_sha": "c0da824856aa",
+   "output": {
+    "decision": "yes",
+    "answer": "An official who has the authority to contractually bind the company must sign the DB-PTF.",
+    "citations": [
+     {
+      "piece": "8fb69cb303",
+      "quote": "An official having the authority to contractually bind your company must sign the DB-PTF"
+     }
+    ],
+    "needs_person": false,
+    "route": "owner"
+   },
+   "seconds": 234.7,
+   "eval_count": 110,
+   "prompt_eval_count": 2599
+  },
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:11",
+   "question": "Page 1 of RFP under attachments list item 9 PC workforce projection but this is missing from the website. Is this required?",
+   "official_answer": "This will be provided in an upcoming Amendment to the RFP.",
+   "discipline": null,
+   "retrieved": [
+    "a4a96e7db2",
+    "69d9039116",
+    "f9f0eb50f5",
+    "62eaccba81",
+    "fdabe735ed",
+    "1f22b07500"
+   ],
+   "prompt_sha": "64b2536a0166",
+   "output": {
+    "decision": "yes",
+    "answer": "Yes, the PC-2 workforce projection is a required submission. It must be included in Volume 1 of the Phase II proposal at the time of submission.",
+    "citations": [
+     {
+      "piece": "a4a96e7db2",
+      "quote": "9 PC-2 WORKFORCE PROJECTION"
+     },
+     {
+      "piece": "62eaccba81",
+      "quote": "PC-2 workforce projections must be included in Volume 1 of the Phase II proposal at the time of submission."
+     }
+    ],
+    "needs_person": false,
+    "route": "owner"
+   },
+   "seconds": 248.8,
+   "eval_count": 162,
+   "prompt_eval_count": 2337
+  },
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:12",
+   "question": "Currently the CDB is not offering training for the PM to get certified. Is this a requirement for the offeror?",
+   "official_answer": "While it is recommended it is not a requirement for the PM to be certified.",
+   "discipline": null,
+   "retrieved": [
+    "121999a19a",
+    "a3345e9155",
+    "29821da68f",
+    "0c38560225",
+    "ba3bb04c45",
+    "27d4d2c29a"
+   ],
+   "prompt_sha": "f8a297c88a12",
+   "output": {
+    "decision": "yes",
+    "answer": "The selected design-build entity and their subcontractors are required by contract to participate in applicable apprenticeship and training programs approved and registered with the United States Department of Labor\u2019s Bureau of Apprenticeship and Training.",
+    "citations": [
+     {
+      "piece": "121999a19a",
+      "quote": "the selected DB entity and their subcontractors are required by contract to participate in applicable apprenticeship and training programs approved by and registered with the United States Department of Labor\u2019s Bureau of Apprenticeship and Training"
+     }
+    ],
+    "needs_person": false,
+    "route": "architect/engineer"
+   },
+   "seconds": 239.8,
+   "eval_count": 154,
+   "prompt_eval_count": 2169
+  },
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:13",
+   "question": "If the design firms are different companies (Civil, Architecture/Engineering, Plumbing) do each have to have 2 case studies and 2 references as this would exceed the 7 max requirement.",
+   "official_answer": "No, you must not exceed the limits stated in the RFP. It is possible that some members of the team may not have projects/references included in the submittal.",
+   "discipline": null,
+   "retrieved": [
+    "29821da68f",
+    "238e1638db",
+    "1f22b07500",
+    "916624842e",
+    "a9f84898b7",
+    "c076d1d2ae"
+   ],
+   "prompt_sha": "8ce5f8b78d45",
+   "output": {
+    "decision": "other",
+    "answer": "The RFP specifies a maximum of seven (7) performance questionnaires for the Offeror and requires a minimum of two (2) references specifically for the design team. It is unclear if these requirements are cumulative per firm or shared across the design team; please clarify if each individual firm must provide its own set of references or if the team's collective references satisfy the requirement.",
+    "citations": [
+     {
+      "piece": "29821da68f",
+      "quote": "a minimum of three (3) references must reflect the experience of the Offeror and a minimum of two (2) references must reflect the experience of the design team."
+     },
+     {
+      "piece": "29821da68f",
+      "quote": "Failure to submit a minimum of five (5) and a maximum of seven (7) performance questionnaires for Offeror will be a technical deficiency"
+     }
+    ],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 304.0,
+   "eval_count": 237,
+   "prompt_eval_count": 2370
+  },
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:14",
+   "question": "For each project listed in the past performance section, each firm (offeror, design firm AND subcontractor) needs to have a reference (DB-PPEQ) form completed? Which means also that each project that is submitted is the same as the references that you submit?",
+   "official_answer": "Yes.",
+   "discipline": null,
+   "retrieved": [
+    "29821da68f",
+    "05975779fc",
+    "9dfa248960",
+    "84a6f62745",
+    "a49ebdeac0",
+    "fb2abc535b"
+   ],
+   "prompt_sha": "f350bd0e6417",
+   "output": {
+    "decision": "yes",
+    "answer": "Offerors must provide a minimum of three (3) references for the Offeror and a minimum of two (2) references for the design team. Additionally, three (3) references must be provided for each Predecessor Company, Subcontractor, or Key Personnel.",
+    "citations": [
+     {
+      "piece": "29821da68f",
+      "quote": "a minimum of three (3) references must reflect the experience of the Offeror and a minimum of two (2) references must reflect the experience of the design team."
+     },
+     {
+      "piece": "05975779fc",
+      "quote": "Provide three (3) references for each Predecessor Company, Subcontractor or Key Personnel and send Past Performance Evaluation Questionnaires to these references."
+     }
+    ],
+    "needs_person": false,
+    "route": "owner"
+   },
+   "seconds": 286.7,
+   "eval_count": 219,
+   "prompt_eval_count": 2483
+  },
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:15",
+   "question": "Is the page limit on the entire Phase 1 submittal 50 pages?",
+   "official_answer": "No, please carefully read the explanations for the page limits and note any exclusions that are identified such as the Past Performance Evaluation Questionnaires in Section 2. Also, there are no page limits on any of the contents in Section 1 of the submittal.",
+   "discipline": null,
+   "retrieved": [
+    "f9f0eb50f5",
+    "fdabe735ed",
+    "98bc86f3f9",
+    "a197ce8676",
+    "69d9039116",
+    "bcf4baf7c6"
+   ],
+   "prompt_sha": "732161799e7b",
+   "output": {
+    "decision": "yes",
+    "answer": "Yes, the Phase I submittal shall not exceed fifty (50) pages.",
+    "citations": [
+     {
+      "piece": "bcf4baf7c6",
+      "quote": "This submittal shall not exceed fifty (50) pages."
+     }
+    ],
+    "needs_person": false,
+    "route": "owner"
+   },
+   "seconds": 251.5,
+   "eval_count": 101,
+   "prompt_eval_count": 2505
+  },
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:16",
+   "question": "Form DB-PTF does not include a live field for civil engineering and geotechnical yet these services are listed in the project scope. Are the categories \u201cplumbing, heating, ventilating, and electrical\u201d for sub-contractors or for design firms? Please advise as our team includes the offeror/contractor, architect, and several engineering firms (structural, MEP engineer, civil, and geotechnical) as well as sub-contractors.",
+   "official_answer": "If more firms need to be included you may attached an additional page with the additional information. When attaching an additional page please be sure to include the discipline, Firm name/CDB firm no. and TIN for each company listed.",
+   "discipline": null,
+   "retrieved": [
+    "916624842e",
+    "a9f84898b7",
+    "ff21eff262",
+    "98bc86f3f9",
+    "238e1638db",
+    "9dfa248960"
+   ],
+   "prompt_sha": "b93145685da8",
+   "output": {
+    "decision": "yes",
+    "answer": "The categories of 'General, Plumbing, Heating, Ventilation, and Electrical' refer to major contractors/subcontractors performing that specific work. These entities must be prequalified with CDB as contractors.",
+    "citations": [
+     {
+      "piece": "98bc86f3f9",
+      "quote": "all major contractors/subcontractors performing any of the General, Plumbing, Heating, Ventilation, and Electrical work must be prequalified with CDB"
+     }
+    ],
+    "needs_person": false,
+    "route": "owner"
+   },
+   "seconds": 262.1,
+   "eval_count": 140,
+   "prompt_eval_count": 2436
+  },
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:17",
+   "question": "Can two prequalified firms create a limited liability company (LLC) to pursue the Project? And if so, does the LLC need to be prequalified if both firms that own it are already prequalified?",
+   "official_answer": "Yes. The Joint Venture itself would not be pre-qualified but all participants in the Joint Venture would need to be pre-qualified.",
+   "discipline": null,
+   "retrieved": [
+    "8626ebf9d8",
+    "c5fa6f25cb",
+    "fb2abc535b",
+    "a05d149ee8",
+    "a3345e9155",
+    "c1adf06bbd"
+   ],
+   "prompt_sha": "c9815f4060d9",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not explicitly address the formation of a Limited Liability Company (LLC) by two firms. However, they specify that for joint ventures, individual joint venture partners must be prequalified with CDB.",
+    "citations": [
+     {
+      "piece": "fb2abc535b",
+      "quote": "Offerors are reminded that the individual joint venture partners must be prequalified with CDB."
+     }
+    ],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 227.0,
+   "eval_count": 129,
+   "prompt_eval_count": 2207
+  },
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:18",
+   "question": "In regards to the project references where a maximum of 7 are allowed, please clarify the required breakdown of the references if the offeror will be a Joint Venture. For example, is this breakdown acceptable (does this breakdown meet the requirements of 3 project references from the Offeror?): o Design Firm - 2 project references, o Joint Venture Firm 1 of 2 (Majority Partner Firm in JV) - 2 project references, o Joint Venture Firm 2 of 2 (Minority Partner Firm in JV) - 2 project references, o 1 Remaining Project Reference - allocated as deemed appropriate",
+   "official_answer": "In the case of a Joint Venture the \"Offeror\" is the JV. Therefore at least three of the references must demonstrate the experience of the members of the JV. The example noted would meed the requirements stated in the RFP as the design team would have 2 references and the Offeror (JV) would have 4 references with the 1 remaining reference to be allocated as appropriate which would be a maximum of 7 references.",
+   "discipline": null,
+   "retrieved": [
+    "fb2abc535b",
+    "c076d1d2ae",
+    "a49ebdeac0",
+    "29821da68f",
+    "05975779fc",
+    "a3345e9155"
+   ],
+   "prompt_sha": "1de70fa8f277",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not specify a required breakdown of references for Joint Venture firms. However, the requirements state that a minimum of three (3) references must reflect the experience of the Offeror and a minimum of two (2) references must reflect the experience of the design team, with a total of five (5) to seven (7) references required.",
+    "citations": [
+     {
+      "piece": "fb2abc535b",
+      "quote": "listing a minimum of five (5), maximum of seven (7) contracts (complete or substantially complete) to be used for reference"
+     },
+     {
+      "piece": "29821da68f",
+      "quote": "a minimum of three (3) references must reflect the experience of the Offeror and a minimum of two (2) references must reflect the experience of the design team."
+     },
+     {
+      "piece": "29821da68f",
+      "quote": "Failure to submit a minimum of five (5) and a maximum of seven (7) performance questionnaires for Offeror will be a technical deficiency"
+     }
+    ],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 316.4,
+   "eval_count": 288,
+   "prompt_eval_count": 2536
+  },
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:19",
+   "question": "For Phase 1 submission do we (as the offeror) need to have our percentage for the minority information on the phase 1 utilization plan?",
+   "official_answer": "The Phase 1 goals are specifically for the Design Team and unless your firm is providing design services you participation would be identified in the Phase II submittal if your firm is shortlisted to participate in Phase II.",
+   "discipline": null,
+   "retrieved": [
+    "62eaccba81",
+    "c076d1d2ae",
+    "8fb69cb303",
+    "bcf4baf7c6",
+    "e24817e680",
+    "a4a96e7db2"
+   ],
+   "prompt_sha": "56178b02426b",
+   "output": {
+    "decision": "yes",
+    "answer": "The offeror must include a Phase I Utilization Plan. The form included must demonstrate the intent to comply with the stated construction goals (36% total, with specific percentages for minority, women, and veteran-owned businesses).",
+    "citations": [
+     {
+      "piece": "c076d1d2ae",
+      "quote": "Past performance MBE/WBE/VBE Phase I Utilization Plan"
+     },
+     {
+      "piece": "e24817e680",
+      "quote": "The form included shall demonstrate the intent to comply with the stated goals."
+     }
+    ],
+    "needs_person": false,
+    "route": "owner"
+   },
+   "seconds": 270.8,
+   "eval_count": 175,
+   "prompt_eval_count": 2440
+  },
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:20",
+   "question": "What is the return time for CDB to review permit set and CD set, i.e 2 weeks?",
+   "official_answer": "On Design-Build projects CDB provides a courtesy review of submittals but does not approve or reject submittals. Responsibility for submission of the \"Permit\" set lies solely with the Design-Build Offeror.",
+   "discipline": null,
+   "retrieved": [
+    "a49ebdeac0",
+    "f64d3d4a52",
+    "3066daaf9b",
+    "628bde32c3",
+    "1b2487bd9f",
+    "0952d185f7"
+   ],
+   "prompt_sha": "2fb52022492b",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not specify a required return time or turnaround period for the CDB to review the permit set and CD set.",
+    "citations": [],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 221.5,
+   "eval_count": 66,
+   "prompt_eval_count": 2316
+  },
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:21",
+   "question": "Please confirm that only the Offeror must complete Forms A/B as part of the Phase 1 submittal.",
+   "official_answer": "As noted on the DB-PTF form Financial Disclosures and Conflicts of Interests docuemnts must be provided for every firm listed on the form at the time of the Phase I submittal. This would include the Forms A or Forms B documents.",
+   "discipline": null,
+   "retrieved": [
+    "8fb69cb303",
+    "a49ebdeac0",
+    "69d9039116",
+    "6983270c76",
+    "835dd11c22",
+    "fb2abc535b"
+   ],
+   "prompt_sha": "d40c653e14fb",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents specify that the Offeror must complete the 'Offeror' portion of the DB-PTF and include a Design-Build Entity Qualifications Form (DBQ). However, the documents do not explicitly state that only the Offeror must complete Forms A/B.",
+    "citations": [
+     {
+      "piece": "8fb69cb303",
+      "quote": "Complete the \u201cOfferor\u201d portion of the DB-PTF."
+     },
+     {
+      "piece": "fb2abc535b",
+      "quote": "It includes the offeror\u2019s Design-Build Entity Qualifications Form (DBQ)"
+     }
+    ],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 264.9,
+   "eval_count": 183,
+   "prompt_eval_count": 2344
+  },
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:22",
+   "question": "From the CDB website, \u201cfirms that are \"subcontractors\" or \"suppliers\" (those contracting through a \"prime\" contractor\") need not be prequalified, CDB encourages subcontractors to become prequalified.\u201d This appears to conflict with the RFP Section 00 21 16.1H which says, \u201call major contractors/subcontractors performing any of the General, Plumbing, Heating, Ventilation, and Electrical work must be prequalified with CDB\u201d. Please confirm that subcontractors are required to be prequalified.",
+   "official_answer": "The requirements stated in the RFP must be met when assembling a team to submit on this project.",
+   "discipline": null,
+   "retrieved": [
+    "98bc86f3f9",
+    "c5fa6f25cb",
+    "a05d149ee8",
+    "9dfa248960",
+    "8626ebf9d8",
+    "27f9bd210b"
+   ],
+   "prompt_sha": "5ff4dafa297a",
+   "output": {
+    "decision": "yes",
+    "answer": "Yes, all major contractors and subcontractors performing any of the General, Plumbing, Heating, Ventilation, and Electrical work must be prequalified with CDB before the Phase I submittal deadline.",
+    "citations": [
+     {
+      "piece": "98bc86f3f9",
+      "quote": "all major contractors/subcontractors performing any of the General, Plumbing, Heating, Ventilation, and Electrical work must be prequalified with CDB"
+     }
+    ],
+    "needs_person": false,
+    "route": "owner"
+   },
+   "seconds": 224.4,
+   "eval_count": 137,
+   "prompt_eval_count": 2198
+  },
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:23",
+   "question": "Can we include photos of our experience with our response?",
+   "official_answer": "There is no specific restriction on the inclusion of photographs in the submittals, however, all page limitations would still apply.",
+   "discipline": null,
+   "retrieved": [
+    "a9f84898b7",
+    "29821da68f",
+    "bcf4baf7c6",
+    "238e1638db",
+    "ba3bb04c45",
+    "05975779fc"
+   ],
+   "prompt_sha": "b9054d94d16c",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not explicitly state whether photos are permitted in the response. However, the narrative for Team Experience is limited to a maximum of five (5) pages.",
+    "citations": [
+     {
+      "piece": "a9f84898b7",
+      "quote": "Narrative shall be limited to a maximum of five (5) pages."
+     }
+    ],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 214.4,
+   "eval_count": 122,
+   "prompt_eval_count": 2254
+  },
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:24",
+   "question": "In reviewing the reference form, it states that the references are due by Monday, October 5, 2020, however, the RFQ is not due until Tuesday, October 13. Is the due date for references supposed to read Monday, October 12?",
+   "official_answer": "The due date of October 5, 2020 is in effect.",
+   "discipline": null,
+   "retrieved": [
+    "a49ebdeac0",
+    "f64d3d4a52",
+    "05975779fc",
+    "29821da68f",
+    "a197ce8676",
+    "c7e73ba1b5"
+   ],
+   "prompt_sha": "4e25f3ec2572",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not specify a deadline of October 5, 2020, for references. However, Phase I submittals, which must include references, are due on October 13, 2020.",
+    "citations": [
+     {
+      "piece": "a49ebce8676",
+      "quote": "Phase I submittals are due October 13, 2020 by 2:00 p.m."
+     },
+     {
+      "piece": "a49ebceac0",
+      "quote": "Offerors are required to include references as part of their Phase I proposal."
+     }
+    ],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 270.7,
+   "eval_count": 189,
+   "prompt_eval_count": 2453
+  },
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:25",
+   "question": "Are bid bonds required for the Phase I submission?",
+   "official_answer": "Bid Bonds are not required for the Phase I submission.",
+   "discipline": null,
+   "retrieved": [
+    "c076d1d2ae",
+    "0c38560225",
+    "77856e63dc",
+    "a49ebdeac0",
+    "fdabe735ed",
+    "f080d0ba4f"
+   ],
+   "prompt_sha": "e499962a9890",
+   "output": {
+    "decision": "no",
+    "answer": "Bid bonds are not required for the Phase I submission. A bid bond equal to 10% of the Base Bid amount is required for the Phase II proposal.",
+    "citations": [
+     {
+      "piece": "c076d1d2ae",
+      "quote": "v. Bid Bond equal to 10% of the Base Bid amount."
+     }
+    ],
+    "needs_person": false,
+    "route": "owner"
+   },
+   "seconds": 254.6,
+   "eval_count": 121,
+   "prompt_eval_count": 2483
+  },
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:26",
+   "question": "Do we need to include a PLA agreement for phase 1? If so, where should we include it?",
+   "official_answer": "The PLA is included in the RFP package for your reference. It is not intended to be included in your submittal.",
+   "discipline": null,
+   "retrieved": [
+    "a49ebdeac0",
+    "fb2abc535b",
+    "8fb69cb303",
+    "fb518b233c",
+    "27d4d2c29a",
+    "e6bcaf4def"
+   ],
+   "prompt_sha": "2ceef44b39e0",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documentation does not specify a requirement for a Project Labor Agreement (PLA) for Phase I or any other phase of the project.",
+    "citations": [],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 180.4,
+   "eval_count": 68,
+   "prompt_eval_count": 1907
+  },
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:27",
+   "question": "Can you please confirm the amount of pages for the technical approach narrative and Offerors team experience? Is it total 10 pages or 5 pages in total?",
+   "official_answer": "You are allowed up to 5 pages for the Techncial Approach Narrative, up to 5 pages for the Offeror's Team Experience, and up to 2 pages for Other Capability Information for a total of up to 12 pages in Section 3.",
+   "discipline": null,
+   "retrieved": [
+    "05975779fc",
+    "f9f0eb50f5",
+    "a9f84898b7",
+    "c076d1d2ae",
+    "bcf4baf7c6",
+    "238e1638db"
+   ],
+   "prompt_sha": "75018817180d",
+   "output": {
+    "decision": "other",
+    "answer": "The documents specify that the Offeror\u2019s Team Experience narrative is limited to a maximum of five (5) pages. However, the provided excerpts do not specify a page limit for the Technical Approach Narrative.",
+    "citations": [
+     {
+      "piece": "a9f84898b7",
+      "quote": "2) Offeror\u2019s Team Experience. Narrative shall be limited to a maximum of five (5) pages."
+     }
+    ],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 263.8,
+   "eval_count": 139,
+   "prompt_eval_count": 2422
+  },
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:28",
+   "question": "For the offeror, which CDB number would you like us to use? The construction manager ID number or contractor ID number?",
+   "official_answer": "Please note that pre-qualification as a CM is not accepted for Design-Build projects. You must use your Contractor ID number or the submittal will be rejected.",
+   "discipline": null,
+   "retrieved": [
+    "e7e0383bfb",
+    "39f03e2e39",
+    "a197ce8676",
+    "ff21eff262",
+    "a49ebdeac0",
+    "c1adf06bbd"
+   ],
+   "prompt_sha": "22054818cc61",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not specify whether the offeror should use a construction manager ID or a contractor ID number for the CDB ID. They only state that subcontractors and suppliers must provide CDB prequalification/registration ID numbers.",
+    "citations": [
+     {
+      "piece": "39f03e2e39",
+      "quote": "Provide CDB prequalification/registration ID numbers on the CSV form for subcontractors/suppliers"
+     }
+    ],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 240.2,
+   "eval_count": 133,
+   "prompt_eval_count": 2231
+  },
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:29",
+   "question": "Does the DBQ Statement need to be completed by each consultant on the design or construction team or only by the Offeror (general contractor) and the main design team member (architect of record)?",
+   "official_answer": "The DBQ is completed by the Offeror and should include information on each of the firms on the team.",
+   "discipline": null,
+   "retrieved": [
+    "9dfa248960",
+    "a9f84898b7",
+    "238e1638db",
+    "916624842e",
+    "ff21eff262",
+    "1f22b07500"
+   ],
+   "prompt_sha": "31730c1ba7a4",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not specify whether the DBQ Statement must be completed by every consultant or only by the Offeror and the main design team member. The documents state that the Offeror is responsible for providing a list of key subcontractors and that the lead firm and all team members are considered the design-build entity.",
+    "citations": [
+     {
+      "piece": "9dfa248960",
+      "quote": "Offeror shall provide a list of key subcontractors and/or Teaming Partners to be utilized on this project."
+     },
+     {
+      "piece": "ff21eff262",
+      "quote": "The lead firm and all design and construction team members will be considered the design- build entity."
+     }
+    ],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 281.7,
+   "eval_count": 204,
+   "prompt_eval_count": 2346
+  },
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:30",
+   "question": "The current Bridging Documents don\u2019t show any landscaping. The City of Chicago requires landscaping for there sites. Do we have to include landscaping for this project? If so, what areas will require landscape?",
+   "official_answer": "This project is located in McCook, IL, so the Chicago Landscape Ordinance does not apply.",
+   "discipline": null,
+   "retrieved": [
+    "c1b3b92840",
+    "e6bcaf4def",
+    "68610b8fda",
+    "3344aacd9f",
+    "9dfa248960",
+    "1fe17b469e"
+   ],
+   "prompt_sha": "bcecdf2092b6",
+   "output": {
+    "decision": "yes",
+    "answer": "Yes, landscaping is required as part of the project. The submission requirements include a Landscape Design Narrative that must indicate specific site issues, rationale for plant selection, and a list of suggested types and sizes of plant materials.",
+    "citations": [
+     {
+      "piece": "c1b3b92840",
+      "quote": "b. Landscape Design Narrative. The narrative shall indicate specific site issues and the rationale for proposed plant selection and locations."
+     },
+     {
+      "piece": "c1b3b92840",
+      "quote": "The narrative shall also include a list of suggested types and sizes of plant materials to be used"
+     }
+    ],
+    "needs_person": false,
+    "route": "architect/engineer"
+   },
+   "seconds": 253.5,
+   "eval_count": 189,
+   "prompt_eval_count": 2183
+  },
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:31",
+   "question": "Our firm noticed that the bridging plans do not show anything about landscape design, but it is mentioned in the Basis of Design, is this something that is required?",
+   "official_answer": "The only landscape scope intended is to restore areas that were affected by the construction scope and address erosion control.",
+   "discipline": null,
+   "retrieved": [
+    "c1b3b92840",
+    "1f22b07500",
+    "3344aacd9f",
+    "ff21eff262",
+    "68610b8fda",
+    "487ade920d"
+   ],
+   "prompt_sha": "1ae1135d86dd",
+   "output": {
+    "decision": "yes",
+    "answer": "Yes, a landscape design narrative is required. The narrative must include specific site issues, the rationale for plant selection and locations, and a list of suggested types and sizes of plant materials.",
+    "citations": [
+     {
+      "piece": "c1b3b92840",
+      "quote": "b. Landscape Design Narrative. The narrative shall indicate specific site issues and the rationale for proposed plant selection and locations."
+     },
+     {
+      "piece": "c1b3b92840",
+      "quote": "The narrative shall also include a list of suggested types and sizes of plant materials to be used"
+     }
+    ],
+    "needs_person": false,
+    "route": "architect/engineer"
+   },
+   "seconds": 261.6,
+   "eval_count": 183,
+   "prompt_eval_count": 2250
+  },
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:32",
+   "question": "Who is providing the Phase 1 Site Assessment, the Owner or \u201cOfferor\u201d?",
+   "official_answer": "An environmental assessment of the contaminated soil on the site has been completed and can be provided by the using agency. Any additional site assessment requests can be directed to the using agency.",
+   "discipline": null,
+   "retrieved": [
+    "79748ab328",
+    "1b2487bd9f",
+    "bcf4baf7c6",
+    "4727ed1f58",
+    "fc198c0a16",
+    "ff21eff262"
+   ],
+   "prompt_sha": "7b5924214c87",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not specify who is responsible for providing the Phase 1 Site Assessment. The excerpts focus on the evaluation phases of the RFP and project management requirements rather than the specific source of the site assessment.",
+    "citations": [],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 239.4,
+   "eval_count": 83,
+   "prompt_eval_count": 2332
+  },
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:33",
+   "question": "Per the RFP for Design-Build Services, .5, letter D indicates that the REVIT BIM model will be made available to the Phase II offerors. Please provide the REVIT BIM Model.",
+   "official_answer": "The requested files will be transmitted to the primary point of contact for each of the shortlisted teams.",
+   "discipline": null,
+   "retrieved": [
+    "0952d185f7",
+    "0950959527",
+    "3066daaf9b",
+    "98bc86f3f9",
+    "ff21eff262",
+    "835dd11c22"
+   ],
+   "prompt_sha": "d21647d599f0",
+   "output": {
+    "decision": "other",
+    "answer": "The REVIT BIM model is scheduled to be made available to selected offerors as part of the Phase II RFP process. Please refer to the Phase II Invitation for specific instructions regarding the distribution of this model.",
+    "citations": [
+     {
+      "piece": "0952d185f7",
+      "quote": "the REVIT BIM model will be made available to the selected offerors as part of the Phase II RFP process."
+     }
+    ],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 268.7,
+   "eval_count": 137,
+   "prompt_eval_count": 2485
+  },
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:34",
+   "question": "Please provide the AutoCAD (2016 or earlier version if possible) files for the Bridging document drawings.",
+   "official_answer": "The requested files will be transmitted to the primary point of contact for each of the shortlisted teams.",
+   "discipline": null,
+   "retrieved": [
+    "1f22b07500",
+    "fdabe735ed",
+    "68610b8fda",
+    "c1b3b92840",
+    "0952d185f7",
+    "a9f84898b7"
+   ],
+   "prompt_sha": "798a55cbdfee",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not specify the availability of AutoCAD files for the Bridging documents. They only mention that a REVIT BIM model will be made available to selected offerors during the Phase II RFP process.",
+    "citations": [
+     {
+      "piece": "0952d185f7",
+      "quote": "the REVIT BIM model will be made available to the selected offerors as part of the Phase II RFP process."
+     }
+    ],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 245.0,
+   "eval_count": 139,
+   "prompt_eval_count": 2327
+  },
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:35",
+   "question": "Project Manual (Outline Specifications) - Division 051200 - Structural Steel - A - indicates that an AISC certified fabricator and erector must be utilized. Please advise if this requirement can be waived due to the extremely small amount of conventional structural steel framing on this project. Using an AISC certified fabrication and erector on this small of a project would be extremely difficult to location and would be cost prohibitive.",
+   "official_answer": "Utilizing an AISC certified fabricator is a means of ensuring quality. Please provide a base bid for the steel utilizing an AISC certified fabricator and an alternate for not using a certified fabricator for the owner to consider.",
+   "discipline": null,
+   "retrieved": [
+    "916624842e",
+    "68610b8fda",
+    "7424bd9cac",
+    "a9f84898b7",
+    "238e1638db",
+    "2786437649"
+   ],
+   "prompt_sha": "bfa460fbcf42",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not contain the specific requirements for Division 051200 - Structural Steel or the authority to waive AISC certification requirements. Please refer to the project specifications for the definitive requirement.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 221.3,
+   "eval_count": 85,
+   "prompt_eval_count": 2319
+  },
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:36",
+   "question": "Project Manual (Outline Specifications) - Division 051200 - Structural Steel - A - indicates that the work and storage bays require two (2) finish coats of paint on the structural steel. Please confirm that this only applies to Division 05 conventional structural steel in these locations and does not apply to the Division 13 Pre-engineered Metal Building Steel (except wash bay PEMB steel to be epoxy painted per spec section 099123 Interior painting, letter D).",
+   "official_answer": "It is assumed to apply to the conventional steel framing.\u00a0 However, it is likely the metal building will also utilized heavy steel plate members in the frames.\u00a0 These frames should also be painted according to the specifications.",
+   "discipline": null,
+   "retrieved": [
+    "b1e56c6da2",
+    "68610b8fda",
+    "9f9170df66",
+    "916624842e",
+    "487ade920d",
+    "2786437649"
+   ],
+   "prompt_sha": "af6d5c27fa67",
+   "output": {
+    "decision": "other",
+    "answer": "The provided excerpts do not contain the specific paint specifications for Division 05 structural steel or Division 13 Pre-engineered Metal Building (PEMB) steel. Please refer to the project's specific technical specifications for confirmation.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 217.8,
+   "eval_count": 89,
+   "prompt_eval_count": 2092
+  },
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:37",
+   "question": "Project Manual (Outline Specifications) - Division 026113 Excavation & Handling of Regulated Substances, indicates the following are available upon request under 1.4 references - please provide these documents: 1. Andrews Engineering, Inc. PSI Report dated April 26, 2019. 2. Project Storm Water Pollution Prevention (SWPPP) 3. Illinois Environmental Protection Agency (IEPA) Forms LPC-663",
+   "official_answer": "The requested files will be transmitted to the primary point of contact for each of the shortlisted teams.",
+   "discipline": null,
+   "retrieved": [
+    "c076d1d2ae",
+    "e6bcaf4def",
+    "79d1f9ba39",
+    "0952d185f7",
+    "2786437649",
+    "68610b8fda"
+   ],
+   "prompt_sha": "23a39f19440c",
+   "output": {
+    "decision": "other",
+    "answer": "The provided excerpts do not contain the specific PSI Report, SWPPP, or IEPA Forms LPC-663 requested. Please contact the project team to obtain these documents as they are referenced in the specifications.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 251.4,
+   "eval_count": 85,
+   "prompt_eval_count": 2377
+  },
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:38",
+   "question": "Project Manual (Outline Specifications) - Division 133419 - Special Construction Metal Building Systems, Letter D Weathertightness Warranty - please clarify if the weathertightness warranty for the Metal Building System is required to be a Single Source No Dollar Limit 20 year weathertightness warranty which appears to be a standard requirement within CDB Division 13 Metal Buildings System Specifications.",
+   "official_answer": "The warranty shall be a NDL weather tightness warranty as stipulated in CDB Division 13 Metal Buildings System Specifications.",
+   "discipline": null,
+   "retrieved": [
+    "b1e56c6da2",
+    "52005bcc31",
+    "487ade920d",
+    "68610b8fda",
+    "efba63c5fb",
+    "4942de09f4"
+   ],
+   "prompt_sha": "8f4276233a26",
+   "output": {
+    "decision": "other",
+    "answer": "The provided excerpts do not specify the requirements for a weathertightness warranty for the Metal Building System. The documents require the offeror to provide a list of specifications proposed for use in the design, but do not detail specific warranty terms for Division 133419.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 242.5,
+   "eval_count": 101,
+   "prompt_eval_count": 2241
+  },
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:39",
+   "question": "Project Manual (Outline Specifications) - Division 133419 - Special Construction Metal Building Systems - please confirm if the building manufacturer is required to be currently listed on CDB\u2019s Pre-engineered Metal Buildings Roster of Accepted Roofing Systems Manufacturers.",
+   "official_answer": "The building manufacturer is required to be currently listed on CDB\u2019s Pre-engineered Metal Buildings Roster of Accepted Roofing Systems Manufacturers.",
+   "discipline": null,
+   "retrieved": [
+    "52005bcc31",
+    "487ade920d",
+    "4942de09f4",
+    "916624842e",
+    "b1e56c6da2",
+    "68610b8fda"
+   ],
+   "prompt_sha": "5a869de397fb",
+   "output": {
+    "decision": "other",
+    "answer": "The provided excerpts do not specify whether the building manufacturer must be listed on the CDB\u2019s Pre-engineered Metal Buildings Roster of Accepted Roofing Systems Manufacturers. Please refer to the specific requirements in Division 133419 or contact the design team for clarification.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 234.8,
+   "eval_count": 97,
+   "prompt_eval_count": 2226
+  },
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:40",
+   "question": "Project Manual (Outline Specifications) - Division 337173 Electrical Utility Services - A. - indicates payment of utility company charges for services. Please confirm that this is to be paid by the owner, as Utility Companies do not provide contractors with cost estimates or billing, they bill the customer since they are the account holder.",
+   "official_answer": "Utility charges for service installation will be paid by the Owner and are not part of this contract.",
+   "discipline": null,
+   "retrieved": [
+    "cdaf4f03f2",
+    "68a36d716b",
+    "cfc9fd8745",
+    "68610b8fda",
+    "79d1f9ba39",
+    "fba903670d"
+   ],
+   "prompt_sha": "be1a8cbf667b",
+   "output": {
+    "decision": "other",
+    "answer": "The Contractor is responsible for the consumable utility costs associated with all required temporary utilities. However, costs for Utility Agreements necessary for work by a Utility Company and for the installation and operation of permanent utility systems will be paid directly by CDB.",
+    "citations": [
+     {
+      "piece": "cdaf4f03f2",
+      "quote": "The Contractor shall be responsible for the installation, metering, maintenance and consumable utility costs associated with all required temporary utilities"
+     },
+     {
+      "piece": "cdaf4f03f2",
+      "quote": "Costs for Utility Agreements necessary for work by a Utility Company, and as needed to complete installation and operation of permanent utility systems, will be paid directly by CDB."
+     }
+    ],
+    "needs_person": false,
+    "route": "owner"
+   },
+   "seconds": 227.9,
+   "eval_count": 199,
+   "prompt_eval_count": 2075
+  },
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:41",
+   "question": "Please also confirm that all utility company service charges (i.e. Gas, Electric, etc.) will be paid by the owner, as utility companies do not provide contractors this information or bills since we are not the account holder.",
+   "official_answer": "Utility charges for service installation will be paid by the Owner and are not part of this contract.",
+   "discipline": null,
+   "retrieved": [
+    "cdaf4f03f2",
+    "68a36d716b",
+    "68610b8fda",
+    "fba903670d",
+    "05975779fc",
+    "a9f84898b7"
+   ],
+   "prompt_sha": "d0c4078c1414",
+   "output": {
+    "decision": "no",
+    "answer": "The Contractor is responsible for the installation, metering, maintenance, and consumable utility costs associated with all required temporary utilities (Gas, Electric, and Water) until the project is accepted as Substantially Complete.",
+    "citations": [
+     {
+      "piece": "cdaf4f03f2",
+      "quote": "The Contractor shall be responsible for the installation, metering, maintenance and consumable utility costs associated with all required temporary utilities including, Gas, Electric and Water"
+     },
+     {
+      "piece": "68a36d716b",
+      "quote": "The Contractor shall be responsible for the installation, metering, maintenance and consumable utility costs associated with all required temporary utilities including, Gas, Electric and Water"
+     }
+    ],
+    "needs_person": false,
+    "route": "owner"
+   },
+   "seconds": 217.0,
+   "eval_count": 200,
+   "prompt_eval_count": 2100
+  },
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:42",
+   "question": "The Phase II firm selection letter we received indicated that part of the technical evaluation criteria will include evaluation of LEED Points proposed. Please confirm that LEED Points Proposed is not to be included in the Phase II submittal since it is not applicable based on the fact that the project has received a LEED waiver as indicated in the RFP Basis of Design Document.",
+   "official_answer": "The LEED Waiver has been received, and LEED Certification will not be pursued, and a checklist is not required. IDOT is still interested in implementing sustainable materials and systems where possible. Any sustainable measures that are implemented during the course the D-B process should be identified to IDOT for their internal use.",
+   "discipline": null,
+   "retrieved": [
+    "e5fcdced5d",
+    "62eaccba81",
+    "bf3a99d730",
+    "1b2487bd9f",
+    "2e2f491719",
+    "b871d67559"
+   ],
+   "prompt_sha": "ded4f2bad0cb",
+   "output": {
+    "decision": "other",
+    "answer": "The provided excerpts do not contain information regarding a LEED waiver or specific instructions regarding the exclusion of LEED Points from the Phase II submittal. Please refer to the RFP Basis of Design Document for confirmation of the waiver status.",
+    "citations": [],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 232.3,
+   "eval_count": 84,
+   "prompt_eval_count": 2461
+  },
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:43",
+   "question": "The RFP (01.DB RFP 630-128-005) item 5 part D on page 3 stated that the REVIT model would be made available to the selected offers as part of the Phase II RFP process. Can let us know where we go to get this?",
+   "official_answer": "See response above.",
+   "discipline": null,
+   "retrieved": [
+    "0952d185f7",
+    "3066daaf9b",
+    "f64d3d4a52",
+    "fdabe735ed",
+    "628bde32c3",
+    "4727ed1f58"
+   ],
+   "prompt_sha": "00b0af785fcd",
+   "output": {
+    "decision": "other",
+    "answer": "The RFP states that the REVIT BIM model will be made available to selected offerors as part of the Phase II RFP process; however, the specific location or method for obtaining it is not provided in the current documents.",
+    "citations": [
+     {
+      "piece": "0952d185f7",
+      "quote": "the REVIT BIM model will be made available to the selected offerors as part of the Phase II RFP process."
+     }
+    ],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 258.0,
+   "eval_count": 140,
+   "prompt_eval_count": 2372
+  },
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:44",
+   "question": "For the civil portion can the existing bridging civil drawings be provided in AutoCAD Civil 3-D .DWG?",
+   "official_answer": "See response above.",
+   "discipline": null,
+   "retrieved": [
+    "1f22b07500",
+    "916624842e",
+    "3344aacd9f",
+    "68610b8fda",
+    "238e1638db",
+    "fdabe735ed"
+   ],
+   "prompt_sha": "56e0fce0a1c4",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not specify the file formats for the bridging civil drawings. Please contact the design team to confirm if AutoCAD Civil 3-D .DWG files are available.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 230.7,
+   "eval_count": 79,
+   "prompt_eval_count": 2308
+  },
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:45",
+   "question": "On Page 3 of the RFP Item D., it states: \"REVIT BIM Model will be made available to selected offerors of the Phase II RFP process\". Can we please request from CDB the REVIT BIM Model?",
+   "official_answer": "See response above.",
+   "discipline": null,
+   "retrieved": [
+    "0952d185f7",
+    "0950959527",
+    "835dd11c22",
+    "3066daaf9b",
+    "f64d3d4a52",
+    "ff21eff262"
+   ],
+   "prompt_sha": "00301a067f22",
+   "output": {
+    "decision": "no",
+    "answer": "The REVIT BIM model will be made available only to the selected offerors as part of the Phase II RFP process.",
+    "citations": [
+     {
+      "piece": "0952d185f7",
+      "quote": "the REVIT BIM model will be made available to the selected offerors as part of the Phase II RFP process."
+     }
+    ],
+    "needs_person": false,
+    "route": "owner"
+   },
+   "seconds": 245.9,
+   "eval_count": 120,
+   "prompt_eval_count": 2421
+  },
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:46",
+   "question": "If we include additional non-key personnel that were not part of our Phase 1 proposal, please confirm the Key Personnel form from Phase 1 is not required and a resume will be acceptable.",
+   "official_answer": "The Key Personnel Form is not required for Phase 2.",
+   "discipline": null,
+   "retrieved": [
+    "e8d8a67a84",
+    "05975779fc",
+    "bcf4baf7c6",
+    "e650ac8616",
+    "835dd11c22",
+    "49d16f72a7"
+   ],
+   "prompt_sha": "571d778fe953",
+   "output": {
+    "decision": "other",
+    "answer": "The RFP requires the submission of names, resumes, and levels of responsibility for principal managers and technical personnel. While a resume is an acceptable format for providing this information, the project requirements specify that replacement personnel must have education and experience equal to or exceeding the original key positions.",
+    "citations": [
+     {
+      "piece": "e650ac8616",
+      "quote": "Provide the names, resumes, and levels of responsibility of the principal managers and technical personnel"
+     },
+     {
+      "piece": "49d16f72a7",
+      "quote": "replacement personnel with same or exceeding the education and experience shall be provided to the CDB for acceptance."
+     }
+    ],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 276.3,
+   "eval_count": 192,
+   "prompt_eval_count": 2340
+  },
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:47",
+   "question": "Should Construction Subcontractors identified on the M/WBE Utilization Plan Forms and also subcontractors identified under the Project Management Plan, Item B. Key Construction Subcontractors be included on the DBPTF Form with the requested certifications / disclosures?",
+   "official_answer": "The following team members should be identified on the DB-PTF form: Architect, Engineer(s), General Contractor, Plumbing Contractor, Heating Contractor, Ventilating Contractor and Electrical Contractor. While additional team members may be included the above must be included. For all team members included on the form or on an attachment to the form financial disclosures must be provided.",
+   "discipline": null,
+   "retrieved": [
+    "a4a96e7db2",
+    "e650ac8616",
+    "c076d1d2ae",
+    "a05d149ee8",
+    "84a6f62745",
+    "9dfa248960"
+   ],
+   "prompt_sha": "7b80151bdf8c",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not explicitly state whether subcontractors from the M/WBE Utilization Plan or the Project Management Plan must be included on the DBPTF form. Please clarify if all key construction subcontractors identified in these plans require the certifications and disclosures associated with the DBPTF.",
+    "citations": [
+     {
+      "piece": "a4a96e7db2",
+      "quote": "PROPOSAL TRANSMITTAL FORM for DESIGN-BUILD PROJECTS (DB-PTF)"
+     },
+     {
+      "piece": "e650ac8616",
+      "quote": "Project key personnel shall include the engineering disciplines and key construction subcontractors listed below."
+     },
+     {
+      "piece": "9dfa248960",
+      "quote": "Offeror shall provide a list of key subcontractors and/or Teaming Partners to be utilized on this project."
+     }
+    ],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 280.7,
+   "eval_count": 239,
+   "prompt_eval_count": 2268
+  },
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:48",
+   "question": "Will CDB be issuing GO-4 Construction Phasing Plan noted in the Project Manual (Outline of Specifications)?",
+   "official_answer": "Yes, it will be issued in an upcoming Amendment.",
+   "discipline": null,
+   "retrieved": [
+    "c076d1d2ae",
+    "fc198c0a16",
+    "0952d185f7",
+    "62eaccba81",
+    "e13c3d51ef",
+    "ff21eff262"
+   ],
+   "prompt_sha": "7cce7dc57703",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not specify whether the CDB will issue the GO-4 Construction Phasing Plan. The documents focus on submission requirements, evaluation criteria, and general project instructions.",
+    "citations": [],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 252.7,
+   "eval_count": 76,
+   "prompt_eval_count": 2492
+  },
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:49",
+   "question": "Will plan reviews, a building permit, and inspections and their associated fees required from the Village of McCook?",
+   "official_answer": "Yes",
+   "discipline": null,
+   "retrieved": [
+    "a49ebdeac0",
+    "e6bcaf4def",
+    "121999a19a",
+    "cfc9fd8745",
+    "b05eebf12e",
+    "a197ce8676"
+   ],
+   "prompt_sha": "550238819fcb",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not explicitly state whether the contractor is responsible for paying the fees for plan reviews, building permits, and inspections from the Village of McCook. The documents require the contractor to identify all required permits and provide a management plan for compliance, but do not specify the responsibility for associated fees.",
+    "citations": [
+     {
+      "piece": "e6bcaf4def",
+      "quote": "Develop a detailed environmental compliance plan identifying all environmental and construction type permits required"
+     }
+    ],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 248.6,
+   "eval_count": 144,
+   "prompt_eval_count": 2299
+  },
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:50",
+   "question": "Does Betterment G-1 require an IDOT review/permit process?",
+   "official_answer": "Yes",
+   "discipline": null,
+   "retrieved": [
+    "0952d185f7",
+    "b871d67559",
+    "3066daaf9b",
+    "62eaccba81",
+    "a49ebdeac0",
+    "e6bcaf4def"
+   ],
+   "prompt_sha": "136cf40315c8",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not specify whether a Betterment G-1 requires a specific IDOT review or permit process. The documents state that the CDB reserves the right to accept or reject any Betterment based on desirability and project needs.",
+    "citations": [
+     {
+      "piece": "b871d67559",
+      "quote": "The CDB reserves the right to accept or reject any Betterment without discussion."
+     }
+    ],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 256.2,
+   "eval_count": 136,
+   "prompt_eval_count": 2423
+  },
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:51",
+   "question": "Where is the storm sewer outfall that needs televised per the basis of design located?",
+   "official_answer": "The outfall is located at the creek bank, west of the existing property. Per Note 4 on sheet C300, this area was under construction for MWRD\u2019s Deep Tunnel project during the topographic survey. The existing drawings will be distributed for reference.",
+   "discipline": null,
+   "retrieved": [
+    "68610b8fda",
+    "487ade920d",
+    "c1b3b92840",
+    "3344aacd9f",
+    "52005bcc31",
+    "9dfa248960"
+   ],
+   "prompt_sha": "541838ed5da1",
+   "output": {
+    "decision": "other",
+    "answer": "The provided excerpts do not specify the exact location of the storm sewer outfall. The documents require the offeror to include the extent of the drainage system and storm water management in their design narrative and site development proposal.",
+    "citations": [
+     {
+      "piece": "c1b3b92840",
+      "quote": "the extent of grading and drainage system"
+     },
+     {
+      "piece": "3344aacd9f",
+      "quote": "the site development portion of the proposal must outline the proposed site layout, site utilities, grading, storm drainage, and erosion control practices"
+     }
+    ],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 251.6,
+   "eval_count": 180,
+   "prompt_eval_count": 2209
+  },
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:52",
+   "question": "The preliminary schedule in the Basis of Design document lists 30 days of abatement prior to demo of the existing building but the preliminary cost estimate provided lists $0 in the abatement line and there is no reference to asbestos or other hazardous material in the building that would need abated. Has the building been tested and can a report be provided?",
+   "official_answer": "Testing has been done, and a report is available from IDOT, and will be provided in the amendment. The cost is listed as $0 because this abatement work will be performed by the owner and will not be part of this contract.",
+   "discipline": null,
+   "retrieved": [
+    "a9f84898b7",
+    "0952d185f7",
+    "da2696d0e2",
+    "b871d67559",
+    "79748ab328",
+    "68610b8fda"
+   ],
+   "prompt_sha": "262af2683aae",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not contain information regarding hazardous material testing, asbestos reports, or the specific reason for the discrepancy between the abatement schedule and the cost estimate. Please refer to the project's environmental reports or contact the project manager for the specific testing results.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 238.4,
+   "eval_count": 94,
+   "prompt_eval_count": 2350
+  },
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:53",
+   "question": "Does the Using Agency have any unresolved floor plan layout issues, in terms of functioning, adjacency, and/or size? (said with all due respect for the integrity of the original design)",
+   "official_answer": "No. The program, adjacencies, separations and overall layout were all reviewed and approved by IDOT.",
+   "discipline": null,
+   "retrieved": [
+    "a197ce8676",
+    "b1e56c6da2",
+    "49d16f72a7",
+    "c1b3b92840",
+    "62eaccba81",
+    "68610b8fda"
+   ],
+   "prompt_sha": "548b32b29405",
+   "output": {
+    "decision": "other",
+    "answer": "The RFP indicates that deviations from space and adjacency requirements are discouraged unless they result in a significant improvement to the facility. Proposers are required to demonstrate conformance with the floor plan and functional arrangement depicted in the RFP.",
+    "citations": [
+     {
+      "piece": "49d16f72a7",
+      "quote": "Deviations from space and adjacency requirements are discouraged unless the change results in a significant improvement to the facility."
+     },
+     {
+      "piece": "b1e56c6da2",
+      "quote": "Demonstrate conformance with the floor plan and functional arrangement, and exterior image depicted in the RFP."
+     }
+    ],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 264.6,
+   "eval_count": 185,
+   "prompt_eval_count": 2401
+  },
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:54",
+   "question": "Are there any Using Agency caveats or regrets regarding the bridging document design, since those documents were completed? (also said with all due respect for the integrity of the original design)",
+   "official_answer": "The using agency has not indicated and such regrets.",
+   "discipline": null,
+   "retrieved": [
+    "1f22b07500",
+    "a9f84898b7",
+    "98bc86f3f9",
+    "62eaccba81",
+    "13a7d885d3",
+    "a197ce8676"
+   ],
+   "prompt_sha": "25877414fdd2",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not contain specific information regarding Using Agency caveats or regrets concerning the bridging document design. The RFP specifies that the project must be constructed in accordance with the approved bridging documents.",
+    "citations": [
+     {
+      "piece": "98bc86f3f9",
+      "quote": "construction of the facility in accordance with the approved bridging documents."
+     }
+    ],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 271.9,
+   "eval_count": 121,
+   "prompt_eval_count": 2651
+  },
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:55",
+   "question": "Does IDOT own the entire tract of land as illustrated? If yes, what is the intended use for the unused portions to the \u201cleft\u201d and the \u201cright\u201d?",
+   "official_answer": "The land to the NE is a gravel lot that currently houses the IDOT Materials personnel. The land to the SW was the site for MWRD Deep Tunnel and otherwise is currently vacant. Our understanding is that IDOT does own all of this, however there is an easement for the access drive NE of the existing facility. These areas can be used by the D-B contractor during construction. There is no current plan for developing these areas.",
+   "discipline": null,
+   "retrieved": [
+    "c1b3b92840",
+    "0952d185f7",
+    "c798efcb71",
+    "68610b8fda",
+    "b871d67559",
+    "e6bcaf4def"
+   ],
+   "prompt_sha": "a641fc85a9cf",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not specify whether IDOT owns the entire tract of land or the intended use for the unused portions of the site.",
+    "citations": [],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 223.4,
+   "eval_count": 68,
+   "prompt_eval_count": 2356
+  },
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:56",
+   "question": "Do we need to plan for hybrid and/or fully-electric trucks? If yes, what might any requirements for those be?",
+   "official_answer": "IDOT did not indicate that they have any plans for hybrid or fully-electric trucks during our bridging document design phase, and therefore is not included in the design documents.",
+   "discipline": null,
+   "retrieved": [
+    "8417fa0fe1",
+    "e6bcaf4def",
+    "c798efcb71",
+    "c1b3b92840",
+    "68610b8fda",
+    "62eaccba81"
+   ],
+   "prompt_sha": "40374ca8d0c3",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not specify requirements for hybrid or fully-electric trucks. The documents primarily address MBE/WBE/VBE participation goals and general construction requirements.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 247.2,
+   "eval_count": 76,
+   "prompt_eval_count": 2450
+  },
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:57",
+   "question": "No landscaping is shown on the drawings but the preliminary schedule in the basis of design has 15 days for landscaping and then another 5 after demo of the existing building. Is any desired or required for the project?",
+   "official_answer": "Landscaping should be done as part of restoration and erosion control. Any parkway areas affected during construction (along the access road or Joliet Road) and areas near the Deep Tunnel or creek should be restored, as well as any areas that need to be temporarily seeded to prevent erosion during construction.",
+   "discipline": null,
+   "retrieved": [
+    "c1b3b92840",
+    "77582b9e61",
+    "916624842e",
+    "3344aacd9f",
+    "a9f84898b7",
+    "ff21eff262"
+   ],
+   "prompt_sha": "198459a15ad3",
+   "output": {
+    "decision": "yes",
+    "answer": "The project requirements include a Landscape Design Narrative which must include a list of suggested types and sizes of plant materials to be used, if any. The narrative should also indicate specific site issues and the rationale for proposed plant selection and locations.",
+    "citations": [
+     {
+      "piece": "c1b3b92840",
+      "quote": "The narrative shall indicate specific site issues and the rationale for proposed plant selection and locations. The narrative shall also include a list of suggested types and sizes of plant materials to be used, if any"
+     }
+    ],
+    "needs_person": false,
+    "route": "architect/engineer"
+   },
+   "seconds": 253.0,
+   "eval_count": 160,
+   "prompt_eval_count": 2276
+  },
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:58",
+   "question": "Can the existing materials laboratory trailers (two of them) be moved around when laying out and staging construction activities, for maximum flexibility?",
+   "official_answer": "It is unlikely that these trailers are structurally stable enough to be moved. They also need to remain operational during construction.",
+   "discipline": null,
+   "retrieved": [
+    "a9f84898b7",
+    "62eaccba81",
+    "fc198c0a16",
+    "bf19fb5b93",
+    "e13c3d51ef",
+    "c1b3b92840"
+   ],
+   "prompt_sha": "d8ef0eceaae3",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not contain specific information regarding the mobility or staging requirements for the existing materials laboratory trailers. Please consult the project site plan or the Bridging A/E for specific site logistics and constraints.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 241.9,
+   "eval_count": 84,
+   "prompt_eval_count": 2326
+  },
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:59",
+   "question": "Will the requirement for 20% of the project be performed by the General Trade be waived for the project since it is a design-build project and not a multi-prime bid?",
+   "official_answer": "The 20% requirement for Generals Contractors to self-perform work is not applicable to Design-Build.",
+   "discipline": null,
+   "retrieved": [
+    "278b87a14e",
+    "a05d149ee8",
+    "238e1638db",
+    "f8ea361341",
+    "a9f84898b7",
+    "8417fa0fe1"
+   ],
+   "prompt_sha": "34aaf0c70443",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents specify the 'Work With Own Staff' requirements for 'Single Prime Delivery Method Projects' but do not explicitly state whether these requirements are waived for Design-Build projects. Please clarify if the 20% General Trade requirement applies to this specific Design-Build delivery method.",
+    "citations": [
+     {
+      "piece": "278b87a14e",
+      "quote": "For Single Prime Delivery Method Projects: The Prime Bidding Contractor and the designated protected subcontractors shall perform the work at the site employing not less than the following amount of its own forces."
+     }
+    ],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 232.4,
+   "eval_count": 166,
+   "prompt_eval_count": 2069
+  },
+  {
+   "id": "cdb-stevenson-yard:stevenson-maintenance-buildi:60",
+   "question": "What capacities are required for the Lubes System storage tanks?",
+   "official_answer": "Tank capacities to match Eisenhower facility. Existing data suggests the following capicities, but values should be verified: 15W/40 = 400 Gal, Waste Oil = 400 Gal, Hydraulic Oil = 400 Gal, Gear Lube = 275 Gal, 10W/30 = 275 Gal, Coolant = 165 Gal.",
+   "discipline": null,
+   "retrieved": [
+    "ec53b8abb0",
+    "68610b8fda",
+    "487ade920d",
+    "52005bcc31",
+    "4942de09f4",
+    "efba63c5fb"
+   ],
+   "prompt_sha": "6e93780269f3",
+   "output": {
+    "decision": "other",
+    "answer": "The provided excerpts do not specify the required capacities for the Lubes System storage tanks. The documents mention that the design narrative should include calculations for special systems, but specific tank capacities are not listed.",
+    "citations": [
+     {
+      "piece": "ec53b8abb0",
+      "quote": "Plumbing analysis to confirm number of fixture units, cold and hot water capacity requirements, and equipment or capacities of miscellaneous and special systems"
+     },
+     {
+      "piece": "487ade920d",
+      "quote": "other special systems"
+     }
+    ],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 251.4,
+   "eval_count": 169,
+   "prompt_eval_count": 2177
+  }
+ ]
+}

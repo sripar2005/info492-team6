@@ -68,24 +68,24 @@
  ],
  "models": {
   "gemma4:12b": {
-   "rfis_run": 29,
+   "rfis_run": 239,
    "valid_json": 1.0,
-   "citations": 37,
-   "citations_verified": 0.973,
-   "citations_fabricated_ids": 0,
-   "answers_with_citations": 0.828,
-   "answers_fully_supported": 0.958,
-   "reference_resolution": 1.0,
-   "reference_n": 3,
+   "citations": 238,
+   "citations_verified": 0.891,
+   "citations_fabricated_ids": 12,
+   "answers_with_citations": 0.644,
+   "answers_fully_supported": 0.864,
+   "reference_resolution": 0.8,
+   "reference_n": 10,
    "reference_resolution_top_search_result": 1.0,
-   "decision_agreement": 0.167,
-   "decision_n": 6,
-   "asked_for_a_person": 0.828,
-   "new_information_flagged": 1.0,
-   "new_information_n": 3,
-   "answer_overlap_f1": 0.138,
-   "answer_overlap_f1_baseline_top_search_text": 0.059,
-   "median_seconds_per_rfi": 248.6,
+   "decision_agreement": 0.173,
+   "decision_n": 52,
+   "asked_for_a_person": 0.787,
+   "new_information_flagged": 0.853,
+   "new_information_n": 34,
+   "answer_overlap_f1": 0.145,
+   "answer_overlap_f1_baseline_top_search_text": 0.045,
+   "median_seconds_per_rfi": 277.7,
    "search": [
     "hybrid"
    ],
@@ -104,20 +104,25 @@
   }
  },
  "compared_on": {
-  "rfis": 29,
+  "rfis": 239,
   "projects": [
+   "cdb-elgin-power-plant",
+   "cdb-illinois-beach",
+   "cdb-niu-boilers",
+   "cdb-stevenson-yard",
    "maine-2442-fire-alarm",
    "maine-3388-bangor-ang",
    "maine-3637-sebago-lake",
-   "mcc-24013-bp1"
+   "mcc-24013-bp1",
+   "mcc-24032-health-science"
   ],
   "finished_per_model": {
-   "gemma4:12b": 29
+   "gemma4:12b": 239
   },
   "note": "Every measure uses only the RFIs all models finished, so the models are compared on the same questions."
  },
  "baselines": {
-  "decision_always_yes": 0.667,
-  "decision_n": 6
+  "decision_always_no": 0.673,
+  "decision_n": 52
  }
 }

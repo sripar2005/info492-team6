@@ -1,0 +1,1416 @@
+{
+ "model": "gemma4:12b",
+ "project": "cdb-illinois-beach",
+ "search": "hybrid",
+ "embed_model": "qwen3-embedding:0.6b",
+ "k": 6,
+ "system_prompt": "You answer contractors' requests for information (RFIs) on a public construction project, for the owner and design team.\nUse ONLY the document excerpts provided. Each excerpt has an id.\nReturn JSON only, with these keys:\n  \"decision\": \"yes\" if the answer to the question is yes/confirmed, \"no\" if it is no/not required/not allowed, otherwise \"other\".\n  \"answer\": a short, direct response (1-3 sentences) as the owner or design team would write it.\n  \"citations\": a list of {\"piece\": \"<excerpt id>\", \"quote\": \"<4 to 30 words copied exactly from that excerpt>\"} that support the answer. Empty if nothing in the excerpts applies.\n  \"needs_person\": true if the excerpts don't settle it and the architect, engineer or owner must decide or supply new information.\n  \"route\": \"architect/engineer\" for design and technical questions, \"owner\" for contract, bidding, schedule and commercial questions.\nNever cite an id that was not provided. Never invent section numbers.",
+ "ran": "2026-12-04T09:07:35Z",
+ "complete": false,
+ "rows": [
+  {
+   "id": "cdb-illinois-beach:illinois-beach-state-park-sh:1",
+   "question": "Key Personnel: the DBQ in Section 2 of the Phase 1 Proposal contains templates for key personnel resumes. Key personnel are also asked to be described in Section 3 of the Phase 1 Proposal. The key personnel identified to be described for this Project include: \"...project manager; the project architect; the engineers responsible for civil, electrical, mechanical, fire protection, communication systems and structural design; the quality control manager; and the construction manager and/or project superintendent...\" The scope of this project does not coincide with several of these positions. We intend to include, as a minimum, the following key personnel positions in our proposal: Project Manager, Design Manager, Coastal Engineer, Civil Engineer, Landscape Architect, Structural Design Engineer, Geotechnical Engineer, Quality Control Manager, Construction Manager, and Project",
+   "official_answer": "It is the responsibility of the Offeror to determine (based on the information available in the bridging documents) what disciplines need to be included on the Design-Build Entities team. For any disciplines that may not be necessary (ie., electrical, mechanical, fire protection ect.) they should not be included on the project team.",
+   "discipline": null,
+   "retrieved": [
+    "a341ac1a1e",
+    "fbd5f991d2",
+    "57e0306cfd",
+    "38d2ac29c6",
+    "e537810058",
+    "f346a43290"
+   ],
+   "prompt_sha": "88254ec7a0d5",
+   "output": {
+    "decision": "yes",
+    "answer": "The RFP specifies that the project management plan must include, at a minimum, the project manager, project architect, engineers for civil, electrical, mechanical, fire protection, communication systems, and structural design, the quality control manager, and the construction manager and/or project superintendent. The offeror's proposed list includes all these required positions.",
+    "citations": [
+     {
+      "piece": "a341ac1a1e",
+      "quote": "At a minimum, discuss the project manager; the project architect; the engineers responsible for civil, electrical, mechanical, fire protection, communication systems and structural design; the quality control manager; and the construction manager and project superintendent."
+     },
+     {
+      "piece": "e537810058",
+      "quote": "At a minimum the discussion must adequately address the project manager; the project architect; the engineers responsible for civil, electrical, mechanical, fire protection, communication systems and structural design; the quality control manager; LEED documentation facilitator and the construction manager and/or project superintendent."
+     }
+    ],
+    "needs_person": false,
+    "route": "owner"
+   },
+   "seconds": 485.7,
+   "eval_count": 267,
+   "prompt_eval_count": 2406
+  },
+  {
+   "id": "cdb-illinois-beach:illinois-beach-state-park-sh:2",
+   "question": "The Offeror is required to submit Standard Business Terms and Conditions and Standard Certifications for each entity listed on the DB-PTF. Other than the form CDB provided entitled \"Standard Terms and Conditions 3.2017\", are there any other forms/documents required to be submitted in this section related to Standard Certifications?",
+   "official_answer": "For each team member identified on the DB-PTF you must provide the following as indicated on Page 6 of the RFP: 1) Standard Business Terms as Conditions and Standard Certfications, 2) Financial Disclosures and Conflicts of Interest (either Form A or Form B as applicable), 3) Illinois State Board of Elections Certificate.",
+   "discipline": null,
+   "retrieved": [
+    "cfd7e0e879",
+    "5cb59c32b9",
+    "c48da7283b",
+    "821c142a2c",
+    "37ad355708",
+    "84a6f62745"
+   ],
+   "prompt_sha": "0b7b89cbca76",
+   "output": {
+    "decision": "other",
+    "answer": "The provided excerpts list 'Standard Business Terms and Conditions and Standard Certifications' as a required submission but do not specify additional forms or documents required for the Standard Certifications section beyond the form mentioned in the RFI.",
+    "citations": [
+     {
+      "piece": "cfd7e0e879",
+      "quote": "ii. Standard Business Terms and Conditions and Standard Certifications"
+     },
+     {
+      "piece": "5cb59c32b9",
+      "quote": "3. STANDARD BUSINESS TERMS AND CONDITIONS AND STANDARD CERTIFICATIONS"
+     }
+    ],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 471.3,
+   "eval_count": 167,
+   "prompt_eval_count": 2537
+  },
+  {
+   "id": "cdb-illinois-beach:illinois-beach-state-park-sh:3",
+   "question": "In Section 00 42 10 B. General Proposal Contents List by Phase of the RFP, Section 4 - Financial Capacity includes items i., ii., and iii. pertain to Bonding, Insurance and Bank References. This section is not included in 00 42 10 .2 Qualifications Submittal Contents - Phase I. Are there any templates, forms, or specific submittal requirements for this information to be included in the Phase I Proposal? Our bonding and insurance representatives will likely need instructions by which to prepare a letter/certification of financial capacity.",
+   "official_answer": "Financial Capacity and Bank References are typically addressed via a letter from the Offeror's financial institution. Bonding capacity and availability is typically addressed with a letter from the Offeror's Surety.",
+   "discipline": null,
+   "retrieved": [
+    "cfd7e0e879",
+    "37ad355708",
+    "c48da7283b",
+    "3073a74562",
+    "ff6fe3416d",
+    "821c142a2c"
+   ],
+   "prompt_sha": "74332d516389",
+   "output": {
+    "decision": "other",
+    "answer": "The RFP specifies that Section 4 - Financial Capacity (Bonding, Insurance, and Bank References) is a required component of the Phase I proposal. However, the provided excerpts do not list specific templates or forms for these items; offerors should provide sufficient information to enable the CDB to fully ascertain the offeror's capability to perform.",
+    "citations": [
+     {
+      "piece": "d. Section 4 \u2013 Financial Capacity i. Bonding ii. Insurance iii. Bank References",
+      "quote": "d. Section 4 \u2013 Financial Capacity i. Bonding ii. Insurance iii. Bank References"
+     },
+     {
+      "piece": "cfd7e0e879",
+      "quote": "The data submitted with each proposal should be complete and concise, but not overly elaborate."
+     }
+    ],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 487.4,
+   "eval_count": 213,
+   "prompt_eval_count": 2496
+  },
+  {
+   "id": "cdb-illinois-beach:illinois-beach-state-park-sh:4",
+   "question": "Page Count Requirements: There are various page count maximums identified throughout the document. -Page 11 of the pdf says Section 2 - Past Performance is limited to 25 pages. The DBQ form included in this section could easily exceed 25 pages once all resumes and past projects are included into the form. -Page 24 of the pdf says Past Performance is limited to 50 pages. -Page 24 of the pdf also state that the entire submittal shall not exceed 100 pages. There is also reference to numerous sub-sections with page count maximums as well. Please clarify maximum page counts by section 1, 2, 3, and 4 for the Phase I Proposal submittal.",
+   "official_answer": "The very same sentence that provides the 25 page limit also explicitly states that the Past Performance Questionnaires and Phase I Utilization Plan are not included in the page limit. The 50 page limit indicated on Page 22 (24 of the PDF file) will be reduced to 25 by Amendment to match what is indicated on Page 9. The 100 page limit for the overall submittal does not include those items specifically excluded from the pages limits such as those listed above. Section 1 has no page limits and is not included in any of the page limitations set forth in the RFP. Section 1 can sometimes included hundreds of pages of certifications and disclosures when all many team members are included. Section 2 is limited to 25 pages for the narrative not including the Past Performance Questionnaires and Phase I Utilization Plan. Section 3 Technical Approach narrative is limited to 5 pages, Offeror's Team Experience narrative is limited to 5 pages, and Other Capability narrative is limited to 2 pages for a total maximum of 12 pages of narrative in this section. Section 4 has no specific page limitations. Sections 2, 3 & 4 Combined (excluding those items identified above) should not exceed 100 pages.",
+   "discipline": null,
+   "retrieved": [
+    "7b64a9f6b2",
+    "821c142a2c",
+    "c48da7283b",
+    "397f0bff0d",
+    "fea5d3ef48",
+    "cfd7e0e879"
+   ],
+   "prompt_sha": "1b35f778d9c6",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents specify page limits for Section 2 (25 pages, excluding specific forms) and Section 3 (5 pages for Technical Approach Narrative and 5 pages for Offeror\u2019s Team Experience). However, the documents do not provide a specific page limit for Section 1 or Section 4, nor do they confirm a 100-page limit for the entire submittal.",
+    "citations": [
+     {
+      "piece": "c48da7283b",
+      "quote": "The Past Performance section of the proposal is limited to a maximum of 25 pages, exclusive of the Past Performance Evaluation Questionnaires and MBE/WBE/VBE/PBE Phase I Utilization Plan."
+     },
+     {
+      "piece": "397f0bff0d",
+      "quote": "Technical Approach Narrative. Narrative shall be limited to a maximum of five (5) pages."
+     },
+     {
+      "piece": "397f0bff0d",
+      "quote": "Offeror\u2019s Team Experience. Narrative shall be limited to a maximum of five (5) pages."
+     }
+    ],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 520.5,
+   "eval_count": 287,
+   "prompt_eval_count": 2593
+  },
+  {
+   "id": "cdb-illinois-beach:illinois-beach-state-park-sh:5",
+   "question": "The instructions for the MBE/WBE/VBE/PBE Phase I Utilization Plan, item B. state, \"Provide a written narrative describing MBE/WBE/VBE/PBE goals for past projects, including design and construction, and indicating what level of participation the offeror was able to achieve on those same projects.\" Proposal Phase I, Section 2 iii also asks for Past performance of MBE/WBE/VBE (page 6 of pdf). Please clarify if this information is to be included as part of the Phase I Utilization Plan, the Section 2 narrative, or both.",
+   "official_answer": "The written narrative referenced in the item \"B\" of the instructions on the Phase I Utilization Plan refer to the narrative that is required for Section 2 of the submittal. A narrative is not required as part of the Phase I Utilization Plan form itself.",
+   "discipline": null,
+   "retrieved": [
+    "0dadfc1193",
+    "cfd7e0e879",
+    "5cb59c32b9",
+    "d686ed2aa6",
+    "57e0306cfd",
+    "f2ebd18867"
+   ],
+   "prompt_sha": "54ce224f7462",
+   "output": {
+    "decision": "yes",
+    "answer": "The information should be included in both locations. Section 2 requires a past performance MBE/WBE/VBE evaluation, and the Phase I Utilization Plan requires a narrative describing goals and participation levels on past projects.",
+    "citations": [
+     {
+      "piece": "00-102-311-099-db-final-rfp.pdf, SECTION 00 42 10 SUBMISSION REQUIREMENTS AND INSTRUCTIONS",
+      "quote": "iii. Past performance MBE/WBE/VBE iv. Phase I MBE/WBE/VBE/PBE Utilization Plan"
+     },
+     {
+      "piece": "00-102-311-099-db-final-rfp.pdf, SECTION 00 51 01 PHASE I EVALUATION",
+      "quote": "D. Individual firms\u2019 (offeror, listed subcontractor, listed A/E firm) performance in meeting goals on previous CDB projects."
+     }
+    ],
+    "needs_person": false,
+    "route": "owner"
+   },
+   "seconds": 504.9,
+   "eval_count": 258,
+   "prompt_eval_count": 2524
+  },
+  {
+   "id": "cdb-illinois-beach:illinois-beach-state-park-sh:6",
+   "question": "For the Phase I Evaluation Criteria, it is not apparent where or how Section 3 - Technical Capability of the Phase I Proposal is scored or weighted. Please clarify where this section of the proposal will be scored.",
+   "official_answer": "While there is no single criteria for the evaluation of the \"Technical Capability\" in Phase I it can and does have influence a number of other related criteria. Scoring for Criteria 1, 2, 3, 4, 5, & 8 can all be influenced by a team's technical capabilities.",
+   "discipline": null,
+   "retrieved": [
+    "81bcb39cba",
+    "cfd7e0e879",
+    "5529d77b04",
+    "4956bd9146",
+    "75c96fa4ea",
+    "3073a74562"
+   ],
+   "prompt_sha": "64947f76def9",
+   "output": {
+    "decision": "other",
+    "answer": "The RFP states that weighting criteria for Phase I shall be disclosed on a project-specific basis via a table attached to the RFP. Please refer to the specific weighting table provided in the RFP documents for the scoring of Section 3 - Technical Capability.",
+    "citations": [
+     {
+      "piece": "75c96fa4ea",
+      "quote": "Weighting criteria shall be disclosed in a project-specific basis, by a table attached to the RFP."
+     }
+    ],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 449.2,
+   "eval_count": 141,
+   "prompt_eval_count": 2437
+  },
+  {
+   "id": "cdb-illinois-beach:illinois-beach-state-park-sh:7",
+   "question": "Please provide the status of funding for the project, and if there are any fiscal year constraints for 2022 and 2023.",
+   "official_answer": "$4.5m has been released for the project to get it to this stage. Remaining funds will be released in the near future to fund the construction phase of the project. That funding is not constrained by fiscal year limitations once it has been released.",
+   "discipline": null,
+   "retrieved": [
+    "16294bba22",
+    "cee7778dd5",
+    "ff6fe3416d",
+    "5985ef41ef",
+    "0a8f154f27",
+    "4956bd9146"
+   ],
+   "prompt_sha": "c3d54d772b82",
+   "output": {
+    "decision": "other",
+    "answer": "The project is contingent upon the availability of sufficient funds, and the CDB reserves the right to terminate or suspend the contract if funds are not appropriated or made available. Specific fiscal year constraints for 2022 and 2023 are not provided in the project documents.",
+    "citations": [
+     {
+      "piece": "16294bba22",
+      "quote": "The contract is contingent upon and subject to the availability of sufficient funds."
+     },
+     {
+      "piece": "16294bba22",
+      "quote": "CDB may terminate or suspend the contract, in whole or in part, without penalty or further payment being required, if (i) sufficient funds for the contract have not been appropriated or otherwise made available to CDB"
+     }
+    ],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 483.7,
+   "eval_count": 213,
+   "prompt_eval_count": 2498
+  },
+  {
+   "id": "cdb-illinois-beach:illinois-beach-state-park-sh:8",
+   "question": "Please confirm how the CDB will assess the Construction Administration Fee from the DBE.",
+   "official_answer": "The Design-Build Entity will be required to invoice for the CAF on Pay Application No. 1. After payment has been issued they are then required to submit payment for the CAF back to CDB before Pay Application No. 2 will be processed.",
+   "discipline": null,
+   "retrieved": [
+    "351fc0848a",
+    "5985ef41ef",
+    "c788f4cfe3",
+    "ae879ed6b1",
+    "9a6c896b16",
+    "29fd69b8ae"
+   ],
+   "prompt_sha": "fef4a1032f09",
+   "output": {
+    "decision": "yes",
+    "answer": "The contractor will be assessed a contract administration fee (CAF) of three percent (3%) of their awarded contract, which includes the base bid plus any awarded alternates.",
+    "citations": [
+     {
+      "piece": "351fc0848a",
+      "quote": "The contractor will be assessed three percent (3%) of their awarded contract (base bid plus any awarded alternates)."
+     }
+    ],
+    "needs_person": false,
+    "route": "owner"
+   },
+   "seconds": 399.4,
+   "eval_count": 127,
+   "prompt_eval_count": 2203
+  },
+  {
+   "id": "cdb-illinois-beach:illinois-beach-state-park-sh:9",
+   "question": "Section 003119 Physical Data appears to be a copy/paste typo from Section 003117, please confirm.",
+   "official_answer": "Section 003119 Physical Data should read \"Data and information furnished or referred to below is for the Contractor's information. The CDB shall not be responsible for any interpretation of or conclusion drawn from the data or information by the Contractor. (a) The indications of physical conditions on the drawings and in the specifications are the result of site investigations by SmithGroup. Information to be provided in bridging documents.\"",
+   "discipline": null,
+   "retrieved": [
+    "60506d7a05",
+    "c788f4cfe3",
+    "73a04820ff",
+    "bb02d85eff",
+    "08ffd198e5",
+    "582cdeaa05"
+   ],
+   "prompt_sha": "8a3aecc2d809",
+   "output": {
+    "decision": "other",
+    "answer": "The provided excerpts do not contain the text of Section 00 31 17 to allow for a comparison with Section 00 31 19. Please provide the content of both sections for review.",
+    "citations": [
+     {
+      "piece": "60506d7a05",
+      "quote": "SECTION 00 31 19 \u2013 PHYSICAL DATA .1 The Contractor shall be responsible for the installation, metering, maintenance and consumable utility costs"
+     },
+     {
+      "piece": "c788f4cfe3",
+      "quote": "SECTION 00 31 17 \u2013 INFORMATION REGARDING AVAILABILITY OF UTILITY SERVICES ............................................................................................................................. 4"
+     }
+    ],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 379.1,
+   "eval_count": 214,
+   "prompt_eval_count": 1916
+  },
+  {
+   "id": "cdb-illinois-beach:illinois-beach-state-park-sh:10",
+   "question": "What is the anticipated duration for the Joint Permit approval?",
+   "official_answer": "Joint Permit Applications have been submitted to the USACE, DNR and IDEM, duration of the permitting is based on the complexity of the project and can take upwards of 6 months. Early conversation with the regulatory agencies indicates that permitting should be complete by October based on initial reviews. Changes to the project which require alterations to the permits may extend that timeline.",
+   "discipline": null,
+   "retrieved": [
+    "ab46ed87a5",
+    "c48da7283b",
+    "a156c59f52",
+    "39f03e2e39",
+    "a3345e9155",
+    "83b0d491bb"
+   ],
+   "prompt_sha": "b0786194a253",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not specify the anticipated duration for the Joint Permit approval. The contractor is required to develop a detailed environmental compliance plan that identifies processing times for required permits as part of their proposal.",
+    "citations": [
+     {
+      "piece": "a156c59f52",
+      "quote": "Develop a detailed environmental compliance plan identifying all environmental and construction type permits required, primary office having jurisdiction, general description of requirements, processing time and potential impact on project schedule."
+     }
+    ],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 380.5,
+   "eval_count": 148,
+   "prompt_eval_count": 2012
+  },
+  {
+   "id": "cdb-illinois-beach:illinois-beach-state-park-sh:11",
+   "question": "With an anticipated ATP of 2/2/2022, design will not commence until February 2022. Between final design approvals and permitting, much of the 2022 Lake Michigan marine season (May thru October) will be lost. Will CDB consider an earlier ATP or an extended project duration to compensate the short Lake Michigan marine season",
+   "official_answer": "The ATP date included in the RFP is to allow all teams to submit Phase II Proposals based on a defined timeline for comparison. Actual ATP may be earlier or later depending on a number of outside factors. The overall project duration has been determined with consideration given to the Lake Michigan marine season.",
+   "discipline": null,
+   "retrieved": [
+    "0a8f154f27",
+    "6d625325b5",
+    "5985ef41ef",
+    "9a6c896b16",
+    "315d3392e3",
+    "37ad355708"
+   ],
+   "prompt_sha": "2c281927b6dd",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not specify whether the CDB will consider an earlier ATP or an extended project duration. The documents do, however, require the offeror to provide a schedule with a rationale and discuss perceived benefits if an alternate schedule is proposed.",
+    "citations": [
+     {
+      "piece": "6d625325b5",
+      "quote": "Offerors providing an alternate schedule 1 shall discuss the perceived benefits to the CDB."
+     },
+     {
+      "piece": "315d3392e3",
+      "quote": "If an alternate schedule is proposed, the alternate schedule must have measurable and desirable benefits."
+     }
+    ],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 492.9,
+   "eval_count": 184,
+   "prompt_eval_count": 2546
+  },
+  {
+   "id": "cdb-illinois-beach:illinois-beach-state-park-sh:12",
+   "question": "What is the DBE's responsibility for the CERP (Comprehensive Environmental Review Process)? Please provide any documents for the CERP.",
+   "official_answer": "CERP, is being completed by DNR. CERP restrictions/documentation will be provided during Phase 2.",
+   "discipline": null,
+   "retrieved": [
+    "a156c59f52",
+    "b97176641b",
+    "0679c60d1c",
+    "81bcb39cba",
+    "e5eb60f72c",
+    "e613b721e6"
+   ],
+   "prompt_sha": "7aa45b8d6fba",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not specify the DBE's responsibility regarding the CERP or provide specific documents for the CERP. The RFP requires the DBE to submit a narrative and plan for environmental compliance and permit management, but it does not explicitly define CERP responsibilities.",
+    "citations": [
+     {
+      "piece": "a156c59f52",
+      "quote": "Describe your team\u2019s approach to environmental compliance and the proposed management program to be used for the tracking, management and compliance of all environmental issues."
+     }
+    ],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 443.3,
+   "eval_count": 155,
+   "prompt_eval_count": 2343
+  },
+  {
+   "id": "cdb-illinois-beach:illinois-beach-state-park-sh:13",
+   "question": "Please define the roles and responsibilities of the IDNR during this project. Will they be performing design reviews, if so, will they be done concurrently with CDB?",
+   "official_answer": "It is important to understand that reviews completed by CDB and/or IDNR during the \"construction\" phase of this project are informational only and not for approval of a design. The ultimate responsibility for ensuring compliance with the RFP/Bridging Documents lies with the Design-Build entity.",
+   "discipline": null,
+   "retrieved": [
+    "5985ef41ef",
+    "e613b721e6",
+    "ae879ed6b1",
+    "850dc6dcea",
+    "57e0306cfd",
+    "9a6c896b16"
+   ],
+   "prompt_sha": "62030796803b",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not specify the roles, responsibilities, or review schedule for the IDNR. Please refer to the project's specific agency agreements or contact the project manager for clarification.",
+    "citations": [],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 418.8,
+   "eval_count": 79,
+   "prompt_eval_count": 2345
+  },
+  {
+   "id": "cdb-illinois-beach:illinois-beach-state-park-sh:14",
+   "question": "Will the IDNR be performing on-site inspections during construction?",
+   "official_answer": "CDB/IDNR will review and inspect work as needed.",
+   "discipline": null,
+   "retrieved": [
+    "68bc2f5054",
+    "0dadfc1193",
+    "f346a43290",
+    "397f0bff0d",
+    "d686ed2aa6",
+    "315d3392e3"
+   ],
+   "prompt_sha": "476ce1ff8eeb",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not specify whether the IDNR will perform on-site inspections. The documents focus on the requirements for the Design-Build entity's management, safety, and apprenticeship programs.",
+    "citations": [],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 418.8,
+   "eval_count": 80,
+   "prompt_eval_count": 2322
+  },
+  {
+   "id": "cdb-illinois-beach:illinois-beach-state-park-sh:15",
+   "question": "Will the CDB have an on-site Construction Manager in addition to their A/E performing onsite inspections? If so, please identify the CM.",
+   "official_answer": "There is no Construction Manager on this project.",
+   "discipline": null,
+   "retrieved": [
+    "f346a43290",
+    "0dadfc1193",
+    "e537810058",
+    "fbd5f991d2",
+    "9a6c896b16",
+    "83b0d491bb"
+   ],
+   "prompt_sha": "2022e09499eb",
+   "output": {
+    "decision": "other",
+    "answer": "The project documents require the offeror to include a construction manager and/or project superintendent in their proposal. While the CDB may provide an on-site representative during construction, the specific identity of the CM is to be provided by the offeror as part of the project team.",
+    "citations": [
+     {
+      "piece": "fbd5f991d2",
+      "quote": "the construction manager and/or project superintendent"
+     },
+     {
+      "piece": "fbd5f991d2",
+      "quote": "Although the CDB may provide an on-site representative during construction"
+     }
+    ],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 463.6,
+   "eval_count": 177,
+   "prompt_eval_count": 2392
+  },
+  {
+   "id": "cdb-illinois-beach:illinois-beach-state-park-sh:16",
+   "question": "Please provide a copy of the Gahagan and Bryant report \" Illinois Beach State Park Sand Source Survey\" dated December 2020.",
+   "official_answer": "SmithGroup has attached a copy of the report as this was a sub to Edgewater Resources (part of the SmithGroup project team)",
+   "discipline": null,
+   "retrieved": [
+    "c788f4cfe3",
+    "37ad355708",
+    "0a8f154f27",
+    "79d1f9ba39",
+    "7424bd9cac",
+    "ae879ed6b1"
+   ],
+   "prompt_sha": "2b6f29f2e5b9",
+   "output": {
+    "decision": "other",
+    "answer": "The provided project documents do not explicitly list or confirm the availability of the Gahagan and Bryant report \"Illinois Beach State Park Sand Source Survey\" dated December 2020. Please refer to the project's bridging documents or the CDB Reference Library for technical reports.",
+    "citations": [
+     {
+      "piece": "ae879ed6b1",
+      "quote": "a bridging document which contains technical specifications, a topographic survey, a geotechnical report, a boundary survey (when appropriate), and CDB requirements."
+     }
+    ],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 471.9,
+   "eval_count": 154,
+   "prompt_eval_count": 2478
+  },
+  {
+   "id": "cdb-illinois-beach:illinois-beach-state-park-sh:17",
+   "question": "Please confirm no plantings are required for this project since no scope of work nor specifications were provided.",
+   "official_answer": "The addition of plantings would be part of the final design proposed by the DBE and as part of the habitat enhancements. Currently there are no specific plantings in the project.",
+   "discipline": null,
+   "retrieved": [
+    "3f564e7605",
+    "57e0306cfd",
+    "d686ed2aa6",
+    "3fc468ffc3",
+    "5985ef41ef",
+    "ff6fe3416d"
+   ],
+   "prompt_sha": "1704b7b41aae",
+   "output": {
+    "decision": "other",
+    "answer": "The RFP documents do not explicitly state that plantings are not required; however, they do specify that no landscape drawing is required and require the offeror to provide a Landscape Design Narrative including rationale for plant selection and locations.",
+    "citations": [
+     {
+      "piece": "3f564e7605",
+      "quote": "No landscape drawing required."
+     },
+     {
+      "piece": "3fc468ffc3",
+      "quote": "b. Landscape Design Narrative. The narrative shall indicate specific site issues and the rationale for proposed plant selection and locations."
+     }
+    ],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 442.1,
+   "eval_count": 173,
+   "prompt_eval_count": 2271
+  },
+  {
+   "id": "cdb-illinois-beach:illinois-beach-state-park-sh:18",
+   "question": "Please confirm that one Engineer's Field Office Type A will be furnished by the DBE for the CDB's use for the duration of construction in accordance with Section 015200 of the Standard Documents for Design-Build Projects dated August 2007.",
+   "official_answer": "The number of field offices furnished by the DBE shall be in accordance with the space requirements outlined in Section 015200 of the Standard Documents for Design-Build Projects dated August 2007",
+   "discipline": null,
+   "retrieved": [
+    "ae879ed6b1",
+    "397f0bff0d",
+    "38d2ac29c6",
+    "0679c60d1c",
+    "e5eb60f72c",
+    "57e0306cfd"
+   ],
+   "prompt_sha": "bf5bb6052e6d",
+   "output": {
+    "decision": "other",
+    "answer": "The provided excerpts do not explicitly confirm the requirement for the DBE to furnish one Engineer's Field Office Type A. While the SD-DB August 2007 edition is incorporated into the project documents, the specific requirement for the field office is not detailed in the provided text.",
+    "citations": [
+     {
+      "piece": "ae879ed6b1",
+      "quote": "The SD-DB August 2007 edition and the attached section 01 1101 supplement to the SD-DB are incorporated into this document"
+     }
+    ],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 473.7,
+   "eval_count": 165,
+   "prompt_eval_count": 2471
+  },
+  {
+   "id": "cdb-illinois-beach:illinois-beach-state-park-sh:19",
+   "question": "Please confirm there is no scope of work for this contract for Plumbing, Heating, Ventilating and Electrical.",
+   "official_answer": "There is no scope for the addition of Plumbing, Heating, Ventilation or Electrical. Any existing utilities in use need to be protected and preserved.",
+   "discipline": null,
+   "retrieved": [
+    "0a6a1ba7a9",
+    "781f68f93c",
+    "ff6fe3416d",
+    "582cdeaa05",
+    "57e0306cfd",
+    "cfb086e34f"
+   ],
+   "prompt_sha": "4f2fce753baf",
+   "output": {
+    "decision": "no",
+    "answer": "The project scope includes requirements for Plumbing, Heating, Ventilating, and Electrical systems, as evidenced by the requirement for design narratives, analysis, and specifications for these disciplines.",
+    "citations": [
+     {
+      "piece": "0a6a1ba7a9",
+      "quote": "Describe the general breakdown of the work between the Heating and Ventilating trades. ... d. Plumbing. Narrative of design analysis will contain the following"
+     },
+     {
+      "piece": "781f68f93c",
+      "quote": "6) Mechanical Design Submittal Requirements. a. Heating, Ventilating, and Air Conditioning."
+     },
+     {
+      "piece": "582cdeaa05",
+      "quote": "7) Electrical Power, Lighting, and Grounding, Design Submittal Requirements."
+     }
+    ],
+    "needs_person": false,
+    "route": "architect/engineer"
+   },
+   "seconds": 446.6,
+   "eval_count": 228,
+   "prompt_eval_count": 2206
+  },
+  {
+   "id": "cdb-illinois-beach:illinois-beach-state-park-sh:20",
+   "question": "Please confirm that the Insurance requirements listed in sections 007318 and 007319 of the SD-DB 2007 are correct for this project.",
+   "official_answer": "Insurance requirements in SD-DB 2007 are applicable to this project.",
+   "discipline": null,
+   "retrieved": [
+    "9f9170df66",
+    "c48da7283b",
+    "68bc2f5054",
+    "90368f5481",
+    "5cb59c32b9",
+    "4173149d1b"
+   ],
+   "prompt_sha": "8504f023c6a1",
+   "output": {
+    "decision": "other",
+    "answer": "The provided excerpts do not contain the specific text for sections 007318 and 007319 of the SD-DB 2007 to confirm their accuracy. Please refer to the Standard Documents for Construction (SD-DB) for these specific requirements.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 378.0,
+   "eval_count": 102,
+   "prompt_eval_count": 2054
+  },
+  {
+   "id": "cdb-illinois-beach:illinois-beach-state-park-sh:21",
+   "question": "Please confirm if letters from our surety and insurance broker are adequate documentation for section 4 of the phase I evaluation.",
+   "official_answer": "Yes.",
+   "discipline": null,
+   "retrieved": [
+    "37ad355708",
+    "e613b721e6",
+    "cfd7e0e879",
+    "15cf64b26a",
+    "90368f5481",
+    "77856e63dc"
+   ],
+   "prompt_sha": "dafb9fc71ca9",
+   "output": {
+    "decision": "yes",
+    "answer": "Section 4 of the Phase I evaluation requires documentation for Bonding, Insurance, and Bank References. Letters from your surety and insurance broker are appropriate for these requirements.",
+    "citations": [
+     {
+      "piece": "Section 4 \u2013 Financial Capacity i. Bonding ii. Insurance iii. Bank References",
+      "quote": "Section 4 \u2013 Financial Capacity i. Bonding ii. Insurance iii. Bank References"
+     },
+     {
+      "piece": "15cf64b26a",
+      "quote": ".4 Financial Capability A. Bonding Capacity B. Insurance C. Bank References"
+     }
+    ],
+    "needs_person": false,
+    "route": "owner"
+   },
+   "seconds": 461.5,
+   "eval_count": 145,
+   "prompt_eval_count": 2423
+  },
+  {
+   "id": "cdb-illinois-beach:illinois-beach-state-park-sh:22",
+   "question": "Are there CAD files available that show the contours of the Project that can be added to the Bridging Documents?",
+   "official_answer": "CAD files are available that show the contours of the proposed work. Contouring for the proposed work will need to be updated based on topographic and bathymetric surveys to be completed as a part of Phase 2.",
+   "discipline": null,
+   "retrieved": [
+    "0679c60d1c",
+    "ae879ed6b1",
+    "3fc468ffc3",
+    "ff6fe3416d",
+    "fcc7cf57bb",
+    "f346a43290"
+   ],
+   "prompt_sha": "9e7af4bade3b",
+   "output": {
+    "decision": "other",
+    "answer": "The RFP documents confirm that a topographic survey is included in the bridging documents and a REVIT BIM model will be made available to selected offerors during the Phase II RFP process. However, the documents do not explicitly state if CAD files of the contours are available for addition to the Bridging Documents.",
+    "citations": [
+     {
+      "piece": "ae879ed6b1",
+      "quote": "a bridging document which contains technical specifications, a topographic survey"
+     },
+     {
+      "piece": "ae879ed6b1",
+      "quote": "In addition to these documents the REVIT BIM model will be made available to the selected offerors"
+     }
+    ],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 467.4,
+   "eval_count": 191,
+   "prompt_eval_count": 2400
+  },
+  {
+   "id": "cdb-illinois-beach:illinois-beach-state-park-sh:23",
+   "question": "If a company is not currently prequalified with the CDB, can the company begin the prequalification process AND submit the Phase I submittal for the May 26, 2021 deadline (even though the company would not be prequalified with the CBD by May 26, 2021)?",
+   "official_answer": "Firms must be pre-qualified at the time of submittal.",
+   "discipline": null,
+   "retrieved": [
+    "0a8f154f27",
+    "5985ef41ef",
+    "e5eb60f72c",
+    "37ad355708",
+    "821c142a2c",
+    "c48da7283b"
+   ],
+   "prompt_sha": "154cc6e5c9de",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not specify whether a firm can submit a Phase I proposal while simultaneously undergoing the prequalification process. However, the documents do state that individual joint venture partners must be prequalified with the CDB.",
+    "citations": [
+     {
+      "piece": "c. Offerors are reminded that the individual joint venture partners must be prequalified with CDB.",
+      "quote": "the individual joint venture partners must be prequalified with CDB"
+     }
+    ],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 493.7,
+   "eval_count": 135,
+   "prompt_eval_count": 2621
+  },
+  {
+   "id": "cdb-illinois-beach:illinois-beach-state-park-sh:24",
+   "question": "Can the Phase 1 submittal be submitted as a Joint Venture?",
+   "official_answer": "Yes. All members of a Joint-Venture must be pre-qualified at the time of submittal.",
+   "discipline": null,
+   "retrieved": [
+    "c48da7283b",
+    "cfd7e0e879",
+    "5985ef41ef",
+    "a3345e9155",
+    "821c142a2c",
+    "ff6fe3416d"
+   ],
+   "prompt_sha": "db0817a41d7e",
+   "output": {
+    "decision": "yes",
+    "answer": "Yes, parties may propose as a joint venture. However, the joint venture agreement must be executed in accordance with CDB\u2019s SD-DB, and all individual joint venture partners must be prequalified with CDB.",
+    "citations": [
+     {
+      "piece": "c48da7283b",
+      "quote": "Parties wishing to propose as a joint venture must submit, with the General documents, an executed copy of the joint venture agreement."
+     },
+     {
+      "piece": "c48da7283b",
+      "quote": "Offerors are reminded that the individual joint venture partners must be prequalified with CDB."
+     }
+    ],
+    "needs_person": false,
+    "route": "owner"
+   },
+   "seconds": 481.0,
+   "eval_count": 185,
+   "prompt_eval_count": 2484
+  },
+  {
+   "id": "cdb-illinois-beach:illinois-beach-state-park-sh:25",
+   "question": "Can the Phase 1 submittal deadline be extended to June 22, 2021. For the purpose of allowing a company to become prequalified with the CDB.",
+   "official_answer": "No.",
+   "discipline": null,
+   "retrieved": [
+    "5985ef41ef",
+    "37ad355708",
+    "0a8f154f27",
+    "e5eb60f72c",
+    "c5fa6f25cb",
+    "821c142a2c"
+   ],
+   "prompt_sha": "e45eea5180ec",
+   "output": {
+    "decision": "no",
+    "answer": "The Phase I submittal deadline is fixed at May 26, 2021, by 2:00 p.m. The documents do not provide for an extension of this deadline for prequalification purposes.",
+    "citations": [
+     {
+      "piece": "0a8f154f27",
+      "quote": "Phase I submittals are due May 26, 2021 by 2:00 p.m."
+     }
+    ],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 440.1,
+   "eval_count": 146,
+   "prompt_eval_count": 2346
+  },
+  {
+   "id": "cdb-illinois-beach:illinois-beach-state-park-sh:26",
+   "question": "Has SmithGroup performed and completed the necessary numerical and hydraulic lab studies for the design they have presented?",
+   "official_answer": "Complete numerical and physical hydraulic lab studies have been performed and will be made available in Phase II.",
+   "discipline": null,
+   "retrieved": [
+    "3f564e7605",
+    "397f0bff0d",
+    "57e0306cfd",
+    "ae879ed6b1",
+    "315d3392e3",
+    "2cfe36dbc9"
+   ],
+   "prompt_sha": "5c26cc54f287",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not contain information regarding whether SmithGroup has performed or completed specific numerical and hydraulic lab studies for the design.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 409.7,
+   "eval_count": 68,
+   "prompt_eval_count": 2298
+  },
+  {
+   "id": "cdb-illinois-beach:illinois-beach-state-park-sh:27",
+   "question": "Do all entities (Engineering Firms and Contractors) that propose on the SOQ need to be pre-approved by the State of Illinois Capital Development Board?",
+   "official_answer": "Only those that are required to be licensed by the Illinois Department of Financial and Professional Regulation or those subcontractors falling into the classification of \"protected subcontractors\" are required to be pre-qualified.",
+   "discipline": null,
+   "retrieved": [
+    "e5eb60f72c",
+    "0a8f154f27",
+    "cfd7e0e879",
+    "47880b103a",
+    "79d1f9ba39",
+    "0679c60d1c"
+   ],
+   "prompt_sha": "a2002202f376",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not specify a requirement for all entities proposing on the SOQ to be pre-approved by the State of Illinois Capital Development Board. The documents describe the selection process for DB entities but do not mention a pre-approval mandate for all proposing entities.",
+    "citations": [],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 462.8,
+   "eval_count": 94,
+   "prompt_eval_count": 2526
+  },
+  {
+   "id": "cdb-illinois-beach:illinois-beach-state-park-sh:28",
+   "question": "We request a minimum 3 week extension to the proposal due date. The time needed to assemble the design-build team, solicit responses from past projects and assemble the comprehensive proposal exceeds the current allotted time frame. Another consideration is that historically and consistently, May and June are the busiest months for bidding and submitting proposals for marine projects.",
+   "official_answer": "While the RFP was published on April 29th, the Notice of Intent was posted on April 15th giving Offerors 6 weeks to assemble a team. The proposal deadline will not be extended.",
+   "discipline": null,
+   "retrieved": [
+    "37ad355708",
+    "cee7778dd5",
+    "0a8f154f27",
+    "e537810058",
+    "83b0d491bb",
+    "5985ef41ef"
+   ],
+   "prompt_sha": "c7a236f6cf19",
+   "output": {
+    "decision": "other",
+    "answer": "The request for a 3-week extension to the proposal due date is not addressed in the provided documents. The current Phase I submittal deadline is established as May 26, 2021, at 2:00 p.m.",
+    "citations": [
+     {
+      "piece": "0a8f154f27",
+      "quote": "Phase I submittals are due May 26, 2021 by 2:00 p.m."
+     }
+    ],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 485.9,
+   "eval_count": 153,
+   "prompt_eval_count": 2570
+  },
+  {
+   "id": "cdb-illinois-beach:illinois-beach-state-park-sh:29",
+   "question": "Under Section 3, Technical Capability, part 2.e. asks to discuss the MBE/VBE/WBE programs for the past projects listed in this section and the strategy for including them. Is this the same information presented in the Phase 1 Utilization plan? Is it a requirement of this RFP to discuss MBE/WBE/VBE utilization for this project? If so, where does that go? The 5 pages allowed for \"Offeror's Team Experience\" is hardly enough to discuss bullet points A-D under that section and also lay out a Small Business utilization plan.",
+   "official_answer": "This requirement is the same as that used on projects in excess of $200,000,000 and the teams submitting were able comply.",
+   "discipline": null,
+   "retrieved": [
+    "57e0306cfd",
+    "0dadfc1193",
+    "cfd7e0e879",
+    "d686ed2aa6",
+    "5cb59c32b9",
+    "397f0bff0d"
+   ],
+   "prompt_sha": "3ac118b0e893",
+   "output": {
+    "decision": "yes",
+    "answer": "Yes, it is a requirement to discuss MBE/WBE/VBE programs for past projects in the Offeror's Team Experience section. This information is distinct from the Phase I Utilization Plan, which focuses on the intent to comply and specific goals for the current project.",
+    "citations": [
+     {
+      "piece": "57e0306cfd",
+      "quote": "Discuss the MBE/WBE/VBE programs for these projects, including MBE/WBE/VBE goals, how they were met, and overall strategy"
+     },
+     {
+      "piece": "0dadfc1193",
+      "quote": "MBE/WBE/VBE/PBE PHASE I UTILIZATION PLAN A. Demonstrate intent to comply with 00 42 10.3B."
+     }
+    ],
+    "needs_person": false,
+    "route": "architect/engineer"
+   },
+   "seconds": 502.9,
+   "eval_count": 224,
+   "prompt_eval_count": 2494
+  },
+  {
+   "id": "cdb-illinois-beach:illinois-beach-state-park-sh:30",
+   "question": "Does the Form 05.00 41 09 Certifications and Disclosures completely fulfill the requirements for Section 1 -General Documents, \"Financial Disclosures and Conflicts of Interest\"?",
+   "official_answer": "Yes.",
+   "discipline": null,
+   "retrieved": [
+    "c48da7283b",
+    "5cb59c32b9",
+    "cfd7e0e879",
+    "27f9bd210b",
+    "84a6f62745",
+    "0c38560225"
+   ],
+   "prompt_sha": "558d277e48f7",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not specify if Form 05.00 41 09 specifically fulfills the requirements for Section 1 - General Documents. The documents list 'Financial Disclosures and Conflicts of Interest' as a required submittal but do not reference Form 05.00 41 09.",
+    "citations": [
+     {
+      "piece": "c48da7283b",
+      "quote": "Financial Disclosures and Conflicts of Interest. Failure to submit the Financial Disclosures and Conflicts of Interest with the submittal will be a material deficiency"
+     },
+     {
+      "piece": "cfd7e0e879",
+      "quote": "iii. Financial Disclosures and Conflicts of Interests"
+     }
+    ],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 501.4,
+   "eval_count": 172,
+   "prompt_eval_count": 2583
+  },
+  {
+   "id": "cdb-illinois-beach:illinois-beach-state-park-sh:31",
+   "question": "Is a Bid Bond required to be submitted for Phase 1 Proposal?",
+   "official_answer": "No.",
+   "discipline": null,
+   "retrieved": [
+    "cfd7e0e879",
+    "ff6fe3416d",
+    "0c38560225",
+    "5cb59c32b9",
+    "37ad355708",
+    "3073a74562"
+   ],
+   "prompt_sha": "e7c0d63e1546",
+   "output": {
+    "decision": "no",
+    "answer": "A bid bond is not required for the Phase I proposal. The requirement for a bid bond equal to 10% of the Base Bid amount is specified under the Proposal Phase II requirements.",
+    "citations": [
+     {
+      "piece": "cfd7e0e879",
+      "quote": "2) Proposal Phase II ... v. Bid Bond equal to 10% of the Base Bid amount."
+     }
+    ],
+    "needs_person": false,
+    "route": "owner"
+   },
+   "seconds": 440.3,
+   "eval_count": 132,
+   "prompt_eval_count": 2360
+  },
+  {
+   "id": "cdb-illinois-beach:illinois-beach-state-park-sh:32",
+   "question": "Is there any update to the status of the permits?",
+   "official_answer": "Joint Permit Applications have been submitted to the USACE, Illinois DNR and Illinois EPA based on the bridging documents. The pre-filing meeting request for CleanWater Act Section 401 Certification has been received by the Illinois EPA (dated May 13, 2021).",
+   "discipline": null,
+   "retrieved": [
+    "0a8f154f27",
+    "a156c59f52",
+    "39f03e2e39",
+    "81afeaf273",
+    "ff6fe3416d",
+    "07e3210177"
+   ],
+   "prompt_sha": "fe6878f2d3eb",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not contain information regarding the current status of project permits. The RFP requires the contractor to develop a plan identifying required permits, but does not provide a status update.",
+    "citations": [
+     {
+      "piece": "a156c59f52",
+      "quote": "Develop a detailed environmental compliance plan identifying all environmental and construction type permits required"
+     }
+    ],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 434.7,
+   "eval_count": 124,
+   "prompt_eval_count": 2334
+  },
+  {
+   "id": "cdb-illinois-beach:illinois-beach-state-park-sh:33",
+   "question": "Will the Area 1, 2 and 3 beaches be closed to the public during construction?",
+   "official_answer": "It is our understanding that they will be closed during construction of each individual area.",
+   "discipline": null,
+   "retrieved": [
+    "7424bd9cac",
+    "d686ed2aa6",
+    "83b0d491bb",
+    "397f0bff0d",
+    "f2ebd18867",
+    "0dadfc1193"
+   ],
+   "prompt_sha": "73986f0da9dc",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not contain information regarding whether the Area 1, 2, and 3 beaches will be closed to the public during construction.",
+    "citations": [],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 441.6,
+   "eval_count": 71,
+   "prompt_eval_count": 2483
+  },
+  {
+   "id": "cdb-illinois-beach:illinois-beach-state-park-sh:34",
+   "question": "Are the type, size and location (TSL) of the 22 breakwaters a defined requirement, or does the DBE have the leeway to change the TSL of the breakwaters?",
+   "official_answer": "Please refer to Basis of Design, Chapter 6 Design Development Philosophy. The DBE has leeway to change the TSL of the breakwaters within specified criteria.",
+   "discipline": null,
+   "retrieved": [
+    "a01ba2c08e",
+    "57e0306cfd",
+    "07e3210177",
+    "3f564e7605",
+    "0a8f154f27",
+    "0dadfc1193"
+   ],
+   "prompt_sha": "d5611a812493",
+   "output": {
+    "decision": "other",
+    "answer": "The provided excerpts do not specify whether the type, size, and location of the 22 breakwaters are fixed requirements or if the Design-Build Entity (DBE) has the leeway to modify them. Please refer to the project's technical specifications or the RFP's scope of work for these details.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 448.3,
+   "eval_count": 106,
+   "prompt_eval_count": 2418
+  },
+  {
+   "id": "cdb-illinois-beach:illinois-beach-state-park-sh:35",
+   "question": "Are the tolerance requirements in specification section 353119 a requirement, or does the DBE have leeway to change this specification?",
+   "official_answer": "Tolerances are a requirement, and no changes are allowed.",
+   "discipline": null,
+   "retrieved": [
+    "39f03e2e39",
+    "07e3210177",
+    "fcc7cf57bb",
+    "84a6f62745",
+    "cee7778dd5",
+    "ae879ed6b1"
+   ],
+   "prompt_sha": "fce24cc30ae0",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not specify whether the tolerance requirements in section 353119 are mandatory or if the DBE has leeway to change them. Please refer to the specific technical specifications or contact the design team for clarification.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 441.6,
+   "eval_count": 89,
+   "prompt_eval_count": 2418
+  },
+  {
+   "id": "cdb-illinois-beach:illinois-beach-state-park-sh:36",
+   "question": "Due to the signficant amount of documentation required in the Phase I submittal, we request that the submittal date be extended one week until June 2, 2021.",
+   "official_answer": "The submittal deadline will not be extended.",
+   "discipline": null,
+   "retrieved": [
+    "37ad355708",
+    "0a8f154f27",
+    "821c142a2c",
+    "5985ef41ef",
+    "0e8355284b",
+    "08ffd198e5"
+   ],
+   "prompt_sha": "f27b25c32887",
+   "output": {
+    "decision": "no",
+    "answer": "The Phase I submittals are due on May 26, 2021, by 2:00 p.m. The RFP does not provide for an extension of the submittal date.",
+    "citations": [
+     {
+      "piece": "0a8f154f27",
+      "quote": "Phase I submittals are due May 26, 2021 by 2:00 p.m."
+     }
+    ],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 462.7,
+   "eval_count": 144,
+   "prompt_eval_count": 2459
+  },
+  {
+   "id": "cdb-illinois-beach:illinois-beach-state-park-sh:37",
+   "question": "Please clarify the language regarding \"offeror\" We assume a typical arrangement of a DB Contractor engaging with independent engineering subcontractors to form a team (not an entity) is acceptable? Is the \"offeror\" the team or the lead firm?",
+   "official_answer": "The Offeror may be the lead firm on a team that assumes financial/contractual responsibility for the team or it may be Joint-Venture either one.",
+   "discipline": null,
+   "retrieved": [
+    "4173149d1b",
+    "0679c60d1c",
+    "47880b103a",
+    "e537810058",
+    "850dc6dcea",
+    "cfd7e0e879"
+   ],
+   "prompt_sha": "ffb65dac0b5d",
+   "output": {
+    "decision": "yes",
+    "answer": "The 'Offeror' is defined as the DB entity (individual, firm, partnership, corporation, joint venture, or other entity) submitting the response. For project experience, the Offeror's listed projects should reflect the experience of the lead entity rather than the DB entity collectively.",
+    "citations": [
+     {
+      "piece": "47880b103a",
+      "quote": "\u201cOfferor\u201d means any individual, firm, partnership, corporation, joint venture or other entity that provide a submittal pursuant to this RFP."
+     },
+     {
+      "piece": "4173149d1b",
+      "quote": "The Offeror\u2019s listed projects should reflect the experience of the lead entity rather than the DB entity collectively."
+     }
+    ],
+    "needs_person": false,
+    "route": "owner"
+   },
+   "seconds": 467.3,
+   "eval_count": 210,
+   "prompt_eval_count": 2348
+  },
+  {
+   "id": "cdb-illinois-beach:illinois-beach-state-park-sh:38",
+   "question": "Please clarify the language regarding \"Subcontractor\". Can a \"design consultant\" be a subcontractor?",
+   "official_answer": "In the technical sense sub-consultants are sub-contractors as their contractual relationship is with the Offeror and not the State.",
+   "discipline": null,
+   "retrieved": [
+    "0679c60d1c",
+    "47880b103a",
+    "27f9bd210b",
+    "a05d149ee8",
+    "fbd5f991d2",
+    "8626ebf9d8"
+   ],
+   "prompt_sha": "dd94b4e04397",
+   "output": {
+    "decision": "yes",
+    "answer": "Yes, a design consultant can be considered a subcontractor. The project documents define a subcontractor as any entity other than the DB entity that furnishes any goods or services of any kind under a subcontract.",
+    "citations": [
+     {
+      "piece": "0679c60d1c",
+      "quote": "\"Subcontractor\" or \"Supplier\" is any individual, firm, partnership, corporation, joint venture or other entity, other than the DB entity, who furnishes any goods or services of any kind under a subcontract entered into with the DB entity."
+     },
+     {
+      "piece": "fbd5f991d2",
+      "quote": "If subcontractors will be providing comprehensive design-build services to the Offeror, provide qualifications for their key design personnel as well."
+     }
+    ],
+    "needs_person": false,
+    "route": "architect/engineer"
+   },
+   "seconds": 438.6,
+   "eval_count": 215,
+   "prompt_eval_count": 2208
+  },
+  {
+   "id": "cdb-illinois-beach:illinois-beach-state-park-sh:39",
+   "question": "Please clarify the language regarding \"Designer or Record\". Is this the DB design subconsultant?",
+   "official_answer": "The \"Designer of Record\" is the design subconsultant from the Design-Build team as they will be responsible for signing and sealing all design documents related to the final design .",
+   "discipline": null,
+   "retrieved": [
+    "e613b721e6",
+    "9a6c896b16",
+    "0679c60d1c",
+    "397f0bff0d",
+    "5985ef41ef",
+    "e537810058"
+   ],
+   "prompt_sha": "2d23f4118923",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not explicitly define 'Designer of Record' as the DB design subconsultant; however, they require the offeror to describe the roles and responsibilities of various subcontractors and ensure 'Designer of Record' involvement throughout the construction period.",
+    "citations": [
+     {
+      "piece": "e613b721e6",
+      "quote": "assuring Designer of Record involvement throughout the construction period are detailed and adequate."
+     },
+     {
+      "piece": "9a6c896b16",
+      "quote": "the role of the Designer of Record in all design and construction progress."
+     },
+     {
+      "piece": "397f0bff0d",
+      "quote": "assuring Designer of Record involvement throughout the construction period."
+     }
+    ],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 469.3,
+   "eval_count": 221,
+   "prompt_eval_count": 2342
+  },
+  {
+   "id": "cdb-illinois-beach:illinois-beach-state-park-sh:40",
+   "question": "Has an EIA been completed for the project?",
+   "official_answer": "A project specific EIA has not been completed for the Project.",
+   "discipline": null,
+   "retrieved": [
+    "315d3392e3",
+    "f346a43290",
+    "397f0bff0d",
+    "ff6fe3416d",
+    "0dadfc1193",
+    "e537810058"
+   ],
+   "prompt_sha": "0a1e839d7b9d",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not contain information regarding the completion of an Environmental Impact Assessment (EIA) for this project.",
+    "citations": [],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 413.0,
+   "eval_count": 64,
+   "prompt_eval_count": 2338
+  },
+  {
+   "id": "cdb-illinois-beach:illinois-beach-state-park-sh:41",
+   "question": "What is the status of the Regulatory Approval process? Has the Joint Permit Application that was included with the RFP been submitted yet?",
+   "official_answer": "Joint Permit Applications have been submitted to the USACE, Illinois DNR and Illinois EPA based on the bridging documents. The pre-filing meeting request for CleanWater Act Section 401 Certification has been received by the Illinois EPA (dated May 13, 2021).",
+   "discipline": null,
+   "retrieved": [
+    "a156c59f52",
+    "ae879ed6b1",
+    "c48da7283b",
+    "d897188a40",
+    "ff6fe3416d",
+    "397f0bff0d"
+   ],
+   "prompt_sha": "d19d6c8c7a43",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not contain information regarding the current status of the Regulatory Approval process or the submission status of the Joint Permit Application.",
+    "citations": [],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 396.3,
+   "eval_count": 67,
+   "prompt_eval_count": 2238
+  },
+  {
+   "id": "cdb-illinois-beach:illinois-beach-state-park-sh:42",
+   "question": "Can the CDB please clarify the elements of the project the DB Entity will hold performance liability for? Presumably the CDB will hold the performance liability for shoreline stability/morphology and user safety given that they have fixed the alignment of the structures? Will the Contract Documents provide additional clarity regarding which documents provided by the CDB can be \u201crelied upon\u201d by the DB Entity vs those that are for \u201cinformation only\u201d? We assume all \u201crelied upon\u201d documents will be provided signed and sealed by a PE?",
+   "official_answer": "\"Relied upon\" documents include the Drawings and Specifications provided in the bridging documents. All other documents provided in the bridging documents are for \"information only.\" Proprietary meetings are intended to discuss and review designs that deviate from \"relied upon\" information to confirm that deviations meet the project goals and objectives.",
+   "discipline": null,
+   "retrieved": [
+    "a01ba2c08e",
+    "37ad355708",
+    "0dc3485820",
+    "0679c60d1c",
+    "f346a43290",
+    "0a8f154f27"
+   ],
+   "prompt_sha": "26d725791fb8",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not specify the exact elements of performance liability or the distinction between 'relied upon' and 'information only' documents. The DB Entity is defined as having responsibility within a single contract for the furnishing of architecture, engineering, land surveying, and related services, as well as labor, materials, and equipment.",
+    "citations": [
+     {
+      "piece": "0679c60d1c",
+      "quote": "\"Design-build\" means a delivery system that provides responsibility within a single contract for the furnishing of architecture, engineering, land surveying and related services as required, and the labor, materials, equipment, and other construction services for the project."
+     }
+    ],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 466.6,
+   "eval_count": 185,
+   "prompt_eval_count": 2397
+  },
+  {
+   "id": "cdb-illinois-beach:illinois-beach-state-park-sh:43",
+   "question": "During the Phase I qualification process the CDB indicated that \"Complete numerical and physical hydraulic lab studies have been performed and will be made available in Phase II\". Can all background information be made available as soon as possible, preferrable prior to the meetings on July 13th? Site investigations (surveys, sediment sampling, subsurface investigations, etc). Coastal analyses \u2013 waves, water levels, currents, sediment transport, ice, numerical and physical model study reports Watershed hydrology and hydraulic modeling and analyses d. Environmental impact and permitting information",
+   "official_answer": "All available background information have been provided for download online at: Design - Build Projects . Requests for CAD survey and plan files require signature of SmithGroup's DESIGN-BUILDER ELECTRONIC/DATA/DIGITAL FILES AGREEMENT prior to release. Please email CDB.102-311-099@illinois.gov for DESIGN-BUILDER ELECTRONIC/DATA/DIGITAL FILES AGREEMENT.",
+   "discipline": null,
+   "retrieved": [
+    "0a8f154f27",
+    "ae879ed6b1",
+    "d897188a40",
+    "0dadfc1193",
+    "c788f4cfe3",
+    "821c142a2c"
+   ],
+   "prompt_sha": "ecb2d1a4d7c6",
+   "output": {
+    "decision": "other",
+    "answer": "The RFP indicates that a bridging document containing a topographic survey and geotechnical report is available, and the REVIT BIM model will be provided as part of the Phase II RFP process. However, the specific request for all background information (including coastal analyses and watershed modeling) to be provided prior to the July 13th meetings is not explicitly confirmed in the provided excerpts.",
+    "citations": [
+     {
+      "piece": "ae879ed6b1",
+      "quote": "a bridging document which contains technical specifications, a topographic survey, a geotechnical report, a boundary survey (when appropriate), and CDB requirements."
+     },
+     {
+      "piece": "ae879ed6b1",
+      "quote": "In addition to these documents the REVIT BIM model will be made available to the selected offerors as part of the Phase II RFP process."
+     }
+    ],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 498.3,
+   "eval_count": 226,
+   "prompt_eval_count": 2474
+  },
+  {
+   "id": "cdb-illinois-beach:illinois-beach-state-park-sh:44",
+   "question": "We understand the CDB will entertain deviations and betterments. Would the CDB prefer a project that 1) replicates the bridging documents as closely as possible while also matching the available budget, 2) utilizes deviations to decrease cost to the extent possible (final project under budget), 3) utilizes deviations to the extent possible + betterments to match the available budget?",
+   "official_answer": "Use Deviations to reduce the overall cost of the project as needed and/or use Betterments to maximize the available budget.",
+   "discipline": null,
+   "retrieved": [
+    "07e3210177",
+    "cee7778dd5",
+    "661de67a46",
+    "ff6fe3416d",
+    "f2ebd18867",
+    "4956bd9146"
+   ],
+   "prompt_sha": "42c8bc3df112",
+   "output": {
+    "decision": "other",
+    "answer": "The CDB's goal is to award the project within its design-build cost limitation and encourages innovative, creative, or cost-saving proposals that meet or exceed minimum requirements. While the CDB evaluates Betterments based on desirability and value, and allows Deviations to achieve cost limitations or address technical flaws, the specific preference among your three scenarios is not explicitly ranked in the provided documents.",
+    "citations": [
+     {
+      "piece": "cee7778dd5",
+      "quote": "The CDB\u2019s goal to award the project within its design build cost limitation"
+     },
+     {
+      "piece": "cee7778dd5",
+      "quote": "Innovative, creative, or cost saving proposals that meet or exceed these requirements are encouraged and will receive consideration"
+     },
+     {
+      "piece": "07e3210177",
+      "quote": "The CDB reserves the right to accept or reject a Betterment based on desirability and project needs."
+     },
+     {
+      "piece": "07e3210177",
+      "quote": "The Offeror shall provide a list of all other deviations, deemed necessary by the Offeror to achieve cost limitations"
+     }
+    ],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 483.8,
+   "eval_count": 309,
+   "prompt_eval_count": 2224
+  },
+  {
+   "id": "cdb-illinois-beach:illinois-beach-state-park-sh:45",
+   "question": "Will the CDB elaborate with respect to the planned payment method, specifically will payment be based upon a guaranteed maximum price, firm fixed price, cost plus, remeasurable quantities, etc.",
+   "official_answer": "This RFP is for a Firm-Fixed Price Contract except as otherwise explicitly noted.",
+   "discipline": null,
+   "retrieved": [
+    "5529d77b04",
+    "4956bd9146",
+    "6a61a93e03",
+    "ff6fe3416d",
+    "e7e0383bfb",
+    "83b0d491bb"
+   ],
+   "prompt_sha": "1dacd5628e08",
+   "output": {
+    "decision": "yes",
+    "answer": "The CDB will award a firm fixed-price contract to the responsible Offeror whose proposal offers the best overall value to the CDB.",
+    "citations": [
+     {
+      "piece": "6a61a93e03",
+      "quote": "The CDB will award a firm fixed-price contract to that responsible Offeror"
+     }
+    ],
+    "needs_person": false,
+    "route": "owner"
+   },
+   "seconds": 391.8,
+   "eval_count": 115,
+   "prompt_eval_count": 2137
+  }
+ ]
+}

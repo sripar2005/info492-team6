@@ -1,0 +1,1613 @@
+{
+ "model": "gemma4:12b",
+ "project": "cdb-elgin-power-plant",
+ "search": "hybrid",
+ "embed_model": "qwen3-embedding:0.6b",
+ "k": 6,
+ "system_prompt": "You answer contractors' requests for information (RFIs) on a public construction project, for the owner and design team.\nUse ONLY the document excerpts provided. Each excerpt has an id.\nReturn JSON only, with these keys:\n  \"decision\": \"yes\" if the answer to the question is yes/confirmed, \"no\" if it is no/not required/not allowed, otherwise \"other\".\n  \"answer\": a short, direct response (1-3 sentences) as the owner or design team would write it.\n  \"citations\": a list of {\"piece\": \"<excerpt id>\", \"quote\": \"<4 to 30 words copied exactly from that excerpt>\"} that support the answer. Empty if nothing in the excerpts applies.\n  \"needs_person\": true if the excerpts don't settle it and the architect, engineer or owner must decide or supply new information.\n  \"route\": \"architect/engineer\" for design and technical questions, \"owner\" for contract, bidding, schedule and commercial questions.\nNever cite an id that was not provided. Never invent section numbers.",
+ "ran": "2026-12-04T07:55:32Z",
+ "complete": true,
+ "rows": [
+  {
+   "id": "cdb-elgin-power-plant:replace-power-plant-at-elgin:1",
+   "question": "SECTION 00 51 01 \u2013 PHASE I EVALUATION, .1 General states the submittal shall not exceed seventy-five (75) pages. Can you please clarify which sections will count towards the page limit?",
+   "official_answer": "See the page limitation requirements for Section 2 (Page 9 of the RFP) and Section 3 (Page 10 of the RFP) for specific limitations. Section 1 is not included in the 75 page maximum.",
+   "discipline": null,
+   "retrieved": [
+    "2e3715e3c1",
+    "bbc05c1587",
+    "4f4710dc8d",
+    "6bff3efb9d",
+    "094ba5ab1a",
+    "eb221379ef"
+   ],
+   "prompt_sha": "e94f4e97816e",
+   "output": {
+    "decision": "yes",
+    "answer": "The page limit includes all appendices, charts, graphs, diagrams, tables, and photographs. However, the Table of Contents and Tab indexes do not count toward the page limitation.",
+    "citations": [
+     {
+      "piece": "bbc05c1587",
+      "quote": "Table of Contents and Tab indexes do not count toward page limitation."
+     },
+     {
+      "piece": "bbc05c1587",
+      "quote": "The page limits include all appendices, charts, graphs, diagrams, tables, photographs, etc. except as noted elsewhere in the instructions."
+     }
+    ],
+    "needs_person": false,
+    "route": "owner"
+   },
+   "seconds": 288.5,
+   "eval_count": 173,
+   "prompt_eval_count": 2235
+  },
+  {
+   "id": "cdb-elgin-power-plant:replace-power-plant-at-elgin:2",
+   "question": "The RFP indicates an Authorized to Proceed date of 03/15/2022 with 568 days allowed to achieve project Substantial Completion (October 4, 2023). This differs from the project schedule included at the end of the Basis of Design documents. Please confirm that the 03/15/2022 date is tied to the start of the 568 calendar days allowed for the project to achieve Substantial Completion.",
+   "official_answer": "The dates in the RFP should be used at this time (they have no impact on Phase I submittals). If correction is required, it will be made by Amendment after the completion of Phase I of the procurement.",
+   "discipline": null,
+   "retrieved": [
+    "ed4bfe1fcf",
+    "c9fef865db",
+    "8a9c04f287",
+    "8b7b375bd3",
+    "cb5da297a9",
+    "2eab538947"
+   ],
+   "prompt_sha": "7008f633e84d",
+   "output": {
+    "decision": "yes",
+    "answer": "The project must be completed within 568 calendar days from the Authorization to Proceed (ATP). The RFP specifies March 15, 2022, as the tentative ATP date for schedule development.",
+    "citations": [
+     {
+      "piece": "ed4bfe1fcf",
+      "quote": "Complete the entire work, to include design and construction though Substantial Completion, ready for use not later than 568 calendar days after (ATP)"
+     },
+     {
+      "piece": "c9fef865db",
+      "quote": "Time available for design and construction to achieve Substantial Completion: 568 days from Authorization to Proceed."
+     },
+     {
+      "piece": "8a9c04f287",
+      "quote": "The tentative Authorization to Proceed (ATP) date to be used in the development of the Schedule is March 15, 2022."
+     }
+    ],
+    "needs_person": false,
+    "route": "owner"
+   },
+   "seconds": 319.4,
+   "eval_count": 252,
+   "prompt_eval_count": 2411
+  },
+  {
+   "id": "cdb-elgin-power-plant:replace-power-plant-at-elgin:3",
+   "question": "We are interested in using a firm that has both design and construction divisions. Is it acceptable for this firm to serve in both design and construction roles within our overall D/B team?",
+   "official_answer": "Yes, provided that they are pre-qualified as both an A/E Design Firm AND a Contractor. Work attributable to this form for design and construction will have to be documented separately with no overlap so that a clear representation of their work in each area is clearly identifiable and defined.",
+   "discipline": null,
+   "retrieved": [
+    "d3a634d2ae",
+    "6bff3efb9d",
+    "186307dc88",
+    "7e3ce1a194",
+    "cc274aa2bb",
+    "585cbdb0d5"
+   ],
+   "prompt_sha": "bc6d7363ab57",
+   "output": {
+    "decision": "yes",
+    "answer": "Yes, it is acceptable. The RFP states that no distinction is made between formally organized design-build entities and project-specific design-build associations, and both are referred to as the design-build offeror or entity.",
+    "citations": [
+     {
+      "piece": "cc274aa2bb",
+      "quote": "no distinction is made between formally organized design-build entities and project-specific design-build associations"
+     }
+    ],
+    "needs_person": false,
+    "route": "owner"
+   },
+   "seconds": 287.0,
+   "eval_count": 135,
+   "prompt_eval_count": 2376
+  },
+  {
+   "id": "cdb-elgin-power-plant:replace-power-plant-at-elgin:4",
+   "question": "Following today\u2019s walk-through, our firm was hoping to get some clarification regarding asbestos removal. Our understanding is there is an \u201calternate\u201d for asbestos removal\u2014is that correct? The PM indicated that is not in scope for this project, but we were looking to confirm.",
+   "official_answer": "This work is currently included in the bridging documents as an alternate bid. Unless it is removed by Amendment to the RFP a price should be provided in your proposal.",
+   "discipline": null,
+   "retrieved": [
+    "aa8dcb23d9",
+    "7b0c9005b7",
+    "8626ebf9d8",
+    "4d0827521a",
+    "26d2d9889b",
+    "0b42dc1533"
+   ],
+   "prompt_sha": "e7c887f66ef8",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documentation does not contain information regarding an asbestos removal alternate or the specific scope of asbestos removal for this project. Please refer to the Project Manager for confirmation on the scope of work.",
+    "citations": [],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 277.0,
+   "eval_count": 78,
+   "prompt_eval_count": 2372
+  },
+  {
+   "id": "cdb-elgin-power-plant:replace-power-plant-at-elgin:5",
+   "question": "Does the Quality Control Manager need to be a dedicated full-time project member? Please state if there are any specific qualifications needed for this position.",
+   "official_answer": "A Quality Control Manager does not need to be a dedicated full-time project member. However, the DB Contractor is responsible for a quality product, meeting all requirements of the bridging documents. This may be multiple people of various skillsets.",
+   "discipline": null,
+   "retrieved": [
+    "340e9ab8cf",
+    "475e9ac33d",
+    "d3a634d2ae",
+    "585cbdb0d5",
+    "488f53af18",
+    "cb5da297a9"
+   ],
+   "prompt_sha": "e8c4f862e599",
+   "output": {
+    "decision": "other",
+    "answer": "The RFP requires a clear identification of personnel responsible for quality control and a specific description of their tasks and functions. The quality control group must be separate and apart from the personnel performing the construction.",
+    "citations": [
+     {
+      "piece": "340e9ab8cf",
+      "quote": "identification of the personnel responsible for quality control and a clear policy establishing their authority. The quality control group shall be separate and apart from (not the same as) the people that are doing the construction."
+     },
+     {
+      "piece": "488f53af18",
+      "quote": "A clear identification of the personnel responsible for quality control and a clear policy establishing their authority. The quality control group shall be separate and apart from (not the same as) the people that are doing the construction."
+     }
+    ],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 290.6,
+   "eval_count": 221,
+   "prompt_eval_count": 2239
+  },
+  {
+   "id": "cdb-elgin-power-plant:replace-power-plant-at-elgin:6",
+   "question": "The Basis of Design requests Alternate #2: Asbestos Abatement of the Existing Power Plant. During the walk-thrus, it was communicated that this alternate will likely be removed and procured as a separate project. Please confirm this is accurate. If it is to remain in the project, will the State maintain chain of custody of the asbestos material? In other words, the D/B team would price and manage the scope, while the asbestos contract itself would be issued and held direct by the State. It is our preference that this alternate be removed or not required for a responsive bid.",
+   "official_answer": "This work is currently included in the bridging documents as an alternate bid. Unless it is removed by Amendment to the RFP a price should be provided in your proposal.",
+   "discipline": null,
+   "retrieved": [
+    "bf316d34dc",
+    "db565436f6",
+    "81afeaf273",
+    "7b0c9005b7",
+    "add78a6a22",
+    "aa8dcb23d9"
+   ],
+   "prompt_sha": "0540580a33ba",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not contain information regarding the removal of Alternate #2 (Asbestos Abatement) or the specific chain of custody arrangements for asbestos material. Please consult with the project manager or the State to confirm these details.",
+    "citations": [],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 323.0,
+   "eval_count": 86,
+   "prompt_eval_count": 2747
+  },
+  {
+   "id": "cdb-elgin-power-plant:replace-power-plant-at-elgin:7",
+   "question": "In Section 9.3.3 it is identified in Scenario 3 that the facility could be permitted for up to 93,000 gallons / year of diesel fuel usage. Have there been previous concerns or documented issues of natural gas shortages at the facility? If there have been only minor natural gas supply issues, how much adjustment to the diesel fuel usage is the Elgin facility willing to reduce?",
+   "official_answer": "The fuel usage and operating limits in Sec 9.3.3 proposed permitting Scenario 3 are to illustrate a permitting scenario for backup electrical generation that maintains the facility wide NOx emissions for a synthetic minor operating permit, or a Federally Enforceable State Operating Permit (FESOP).\u00a0 The equipment selection and permitting are the responsibility of the DB contractor.",
+   "discipline": null,
+   "retrieved": [
+    "add78a6a22",
+    "6bff3efb9d",
+    "bf316d34dc",
+    "f0ca1874ea",
+    "bf23dc0867",
+    "79d1f9ba39"
+   ],
+   "prompt_sha": "f05d722956bc",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not contain information regarding previous natural gas shortages at the facility or the owner's willingness to adjust diesel fuel usage limits. Please refer to the bridging documents or contact the CDB for specific historical data and policy on fuel usage adjustments.",
+    "citations": [],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 320.6,
+   "eval_count": 90,
+   "prompt_eval_count": 2681
+  },
+  {
+   "id": "cdb-elgin-power-plant:replace-power-plant-at-elgin:8",
+   "question": "Given the potential for significant usage of diesel fuel at the facility, is there a high level of confidence that emissions control systems are not required? Specifically around the reciprocating engines where an urea or ammonia based SCR system may be needed for NOx control?",
+   "official_answer": "See Specification 26 32 13-13 \u2013 Diesel Engine-Driven Generators and 26 32 13-16 \u2013 Natural Gas Engine Generator for the system requirements. The equipment selection and permitting are the responsibility of the DB contractor.",
+   "discipline": null,
+   "retrieved": [
+    "3c740b34c3",
+    "49f47d100a",
+    "2709893e20",
+    "3e37e541c3",
+    "f0ca1874ea",
+    "474c02d2ad"
+   ],
+   "prompt_sha": "368383c669c9",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not specify whether emissions control systems or SCR systems are required for the reciprocating engines. The contractor is required to provide an environmental compliance plan and describe the proposed management program for all environmental issues.",
+    "citations": [
+     {
+      "piece": "2709893e20",
+      "quote": "Describe your team\u2019s approach to environmental compliance and the proposed management program to be used for the tracking, management and compliance of all environmental issues."
+     }
+    ],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 278.4,
+   "eval_count": 145,
+   "prompt_eval_count": 2245
+  },
+  {
+   "id": "cdb-elgin-power-plant:replace-power-plant-at-elgin:9",
+   "question": "Given the volume of gas used for this project, will Elgin Mental Health require a gas detection system tied to an emergency shutdown system in case of mechanical failure?",
+   "official_answer": "Boiler and generator installation shall follow NFPA 37, 54, and 85 including providing gas detection.",
+   "discipline": null,
+   "retrieved": [
+    "3c740b34c3",
+    "bf316d34dc",
+    "769345db89",
+    "c5ee6214be",
+    "f0ca1874ea",
+    "2709893e20"
+   ],
+   "prompt_sha": "c7852a3a10ed",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not specify whether a gas detection system tied to an emergency shutdown system is required. The documents require the design to comply with applicable life safety and fire protection codes.",
+    "citations": [
+     {
+      "piece": "3c740b34c3",
+      "quote": "Provide certification by the fire protection engineer that the building design shall comply with the life safety/fire protection provisions of the applicable codes."
+     }
+    ],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 290.0,
+   "eval_count": 137,
+   "prompt_eval_count": 2379
+  },
+  {
+   "id": "cdb-elgin-power-plant:replace-power-plant-at-elgin:10",
+   "question": "Can Elgin Mental Health confirm the number of fuel storage tanks as part of this project? It is our understanding there will be 1 x 300 gallon diesel tank, 1 x 300 gallon gasoline tank, 1 x 600 gallon diesel tank, and 2 x 10,000 gallon diesel tanks.",
+   "official_answer": "See drawing H-5 for the number and size of fuel tanks.",
+   "discipline": null,
+   "retrieved": [
+    "add78a6a22",
+    "c5ee6214be",
+    "769345db89",
+    "bf316d34dc",
+    "094ba5ab1a",
+    "f0ca1874ea"
+   ],
+   "prompt_sha": "ab1655a4d51b",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not specify the exact number or capacity of fuel storage tanks for this project. The RFP requires the offeror to provide a detailed description of key support systems, including fuel oil quantity and equipment to be served, as part of the design submittal.",
+    "citations": [
+     {
+      "piece": "f0ca1874ea",
+      "quote": "Detailed description of key support systems including, but not limited to, ... fuel oil (quantity, and equipment to be served)"
+     }
+    ],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 333.7,
+   "eval_count": 151,
+   "prompt_eval_count": 2667
+  },
+  {
+   "id": "cdb-elgin-power-plant:replace-power-plant-at-elgin:11",
+   "question": "Will process wastewater be handled as part of the scope of this project or process wastewater be handled by other systems at Elgin Mental Health?",
+   "official_answer": "The process wastewater will be handled as part of the scope of this project.",
+   "discipline": null,
+   "retrieved": [
+    "bf316d34dc",
+    "769345db89",
+    "c5ee6214be",
+    "add78a6a22",
+    "3e37e541c3",
+    "8b7b375bd3"
+   ],
+   "prompt_sha": "0e4be693669d",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not specify whether process wastewater is included in the project scope or handled by existing systems. The documents mention that the design narrative should describe sewage pumps and general utility layouts, but do not define the specific scope for process wastewater.",
+    "citations": [
+     {
+      "piece": "3e37e541c3",
+      "quote": "Design Narrative shall describe general utility layout with connection points, general size calculations, valve fittings, sewage pumps, sump pumps, etc. as required for this project."
+     }
+    ],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 323.9,
+   "eval_count": 155,
+   "prompt_eval_count": 2558
+  },
+  {
+   "id": "cdb-elgin-power-plant:replace-power-plant-at-elgin:12",
+   "question": "There is an alternate for full abatement of the existing power house. Phase 2 is to provide cost for abatement and design. Correct?",
+   "official_answer": "Cost for abatement of the existing power plant is to be provided as an Alternate.",
+   "discipline": null,
+   "retrieved": [
+    "094ba5ab1a",
+    "add78a6a22",
+    "db565436f6",
+    "bf316d34dc",
+    "8b7b375bd3",
+    "354e220027"
+   ],
+   "prompt_sha": "5fcfbb139d23",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not contain information regarding an alternate for full abatement of the existing power house or specific requirements for Phase 2 cost and design for abatement.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 310.2,
+   "eval_count": 74,
+   "prompt_eval_count": 2656
+  },
+  {
+   "id": "cdb-elgin-power-plant:replace-power-plant-at-elgin:13",
+   "question": "Will CDB accept a direct contract with Asbestos contractor?",
+   "official_answer": "No.",
+   "discipline": null,
+   "retrieved": [
+    "81afeaf273",
+    "16294bba22",
+    "a3345e9155",
+    "d325c3bb4a",
+    "cc274aa2bb",
+    "27f9bd210b"
+   ],
+   "prompt_sha": "4acfbe05281c",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not specify whether CDB allows a direct contract with an asbestos contractor. The documents focus on bid acceptance, rights and responsibilities, and subcontractor disclosure requirements.",
+    "citations": [],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 286.9,
+   "eval_count": 75,
+   "prompt_eval_count": 2390
+  },
+  {
+   "id": "cdb-elgin-power-plant:replace-power-plant-at-elgin:14",
+   "question": "Bridging Documents indicate there are asbestos surveys. Please provide all asbestos survey\u2019s that are available.",
+   "official_answer": "This has been posted to CDB Website. (Please see link above.)",
+   "discipline": null,
+   "retrieved": [
+    "7e3ce1a194",
+    "add78a6a22",
+    "9f9170df66",
+    "b6cf07fcd9",
+    "d2d83c573f",
+    "eb221379ef"
+   ],
+   "prompt_sha": "7890da0963de",
+   "output": {
+    "decision": "other",
+    "answer": "The provided excerpts do not contain information regarding the availability or provision of asbestos surveys. Please contact the project team to request these specific documents.",
+    "citations": [],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 236.9,
+   "eval_count": 68,
+   "prompt_eval_count": 2043
+  },
+  {
+   "id": "cdb-elgin-power-plant:replace-power-plant-at-elgin:15",
+   "question": "Will the alternate include removal of all the existing boilers?",
+   "official_answer": "Boilers may be removed completely or dismantled to remove any asbestos.",
+   "discipline": null,
+   "retrieved": [
+    "610ce50aef",
+    "0b42dc1533",
+    "d2d83c573f",
+    "186307dc88",
+    "aa8dcb23d9",
+    "b58fdea592"
+   ],
+   "prompt_sha": "940d2de8445e",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not specify whether the alternate includes the removal of all existing boilers. Please refer to the specific alternate description in the project documents.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 249.7,
+   "eval_count": 72,
+   "prompt_eval_count": 2118
+  },
+  {
+   "id": "cdb-elgin-power-plant:replace-power-plant-at-elgin:16",
+   "question": "Eliminate Applied Fireproofing: Type IIB construction, yet applied fireproofing is specified. Where is this used on the project?",
+   "official_answer": "The D-B Entity's A/E will be responsible for confirming with the codes that the proper fire rating is maintained for the spaces required",
+   "discipline": null,
+   "retrieved": [
+    "3c740b34c3",
+    "49f47d100a",
+    "474c02d2ad",
+    "6bff3efb9d",
+    "d3a634d2ae",
+    "d2d83c573f"
+   ],
+   "prompt_sha": "fbed63d49f3c",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not specify the locations for applied fireproofing or confirm its necessity given the Type IIB construction. The offeror is required to provide a Fire Resistance Statement detailing the proposed method of meeting fire resistance criteria for all portions of the structural system.",
+    "citations": [
+     {
+      "piece": "474c02d2ad",
+      "quote": "State the required fire resistance criteria for all portions of the structural system and the proposed method of meeting these requirements."
+     }
+    ],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 282.5,
+   "eval_count": 147,
+   "prompt_eval_count": 2244
+  },
+  {
+   "id": "cdb-elgin-power-plant:replace-power-plant-at-elgin:17",
+   "question": "The bridging documents indicate that telecom and fiber are to be brought from the Rehab building (BR110) and the box and conduit is to be provided in the new power house. Please confirm that Phase 2 is not to provide any cabling / fiber from the rehab building to the new power house nor any racks in the IT room within the building.",
+   "official_answer": "Bid shall include providing a new fiber optic line from Rehab to the new plant in a 4\" conduit. Racks and final connection to be by User.",
+   "discipline": null,
+   "retrieved": [
+    "49f47d100a",
+    "390d6d1dac",
+    "add78a6a22",
+    "bf316d34dc",
+    "354e220027",
+    "7e3ce1a194"
+   ],
+   "prompt_sha": "cc532ae179cc",
+   "output": {
+    "decision": "other",
+    "answer": "The provided excerpts do not contain specific information regarding the scope of cabling, fiber, or racks for Phase 2. Please refer to the bridging documents for specific requirements regarding the Rehab building (BR110) and the new power house.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 325.5,
+   "eval_count": 91,
+   "prompt_eval_count": 2686
+  },
+  {
+   "id": "cdb-elgin-power-plant:replace-power-plant-at-elgin:18",
+   "question": "Can we get a clarification from CDB about the difference between \u201clist of specifications\u201d and \u201cOutline Specifications\u201d, and why one discipline has one over the other.",
+   "official_answer": "A list of specifications is essentially a Table of Contents of the proposed specification sections whereas an outline specification, where required, is a brief description of the main components to be used in construction. They should be described in sufficient detail to allow the cost consultant to prepare some approximate quantities.",
+   "discipline": null,
+   "retrieved": [
+    "b58fdea592",
+    "7e3ce1a194",
+    "3e37e541c3",
+    "49f47d100a",
+    "4f4710dc8d",
+    "bbc05c1587"
+   ],
+   "prompt_sha": "137d386926c8",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not define the difference between a 'list of specifications' and 'Outline Specifications,' nor do they explain why different disciplines may have different requirements. The documents only instruct the Offeror to provide a list of titles of specifications proposed for use in the design if the section is not provided in the RFP.",
+    "citations": [
+     {
+      "piece": "3e37e541c3",
+      "quote": "Outline Specifications. Provide a list of specifications proposed for use in the design, if the section is not provided in this RFP."
+     },
+     {
+      "piece": "49f47d100a",
+      "quote": "Specifications. Provide a list of titles of specifications proposed for use in the design, if the section is not provided in the RFP."
+     }
+    ],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 308.5,
+   "eval_count": 218,
+   "prompt_eval_count": 2323
+  },
+  {
+   "id": "cdb-elgin-power-plant:replace-power-plant-at-elgin:19",
+   "question": "The documents and drawings call out various boiler and system pressures for the generation or distribution of steam. We will be moving Boiler #4 from the existing plant which is currently running at a set pressure. We will be procuring three new boilers designed for a set pressure. What steam pressure are you requiring for the common header in the new central plant which will then dictate how equipment is sized and design for?",
+   "official_answer": "Operating pressure 140 psig.",
+   "discipline": null,
+   "retrieved": [
+    "f0ca1874ea",
+    "474c02d2ad",
+    "c5ee6214be",
+    "49f47d100a",
+    "390d6d1dac",
+    "3c740b34c3"
+   ],
+   "prompt_sha": "2bf14a8b35ab",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not specify the required steam pressure for the common header in the new central plant. Please provide the specific pressure requirements to ensure proper equipment sizing and design.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 277.7,
+   "eval_count": 77,
+   "prompt_eval_count": 2368
+  },
+  {
+   "id": "cdb-elgin-power-plant:replace-power-plant-at-elgin:20",
+   "question": "It is not clear who has responsibility for the IEPA Air Permit. Usually, the Owner holds this role since it ultimately is signatory for the document which remains with the operational owner of the plant emissions. Since the documents call out the possibility of taking operational limits or a synthetic minor, I do not feel those operational decisions should be delegated for the contractor to manage. Please clarify who holds the role of writing and submission of the air permit.",
+   "official_answer": "The DB A/E is responsible for coordinating with CDB and User to provide permitting documents as required for application.",
+   "discipline": null,
+   "retrieved": [
+    "2709893e20",
+    "8417fa0fe1",
+    "475e9ac33d",
+    "7e3ce1a194",
+    "340e9ab8cf",
+    "bf316d34dc"
+   ],
+   "prompt_sha": "1eac4fe9715b",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not explicitly state who is responsible for the writing and submission of the IEPA Air Permit. However, the RFP requires the contractor to submit a detailed environmental compliance plan identifying all required permits and their management program.",
+    "citations": [
+     {
+      "piece": "2709893e20",
+      "quote": "Develop a detailed environmental compliance plan identifying all environmental and construction type permits required"
+     }
+    ],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 313.5,
+   "eval_count": 133,
+   "prompt_eval_count": 2533
+  },
+  {
+   "id": "cdb-elgin-power-plant:replace-power-plant-at-elgin:21",
+   "question": "Acceptable manufacturers. We are looking at Square D as an acceptable mfr but the bridging documents did not include them. We need to make sure that we are not limited to the listed mfrs in the bridge documents or that Square D is not considered a deviation by Stanley (I see that Eaton prepared the drawings for Stanley directly with minimal edit). Square D will not participate without assurances.",
+   "official_answer": "Manufacturers listed in the bridging documents are included to establish a baseline expectation of quality. Unless the bridging documents specifically indicate that only the listed product is acceptable.",
+   "discipline": null,
+   "retrieved": [
+    "84ed425592",
+    "7e3ce1a194",
+    "1cad11c45d",
+    "793855c74a",
+    "186307dc88",
+    "354e220027"
+   ],
+   "prompt_sha": "e787caa6e3af",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not specify a list of approved manufacturers or state whether Square D is an acceptable deviation from the bridging documents. The RFP allows for the proposal of cost reduction ideas or deviations during specific meetings, but technical manufacturer approvals are not detailed in these excerpts.",
+    "citations": [
+     {
+      "piece": "186307dc88",
+      "quote": "Also included is a bridging document which contains technical specifications"
+     },
+     {
+      "piece": "354e220027",
+      "quote": "give the Design-Build Entity an opportunity to vet cost reduction ideas with the using agency and CDB to determine whether or not they should be pursued as a deviation"
+     }
+    ],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 318.7,
+   "eval_count": 198,
+   "prompt_eval_count": 2390
+  },
+  {
+   "id": "cdb-elgin-power-plant:replace-power-plant-at-elgin:22",
+   "question": "Please provide the product data and cut sheets for the existing 1200T boiler (and accessories, as applicable) listed as being relocated by the DBC to the new facility.",
+   "official_answer": "This has been posted to CDB Website. (Please see link above.)",
+   "discipline": null,
+   "retrieved": [
+    "b58fdea592",
+    "f0ca1874ea",
+    "390d6d1dac",
+    "3c740b34c3",
+    "c5ee6214be",
+    "aa8dcb23d9"
+   ],
+   "prompt_sha": "3b815b1756a2",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not contain the specific product data or cut sheets for the existing 1200T boiler. The RFP requirements focus on submission instructions, design narratives, and evaluation criteria rather than providing existing equipment specifications.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 277.0,
+   "eval_count": 88,
+   "prompt_eval_count": 2321
+  },
+  {
+   "id": "cdb-elgin-power-plant:replace-power-plant-at-elgin:23",
+   "question": "Please provide the Revit project files as presented in the project prebid meeting.",
+   "official_answer": "Files have been distributed directly to the shortlisted teams via state file transfer site and Stanley's BOX account.",
+   "discipline": null,
+   "retrieved": [
+    "8b7b375bd3",
+    "2087c5eed3",
+    "add78a6a22",
+    "354e220027",
+    "3e37e541c3",
+    "186307dc88"
+   ],
+   "prompt_sha": "25afb3234fbe",
+   "output": {
+    "decision": "no",
+    "answer": "The Revit BIM model will be made available to the selected offerors as part of the Phase II RFP process, rather than at the pre-proposal meeting.",
+    "citations": [
+     {
+      "piece": "186307dc88",
+      "quote": "the REVIT BIM model will be made available to the selected offerors as part of the Phase II RFP process."
+     }
+    ],
+    "needs_person": false,
+    "route": "owner"
+   },
+   "seconds": 304.3,
+   "eval_count": 126,
+   "prompt_eval_count": 2494
+  },
+  {
+   "id": "cdb-elgin-power-plant:replace-power-plant-at-elgin:24",
+   "question": "Please provide the Output Capacity in Gallons per Minute per RO unit for the existing RO system?",
+   "official_answer": "Each RO unit produces 6 gallons of conditioned water per minute.",
+   "discipline": null,
+   "retrieved": [
+    "f0ca1874ea",
+    "390d6d1dac",
+    "49f47d100a",
+    "2e3715e3c1",
+    "610ce50aef",
+    "3c740b34c3"
+   ],
+   "prompt_sha": "7208bc39296b",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not contain information regarding the Output Capacity in Gallons per Minute per RO unit for the existing RO system.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 266.5,
+   "eval_count": 68,
+   "prompt_eval_count": 2302
+  },
+  {
+   "id": "cdb-elgin-power-plant:replace-power-plant-at-elgin:25",
+   "question": "Please confirm that there are 2 RO Units in the existing central plant operating now.",
+   "official_answer": "This is confirmed.",
+   "discipline": null,
+   "retrieved": [
+    "add78a6a22",
+    "d992e2f6ae",
+    "769345db89",
+    "c5ee6214be",
+    "aa8dcb23d9",
+    "186307dc88"
+   ],
+   "prompt_sha": "81b927dfdfb9",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not contain information regarding the specific number of RO Units in the existing central plant. Please refer to the site visit or the provided REVIT BIM model for technical details.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 285.7,
+   "eval_count": 80,
+   "prompt_eval_count": 2418
+  },
+  {
+   "id": "cdb-elgin-power-plant:replace-power-plant-at-elgin:26",
+   "question": "In the current RFP, CBD has asked for the bidders to provide an alternate price (Alternate #2) to provide asbestos abatement of the old power plant. Section 9 (Environmental) of the Basis of Design references the following documents: 1) Phase 1 Environmental Site Assessment 2) Phase 2 Environmental Site Assessment 3) ACM Report \"ACM-R2\", by C&W Bradley, P.C., dated January 31, 1996 4) ACM Report \"ACM-R3\", by Environmental Design International, Inc., dated July 1, 2002. We have been unable to locate these documents in the current RFP. Please provide us with these documents.",
+   "official_answer": "This has been posted to CDB Website. (Please see link above.",
+   "discipline": null,
+   "retrieved": [
+    "bf316d34dc",
+    "186307dc88",
+    "add78a6a22",
+    "aa8dcb23d9",
+    "3d298fc26b",
+    "3e37e541c3"
+   ],
+   "prompt_sha": "edb274322e33",
+   "output": {
+    "decision": "other",
+    "answer": "The provided excerpts do not contain the specific environmental reports (Phase 1, Phase 2, and ACM Reports) referenced in the Basis of Design. Please contact the CDB project team directly via the provided email for these documents.",
+    "citations": [
+     {
+      "piece": "bf316d34dc",
+      "quote": "Send inquiries to: CDB.321-055-138@Illinois.Gov"
+     }
+    ],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 346.5,
+   "eval_count": 138,
+   "prompt_eval_count": 2729
+  },
+  {
+   "id": "cdb-elgin-power-plant:replace-power-plant-at-elgin:27",
+   "question": "Please confirm there is no requirement for Access Control (ie: Card Readers) or Security Cameras as part of the scope of this project.",
+   "official_answer": "Card readers and security cameras are not part of the current scope. User shall confirm this is not required.",
+   "discipline": null,
+   "retrieved": [
+    "585cbdb0d5",
+    "4d0827521a",
+    "7b0c9005b7",
+    "90368f5481",
+    "0c38560225",
+    "db565436f6"
+   ],
+   "prompt_sha": "461b6c01bda2",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documentation does not specify the requirements for Access Control or Security Cameras for this project. Please refer to the technical specifications or design documents for these details.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 289.6,
+   "eval_count": 74,
+   "prompt_eval_count": 2433
+  },
+  {
+   "id": "cdb-elgin-power-plant:replace-power-plant-at-elgin:28",
+   "question": "Does the Mechanical scope of work look like it is set up for an offeror to suggest a combined plant with Steam turbines? Is a Combined plant acceptable?",
+   "official_answer": "No. Steam turbines are not desired.",
+   "discipline": null,
+   "retrieved": [
+    "094ba5ab1a",
+    "c5ee6214be",
+    "add78a6a22",
+    "769345db89",
+    "d2d83c573f",
+    "2eab538947"
+   ],
+   "prompt_sha": "603b7468a7cd",
+   "output": {
+    "decision": "other",
+    "answer": "The provided excerpts do not contain specific technical details regarding the mechanical scope of work, steam turbines, or the acceptability of a combined plant. Please refer to the bridging documents or technical specifications for these requirements.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 291.4,
+   "eval_count": 83,
+   "prompt_eval_count": 2459
+  },
+  {
+   "id": "cdb-elgin-power-plant:replace-power-plant-at-elgin:29",
+   "question": "Please provide as-built drawing for the tunnel system on site.",
+   "official_answer": "This has been posted to CDB Website. (Please see link above.)",
+   "discipline": null,
+   "retrieved": [
+    "3e37e541c3",
+    "2eab538947",
+    "49f47d100a",
+    "474c02d2ad",
+    "f0ca1874ea",
+    "7b0c9005b7"
+   ],
+   "prompt_sha": "d0db4ecdd9e6",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not contain as-built drawings for the tunnel system. The RFP requires the contractor to describe methods used to verify the location and extent of underground utilities.",
+    "citations": [
+     {
+      "piece": "3e37e541c3",
+      "quote": "Discuss methods used to verify location and extent of underground."
+     }
+    ],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 271.1,
+   "eval_count": 120,
+   "prompt_eval_count": 2241
+  },
+  {
+   "id": "cdb-elgin-power-plant:replace-power-plant-at-elgin:30",
+   "question": "Please provide any as-builts for any buildings previously building on the proposed site.",
+   "official_answer": "This has been posted to CDB Website. (Please see link above.)",
+   "discipline": null,
+   "retrieved": [
+    "2eab538947",
+    "2087c5eed3",
+    "474c02d2ad",
+    "add78a6a22",
+    "3e37e541c3",
+    "0b42dc1533"
+   ],
+   "prompt_sha": "44ffe15a4eb2",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not state whether as-builts for previous buildings on the site are available or required to be provided. Please contact the design team to confirm if these records exist.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 266.6,
+   "eval_count": 81,
+   "prompt_eval_count": 2247
+  },
+  {
+   "id": "cdb-elgin-power-plant:replace-power-plant-at-elgin:31",
+   "question": "The bridge documents for the power plant indicate a 750 kVA service. Preliminary calcs indicate that this building will require a substantially smaller service. Would a deviation to size the power house service based upon the connected load with 25% future growth be acceptable?",
+   "official_answer": "Acceptable. The power house service transformer can be sized based on connected load with 25% future growth.",
+   "discipline": null,
+   "retrieved": [
+    "390d6d1dac",
+    "f0ca1874ea",
+    "769345db89",
+    "add78a6a22",
+    "610ce50aef",
+    "3e37e541c3"
+   ],
+   "prompt_sha": "371b4805f65e",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not specify whether a deviation from the 750 kVA service size is acceptable. The design-build requirements specify that the contractor must provide a design analysis including the total connected load and resulting kVA demand load, but do not explicitly permit a reduction in the specified service size.",
+    "citations": [
+     {
+      "piece": "390d6d1dac",
+      "quote": "Provide conclusions in the design analysis as related to the total connected load and resulting kVA demand load."
+     }
+    ],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 313.4,
+   "eval_count": 154,
+   "prompt_eval_count": 2461
+  },
+  {
+   "id": "cdb-elgin-power-plant:replace-power-plant-at-elgin:32",
+   "question": "The bridge documents for the power plant indicate a 150 kW natural gas generator at 208 volt. Can this generator be eliminated with the redundant campus generator system being proposed?",
+   "official_answer": "No.\u00a0 The generator is strictly for egress and emergency loads. The goal was to relocate the existing gas generator from the existing power house.",
+   "discipline": null,
+   "retrieved": [
+    "f0ca1874ea",
+    "bf316d34dc",
+    "390d6d1dac",
+    "769345db89",
+    "49f47d100a",
+    "2709893e20"
+   ],
+   "prompt_sha": "c9ec71362bf9",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not specify whether the 150 kW natural gas generator can be eliminated in favor of the redundant campus generator system. Please consult with the design team to confirm if this substitution is permissible under the bridging documents.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 287.3,
+   "eval_count": 89,
+   "prompt_eval_count": 2406
+  },
+  {
+   "id": "cdb-elgin-power-plant:replace-power-plant-at-elgin:33",
+   "question": "Has a combined heat plant utilizing steam for electrical generation being considered by other teams or would CDB accept this type of deviation?",
+   "official_answer": "No. Steam turbines are not desired.",
+   "discipline": null,
+   "retrieved": [
+    "b58fdea592",
+    "610ce50aef",
+    "aa8dcb23d9",
+    "f0ca1874ea",
+    "add78a6a22",
+    "bf316d34dc"
+   ],
+   "prompt_sha": "36b58a8f6e97",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not specify whether a combined heat plant utilizing steam for electrical generation is being considered or if such a deviation is acceptable. Offerors may propose deviations or betterments, which the CDB reserves the right to accept or reject based on desirability and project needs.",
+    "citations": [
+     {
+      "piece": "b58fdea592",
+      "quote": "The CDB reserves the right to accept or reject a Betterment based on desirability and project needs."
+     },
+     {
+      "piece": "b58fdea592",
+      "quote": "The Offeror shall provide a list of all other deviations, deemed necessary by the Offeror to achieve cost limitations or meet statutory requirements"
+     }
+    ],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 324.1,
+   "eval_count": 197,
+   "prompt_eval_count": 2496
+  },
+  {
+   "id": "cdb-elgin-power-plant:replace-power-plant-at-elgin:34",
+   "question": "User Requirements: As the EMHC User tradesmen could be labor union, are there any specific requirements they may have that we should be aware of and can take into consideration as a due-diligence in our Proposal.",
+   "official_answer": "Please refer to the bridging documents and the Project Labor Agreement found at (Please see link above.)",
+   "discipline": null,
+   "retrieved": [
+    "585cbdb0d5",
+    "b6cf07fcd9",
+    "db565436f6",
+    "649ff5fe2c",
+    "43acbfbe46",
+    "c1adf06bbd"
+   ],
+   "prompt_sha": "e6fc07be7e5d",
+   "output": {
+    "decision": "yes",
+    "answer": "The successful Design-Build Entity will be required to enter into a Project Labor Agreement (PLA) for this project. A copy of the agreement is included as an attachment to the RFP.",
+    "citations": [
+     {
+      "piece": "649ff5fe2c",
+      "quote": "The successful Design-Build Entity will be required to enter into a Project Labor Agreement (PLA) for this project."
+     }
+    ],
+    "needs_person": false,
+    "route": "owner"
+   },
+   "seconds": 261.5,
+   "eval_count": 131,
+   "prompt_eval_count": 2159
+  },
+  {
+   "id": "cdb-elgin-power-plant:replace-power-plant-at-elgin:35",
+   "question": "PP 3-3: User Requirements: What maximum (#) interior vehicles storage bays should be allocated in the D-B proposal.",
+   "official_answer": "Vehicle bays are to be provided as shown on the bridging documents as a minimum. That space can be made larger if space allows.",
+   "discipline": null,
+   "retrieved": [
+    "d2d83c573f",
+    "f0ca1874ea",
+    "3d298fc26b",
+    "b6cf07fcd9",
+    "094ba5ab1a",
+    "6bff3efb9d"
+   ],
+   "prompt_sha": "183e8fa2e28b",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not specify a maximum number of interior vehicle storage bays for the D-B proposal. Please refer to the bridging documents or provide the specific requirement for clarification.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 292.0,
+   "eval_count": 78,
+   "prompt_eval_count": 2464
+  },
+  {
+   "id": "cdb-elgin-power-plant:replace-power-plant-at-elgin:36",
+   "question": "Are Standard Business Terms and Conditions and Standard Certifications and Financial Disclosures and Conflicts of Interests forms required in Phase II? If so, is it acceptable to only include forms for teaming partners who were not included in Phase I submissions?",
+   "official_answer": "Financial Disclosures must be provided for each firm listed on the DB-PTF. This will include members of the Design-Team. Failure to do so would be a material deficiency as noted in the RFP.",
+   "discipline": null,
+   "retrieved": [
+    "99371f405a",
+    "3d298fc26b",
+    "5d9ca30668",
+    "4f4710dc8d",
+    "186307dc88",
+    "354e220027"
+   ],
+   "prompt_sha": "3ce87deabb05",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not explicitly list the Standard Business Terms and Conditions, Standard Certifications, or Financial Disclosures and Conflicts of Interest as required components of the Phase II submittal. These documents are listed under Phase I requirements and general attachments.",
+    "citations": [
+     {
+      "piece": "3d298fc26b",
+      "quote": "2) Proposal Phase II a. Volume 1 \u2013 General Documents i. Proposal Transmittal Form (DB-PFT) ii. Price Proposal Schedule iii. Price Breakdown iv. MBE/WBE/VBE Phase II Utilization Plan & PC-2 Workforce Projections v. Bid Bond"
+     },
+     {
+      "piece": "99371f405a",
+      "quote": "a. Standard Business Terms and Conditions and Standard Certifications b. Illinois State Board of Elections Certification c. Financial Disclosures and Conflicts of Interest"
+     }
+    ],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 334.7,
+   "eval_count": 237,
+   "prompt_eval_count": 2447
+  },
+  {
+   "id": "cdb-elgin-power-plant:replace-power-plant-at-elgin:37",
+   "question": "SECTION 00 42 10 \u2013 SUBMISSION REQUIREMENTS AND INSTRUCTIONS on page 9 of the RFP lists Pre-award Value Engineering as a requirement for Volume 4 of the Phase II submission; however .3 TECHNICAL & COST PROPOSAL \u2013 SUBMITTAL CONTENTS \u2013 PHASE II on page 22 of the RFP does not list that requirement. Can you please clarify if a Pre-Award Value Engineering section is required in Volume 4?",
+   "official_answer": "Volume 4 is intended to address Deviations, Betterments and Pre-Award Value Engineering if they are a part of the proposal. We typically do not see Pre-Award Value Engineering addressed in the proposals we receive as Deviations and Betterments cover most necessary items.",
+   "discipline": null,
+   "retrieved": [
+    "9abc8c071b",
+    "3d298fc26b",
+    "8b7b375bd3",
+    "db565436f6",
+    "4f4710dc8d",
+    "094ba5ab1a"
+   ],
+   "prompt_sha": "287c757a1056",
+   "output": {
+    "decision": "yes",
+    "answer": "Yes, a Pre-award Value Engineering section is required. The RFP states that the proposal shall include all information requested in the specific instructions, and the general instructions for submission requirements apply to both Phase I and Phase II proposals.",
+    "citations": [
+     {
+      "piece": "9abc8c071b",
+      "quote": "The proposal shall include all of the information requested in the specific instructions."
+     },
+     {
+      "piece": "9abc8c071b",
+      "quote": "Unless noted otherwise, these general instructions apply to both Phase I and Phase II proposals."
+     }
+    ],
+    "needs_person": false,
+    "route": "owner"
+   },
+   "seconds": 312.2,
+   "eval_count": 174,
+   "prompt_eval_count": 2469
+  },
+  {
+   "id": "cdb-elgin-power-plant:replace-power-plant-at-elgin:38",
+   "question": "In the specs under 02 82 13 Asbestos Abatement, 1.1 B. 2. The line reads \"as indicated on Asbestos Drawing ASB-1\". Please provide drawing ASB-1.",
+   "official_answer": "The bridging documents do not have a drawing ASB-1. Please refer to the Asbestos Survey Report provided by the User.",
+   "discipline": null,
+   "retrieved": [
+    "7b0c9005b7",
+    "3e37e541c3",
+    "c5fa6f25cb",
+    "5d9ca30668",
+    "0c38560225",
+    "4f4710dc8d"
+   ],
+   "prompt_sha": "b3b25d25e068",
+   "output": {
+    "decision": "other",
+    "answer": "The provided project documents do not contain or reference drawing ASB-1. Please contact the design team to provide the specific asbestos drawing referenced in the specifications.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 253.5,
+   "eval_count": 74,
+   "prompt_eval_count": 2156
+  },
+  {
+   "id": "cdb-elgin-power-plant:replace-power-plant-at-elgin:39",
+   "question": "Please advise if this project is tax exempt.",
+   "official_answer": "Yes, the project is tax exempt.",
+   "discipline": null,
+   "retrieved": [
+    "2e3715e3c1",
+    "0b42dc1533",
+    "26d2d9889b",
+    "db565436f6",
+    "8b7b375bd3",
+    "79d1f9ba39"
+   ],
+   "prompt_sha": "824f61a9f196",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not contain information regarding the tax-exempt status of the project. Please contact the owner or the Capital Development Board (CDB) for clarification on tax status.",
+    "citations": [],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 267.5,
+   "eval_count": 77,
+   "prompt_eval_count": 2282
+  },
+  {
+   "id": "cdb-elgin-power-plant:replace-power-plant-at-elgin:40",
+   "question": "Color Board: Are colors of both interior and exterior materials required to be represented on the color board, or interior materials only?",
+   "official_answer": "Color boards should represent proposed color/material schemes for both the interior and exterior of the building. Conveying more rather than less information on the color boards can give committee members a better understanding of what is being proposed.",
+   "discipline": null,
+   "retrieved": [
+    "d2d83c573f",
+    "f0ca1874ea",
+    "2709893e20",
+    "79d1f9ba39",
+    "3e37e541c3",
+    "2eab538947"
+   ],
+   "prompt_sha": "2ed73237a762",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents require the submission of digital color boards but do not specify whether they must include both interior and exterior materials or only interior materials.",
+    "citations": [
+     {
+      "piece": "d2d83c573f",
+      "quote": "Include digital copies of color boards in Volume 3 of the Phase 2 Proposal."
+     }
+    ],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 270.9,
+   "eval_count": 120,
+   "prompt_eval_count": 2211
+  },
+  {
+   "id": "cdb-elgin-power-plant:replace-power-plant-at-elgin:41",
+   "question": "Are filled block and epoxy paint acceptable in lieu of ceramic tile for shower walls and floor?",
+   "official_answer": "The substitution is not acceptable. Ceramic tile was requested by the Using Agency.",
+   "discipline": null,
+   "retrieved": [
+    "474c02d2ad",
+    "d2d83c573f",
+    "610ce50aef",
+    "0c38560225",
+    "1cad11c45d",
+    "77856e63dc"
+   ],
+   "prompt_sha": "c40751e0364e",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not contain specific information regarding the acceptability of filled block and epoxy paint as a substitute for ceramic tile in shower areas. Please refer to the project specifications or contact the design team for a formal determination.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 258.5,
+   "eval_count": 86,
+   "prompt_eval_count": 2180
+  },
+  {
+   "id": "cdb-elgin-power-plant:replace-power-plant-at-elgin:42",
+   "question": "If plans are provided, is there a paper size limit?",
+   "official_answer": "Refer to the Design and Construction Manual for drawing requirements.",
+   "discipline": null,
+   "retrieved": [
+    "bbc05c1587",
+    "9abc8c071b",
+    "4f4710dc8d",
+    "1d6d33f363",
+    "094ba5ab1a",
+    "0b42dc1533"
+   ],
+   "prompt_sha": "aedd2a13cac7",
+   "output": {
+    "decision": "yes",
+    "answer": "Schedules may be up to 11\u201d x 17\u201d in size, and all other charts, tables, etc. must not exceed normal legal size (8.5\u201dx14\u201d).",
+    "citations": [
+     {
+      "piece": "bbc05c1587",
+      "quote": "Page size for schedules may be up to 11\u201d x 17\u201d and all other charts, tables etc. must not exceed normal legal size (8.5\u201dx14\u201d)"
+     }
+    ],
+    "needs_person": false,
+    "route": "owner"
+   },
+   "seconds": 280.9,
+   "eval_count": 155,
+   "prompt_eval_count": 2249
+  },
+  {
+   "id": "cdb-elgin-power-plant:replace-power-plant-at-elgin:43",
+   "question": "Ventilation drawings indicate a \"FUME HOOD AND EXHAUST\" in the paint shop. Specification Section 23 35 00 - Special Exhaust Systems indicates the paint shop is to have a \"DING AND POINT SOURCE FUME EXHAUST SYSTEM\", which does not appear to be the same thing as a fume hood. What is desired here?",
+   "official_answer": "Provide the fume exhaust system as specified in Section 23 35 00.",
+   "discipline": null,
+   "retrieved": [
+    "49f47d100a",
+    "f0ca1874ea",
+    "610ce50aef",
+    "d2d83c573f",
+    "474c02d2ad",
+    "3e37e541c3"
+   ],
+   "prompt_sha": "8ace5fccbcf1",
+   "output": {
+    "decision": "other",
+    "answer": "The provided excerpts do not contain specific technical details regarding the paint shop's exhaust system or the discrepancy between the ventilation drawings and Specification Section 23 35 00. Please consult the design team to clarify the required exhaust configuration.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 269.5,
+   "eval_count": 92,
+   "prompt_eval_count": 2268
+  },
+  {
+   "id": "cdb-elgin-power-plant:replace-power-plant-at-elgin:44",
+   "question": "Revit model shows all louvers to have a blade length of 6\". No information is given in the drawings about the type of louver. Two types of louver are specified in the project manual, but no indication is provided as to which types go where. Should we assume all louvers are drainable type with 6\" blades per the specification?",
+   "official_answer": "Louvers are to be drainable. The DB A/E to confirm the length of blades to fit adequately in the walls where the louvers are being installed",
+   "discipline": null,
+   "retrieved": [
+    "f0ca1874ea",
+    "3e37e541c3",
+    "186307dc88",
+    "610ce50aef",
+    "585cbdb0d5",
+    "6bff3efb9d"
+   ],
+   "prompt_sha": "f5509e144f11",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not specify the louver types or confirm if all louvers should be drainable with 6\" blades. Please refer to the project manual and Revit model for specific placement and requirements.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 282.0,
+   "eval_count": 84,
+   "prompt_eval_count": 2347
+  },
+  {
+   "id": "cdb-elgin-power-plant:replace-power-plant-at-elgin:45",
+   "question": "This is not a hurricane-prone or tornado-prone area; are louvers and windows really required to be rated to pass the specified [removed]?",
+   "official_answer": "Yes, windborne-debris impact resistance for the zone that Illinois is considered does have to be met",
+   "discipline": null,
+   "retrieved": [
+    "d2d83c573f",
+    "f0ca1874ea",
+    "474c02d2ad",
+    "3384e27188",
+    "77856e63dc",
+    "49f47d100a"
+   ],
+   "prompt_sha": "fd72d5f9c785",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not specify the required ratings for louvers and windows. Please refer to the bridging documents or technical specifications for the required wind and load assumptions.",
+    "citations": [
+     {
+      "piece": "474c02d2ad",
+      "quote": "Provide the wind loads, lateral earth pressure loads, seismic loads, etc. as applicable."
+     }
+    ],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 268.7,
+   "eval_count": 124,
+   "prompt_eval_count": 2215
+  },
+  {
+   "id": "cdb-elgin-power-plant:replace-power-plant-at-elgin:46",
+   "question": "City of Elgin requires compliance with 2015 ICC model codes. Why do Bridging Documents state compliance with 2018 ICC model codes is required?",
+   "official_answer": "This is a CDB project and the state requirements are to be followed. Codes listed are the codes to follow.",
+   "discipline": null,
+   "retrieved": [
+    "2709893e20",
+    "84ed425592",
+    "79d1f9ba39",
+    "bf316d34dc",
+    "610ce50aef",
+    "488f53af18"
+   ],
+   "prompt_sha": "ee19712d242e",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not specify the required ICC model code year. The documents state that the project must be in accordance with the approved bridging documents and comply with the Illinois Energy Conservation Code.",
+    "citations": [
+     {
+      "piece": "bf316d34dc",
+      "quote": "This Request for Proposals (RFP) is for the design, permitting, site preparation, and construction of the facility in accordance with the approved bridging documents."
+     },
+     {
+      "piece": "2709893e20",
+      "quote": "Must comply with the Illinois Energy Conservation Code."
+     },
+     {
+      "piece": "610ce50aef",
+      "quote": "Must comply with the Illinois Energy Conservation Code."
+     }
+    ],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 312.6,
+   "eval_count": 215,
+   "prompt_eval_count": 2374
+  },
+  {
+   "id": "cdb-elgin-power-plant:replace-power-plant-at-elgin:47",
+   "question": "This is a CDB project and the state requirements are to be followed. Codes listed are the codes to follow.",
+   "official_answer": "Primary metering shall be at 2400V.",
+   "discipline": null,
+   "retrieved": [
+    "db565436f6",
+    "b6cf07fcd9",
+    "81afeaf273",
+    "55edd0bb9f",
+    "b58fdea592",
+    "1d6d33f363"
+   ],
+   "prompt_sha": "55021f928e43",
+   "output": {
+    "decision": "yes",
+    "answer": "The project is a CDB project, and the offeror is required to certify that all items submitted in the technical proposal comply with the RFP requirements, including applicable code requirements.",
+    "citations": [
+     {
+      "piece": "db565436f6",
+      "quote": "The offeror is required to certify that all items submitted in its technical proposal comply with the RFP requirements"
+     },
+     {
+      "piece": "b58fdea592",
+      "quote": "deemed mandatory due to technical flaws in the RFP (i.e. performance, structural integrity, safety, maintainability, applicable code requirements, etc)"
+     }
+    ],
+    "needs_person": false,
+    "route": "architect/engineer"
+   },
+   "seconds": 318.5,
+   "eval_count": 187,
+   "prompt_eval_count": 2457
+  },
+  {
+   "id": "cdb-elgin-power-plant:replace-power-plant-at-elgin:48",
+   "question": "Drawings show a solidly grounded 2400 volt transformer secondary and low impedance ground at the back-up generators. Is this a notational error?",
+   "official_answer": "There is no notational error.\u00a0 We do not know how the Utility transformer will be grounded.\u00a0 Further detail design is required based on Utility grounding system.",
+   "discipline": null,
+   "retrieved": [
+    "390d6d1dac",
+    "49f47d100a",
+    "4f4710dc8d",
+    "bf316d34dc",
+    "bbc05c1587",
+    "add78a6a22"
+   ],
+   "prompt_sha": "4a785cb94f4c",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not contain specific electrical drawings or technical specifications regarding the transformer secondary grounding or the backup generator grounding. Please refer to the design team for clarification on these specific technical details.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 313.3,
+   "eval_count": 80,
+   "prompt_eval_count": 2612
+  },
+  {
+   "id": "cdb-elgin-power-plant:replace-power-plant-at-elgin:49",
+   "question": "Would self-contained (battery) or central inverter emergency and exit lighting be sufficient in lieu of an emergency natural gas generator indicated? We do not believe any other emergency systems are required based upon criteria established.",
+   "official_answer": "No. Natural gas generator is preferred.",
+   "discipline": null,
+   "retrieved": [
+    "f0ca1874ea",
+    "610ce50aef",
+    "390d6d1dac",
+    "d2d83c573f",
+    "d992e2f6ae",
+    "2709893e20"
+   ],
+   "prompt_sha": "756385ffd4be",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not specify the requirements for emergency lighting power sources or the substitution of a natural gas generator with battery systems. Please refer to the project's life safety analysis and electrical design narrative for specific requirements.",
+    "citations": [
+     {
+      "piece": "f0ca1874ea",
+      "quote": "Include a Life Safety analysis in the narrative."
+     }
+    ],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 279.4,
+   "eval_count": 125,
+   "prompt_eval_count": 2260
+  },
+  {
+   "id": "cdb-elgin-power-plant:replace-power-plant-at-elgin:50",
+   "question": "Under design basis, six 5kV loops have been identified serving 14 buildings. There are 24 building lists within the electrical general description at paragraph 7.2 (53 buildings are cited at paragraph 1.1). Buildings identified but not accounted for in the six 5kv loops are Burr, Pinel, William White, FTP Main (Old), Boiler Plant (will be demo'd), Garage Units (demo'd?), Machine & Pipe Shops (demo'd?), Grounds Maintenance (demo'd?), Medical Building BR108, FTP 1 East, FTP Psychosocial, Edwin Goldman Building, FTP Main (New), Charles F. Read.",
+   "official_answer": "Each loop can contain more than one building.",
+   "discipline": null,
+   "retrieved": [
+    "49f47d100a",
+    "474c02d2ad",
+    "3e37e541c3",
+    "610ce50aef",
+    "390d6d1dac",
+    "3c740b34c3"
+   ],
+   "prompt_sha": "2d4b8d2f2676",
+   "output": {
+    "decision": "other",
+    "answer": "The provided excerpts do not contain the specific building lists or the 5kV loop identification mentioned in the RFI. Please refer to the electrical general description or the specific design basis documents for the complete list of buildings and loop assignments.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 280.2,
+   "eval_count": 89,
+   "prompt_eval_count": 2352
+  },
+  {
+   "id": "cdb-elgin-power-plant:replace-power-plant-at-elgin:51",
+   "question": "Clarification: Feeder #5 and #15 are actually radial feeds and not loop fed?",
+   "official_answer": "The detail design needs to verify this. If there is a loop then there must be a switch in between.",
+   "discipline": null,
+   "retrieved": [
+    "3e37e541c3",
+    "2eab538947",
+    "bf316d34dc",
+    "649ff5fe2c",
+    "bbc05c1587",
+    "769345db89"
+   ],
+   "prompt_sha": "36ce522fbd0c",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documentation does not contain specific information regarding the configuration of Feeder #5 and #15. Please refer to the bridging documents or technical specifications for confirmation.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 252.6,
+   "eval_count": 76,
+   "prompt_eval_count": 2166
+  },
+  {
+   "id": "cdb-elgin-power-plant:replace-power-plant-at-elgin:52",
+   "question": "Medium Voltage Cable: Would aluminum cable be an acceptable deviation? (We may not want to pursue this for feeders that are splicing into existing copper feeders).",
+   "official_answer": "Feeders will be splicing into exisitng copper feeders.\u00a0 AL is not an option.",
+   "discipline": null,
+   "retrieved": [
+    "49f47d100a",
+    "390d6d1dac",
+    "0b42dc1533",
+    "b58fdea592",
+    "aa8dcb23d9",
+    "1cad11c45d"
+   ],
+   "prompt_sha": "5c714999937a",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not specify whether aluminum cable is an acceptable deviation for medium voltage feeders. The contractor must propose the requirement as specified in the CDB documents and provide a written narrative explaining the necessity of the deviation.",
+    "citations": [
+     {
+      "piece": "00-321-055-138-db-final-rfp.pdf, SECTION 00 51 02 PHASE II EVALUATION",
+      "quote": "Offerors who desire to propose deviations for CDB consideration should first propose the requirement as specified in the CDB documents."
+     },
+     {
+      "piece": "00-321-055-138-db-final-rfp.pdf, SECTION 00 51 02 PHASE II EVALUATION",
+      "quote": "Each deviation shall include an explanation of why the Offeror"
+     }
+    ],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 280.9,
+   "eval_count": 236,
+   "prompt_eval_count": 2059
+  },
+  {
+   "id": "cdb-elgin-power-plant:replace-power-plant-at-elgin:53",
+   "question": "Is an equipment list in the Carpentry Trades shop available for sizing the dust collector?",
+   "official_answer": "Equipment observed in the current carpentry shop includes: a band saw, (2) table saws, circular saw, arm saw, bench grinder, (2) disc sanders, and a spindle sander.",
+   "discipline": null,
+   "retrieved": [
+    "610ce50aef",
+    "d2d83c573f",
+    "d992e2f6ae",
+    "f0ca1874ea",
+    "49f47d100a",
+    "eb221379ef"
+   ],
+   "prompt_sha": "16f5cc1abfd1",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not specify whether an equipment list for Carpentry Trades is available for sizing the dust collector. The documents focus on submission requirements for mechanical, electrical, and plumbing systems.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 232.0,
+   "eval_count": 80,
+   "prompt_eval_count": 1987
+  },
+  {
+   "id": "cdb-elgin-power-plant:replace-power-plant-at-elgin:54",
+   "question": "Is a tool/equipment list using air in the Vehicle Bays available?",
+   "official_answer": "A specific list was not provided. Pneumatic tools in the vehicle bays will be used for minor vehicle maintenance.",
+   "discipline": null,
+   "retrieved": [
+    "d2d83c573f",
+    "8417fa0fe1",
+    "49f47d100a",
+    "f0ca1874ea",
+    "610ce50aef",
+    "d992e2f6ae"
+   ],
+   "prompt_sha": "0bf533bd5cf0",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not contain a specific tool or equipment list for the Vehicle Bays. However, the RFP requires a detailed description of key support systems, including compressed air capacity, pressure, piping, and location of air outlets.",
+    "citations": [
+     {
+      "piece": "d2d83c573f",
+      "quote": "Detailed description of key support systems including, but not limited to, compressed air (capacity, pressure, piping, location of air outlets, etc.)"
+     }
+    ],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 285.6,
+   "eval_count": 150,
+   "prompt_eval_count": 2293
+  },
+  {
+   "id": "cdb-elgin-power-plant:replace-power-plant-at-elgin:55",
+   "question": "Please provide the stated sum of Liquidated Damages for each calendar day of delay associated with the D/B's failure to achieve Substantial Completion within the 568 days of Authorization to Proceed stated in the RFP. Please also confirm Liquidated Damages are the sole and exclusive remedy for such delay, notwithstanding CDB's other rights under the SD-DB.",
+   "official_answer": "There are no liquidated damages included in the RFP documents.",
+   "discipline": null,
+   "retrieved": [
+    "c9fef865db",
+    "ed4bfe1fcf",
+    "1892805840",
+    "df9dbc5e63",
+    "16294bba22",
+    "8a9c04f287"
+   ],
+   "prompt_sha": "8aad8cc8115d",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not state the specific dollar amount for liquidated damages per day of delay, nor do they confirm if these damages are the sole and exclusive remedy. The documents reference the 568-day timeframe for Substantial Completion and mention the assessment of liquidated damages in the evaluation criteria, but do not provide the specific penalty values.",
+    "citations": [
+     {
+      "piece": "c9fef865db",
+      "quote": "Time available for design and construction to achieve Substantial Completion: 568 days from Authorization to Proceed."
+     },
+     {
+      "piece": "df9dbc5e63",
+      "quote": "Assessment of liquidated damages (frequency, circumstances, severity of problem, etc.)."
+     }
+    ],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 304.2,
+   "eval_count": 203,
+   "prompt_eval_count": 2305
+  },
+  {
+   "id": "cdb-elgin-power-plant:replace-power-plant-at-elgin:56",
+   "question": "Please confirm that the project will operate on a monthly pay requisition cycle, such that the D/B will submit progress pay requisitions for approval on a monthly basis and that payment terms will be in compliance with the Illinois Prompt Payment Act.",
+   "official_answer": "CDB will process monthly pay applications based on work completed. Standard CDB payment application forms will be utilized.",
+   "discipline": null,
+   "retrieved": [
+    "7424bd9cac",
+    "c9fef865db",
+    "e7e0383bfb",
+    "77856e63dc",
+    "90368f5481",
+    "8b7b375bd3"
+   ],
+   "prompt_sha": "ff22dda82218",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not explicitly state the frequency of the pay requisition cycle or confirm specific compliance with the Illinois Prompt Payment Act. Please refer to the standard CDB contract terms or the Design and Construction Manual for these specific payment terms.",
+    "citations": [],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 280.0,
+   "eval_count": 86,
+   "prompt_eval_count": 2342
+  }
+ ]
+}

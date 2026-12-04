@@ -1,0 +1,622 @@
+{
+ "model": "gemma4:12b",
+ "project": "mcc-24032-health-science",
+ "search": "hybrid",
+ "embed_model": "qwen3-embedding:0.6b",
+ "k": 6,
+ "system_prompt": "You answer contractors' requests for information (RFIs) on a public construction project, for the owner and design team.\nUse ONLY the document excerpts provided. Each excerpt has an id.\nReturn JSON only, with these keys:\n  \"decision\": \"yes\" if the answer to the question is yes/confirmed, \"no\" if it is no/not required/not allowed, otherwise \"other\".\n  \"answer\": a short, direct response (1-3 sentences) as the owner or design team would write it.\n  \"citations\": a list of {\"piece\": \"<excerpt id>\", \"quote\": \"<4 to 30 words copied exactly from that excerpt>\"} that support the answer. Empty if nothing in the excerpts applies.\n  \"needs_person\": true if the excerpts don't settle it and the architect, engineer or owner must decide or supply new information.\n  \"route\": \"architect/engineer\" for design and technical questions, \"owner\" for contract, bidding, schedule and commercial questions.\nNever cite an id that was not provided. Never invent section numbers.",
+ "ran": "2026-12-04T04:45:11Z",
+ "complete": true,
+ "rows": [
+  {
+   "id": "mcc-24032-health-science:2025-03-13-MCC-2024-Health-S:1",
+   "question": "Can you confirm whether or not the curtains will have mesh at the top of them?",
+   "official_answer": "There will be mesh provided at the top of the curtains. Refer to the curtain and track specification 10 21 23 for details.",
+   "discipline": null,
+   "retrieved": [
+    "d35c85dd13",
+    "073de39205",
+    "bd8a6cf00e",
+    "69d97d4688",
+    "f208be6ded",
+    "5024f59a2f"
+   ],
+   "prompt_sha": "6540d1936c43",
+   "output": {
+    "decision": "yes",
+    "answer": "Yes, the cubicle curtains are required to have a mesh top that is not less than 22 inches high, specifically using Clickeze Eze-Mesh in the color Snow.",
+    "citations": [
+     {
+      "piece": "d35c85dd13",
+      "quote": "Mesh Top: Not less than 22-inch- high mesh top."
+     },
+     {
+      "piece": "d35c85dd13",
+      "quote": "Mesh: Clickeze Eze-Mesh, Color Snow."
+     }
+    ],
+    "needs_person": false,
+    "route": "architect/engineer"
+   },
+   "seconds": 174.5,
+   "eval_count": 169,
+   "prompt_eval_count": 1665
+  },
+  {
+   "id": "mcc-24032-health-science:2025-03-13-MCC-2024-Health-S:2",
+   "question": "Can you confirm the deck height for both the floors?",
+   "official_answer": "Per the existing drawings, the 2nd floor deck is +/- 12\u2019-10 \u00bd\u201d above the first finished floor slab and the roof deck is +/- 12\u2019-9 \u00bc\u201d above the second finished floor slab.",
+   "discipline": null,
+   "retrieved": [
+    "242fffe5c9",
+    "f05984c5c1",
+    "0bf489e1aa",
+    "b280df372e",
+    "8df8ec8a92",
+    "05d5f97220"
+   ],
+   "prompt_sha": "4da1fdb00a91",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not specify the deck height for the floors. Please refer to the architectural drawings for these dimensions.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 163.4,
+   "eval_count": 66,
+   "prompt_eval_count": 1955
+  },
+  {
+   "id": "mcc-24032-health-science:2025-03-13-MCC-2024-Health-S:3",
+   "question": "Is any of the HM door frames to be lead-lined? The only lead-lined HM frames shown are Window frame Elevations BB & CC.",
+   "official_answer": "No hollow metal door frames are required to be lead lined. The only HM frame requiring a lead lining is window elevation BB as indicated in detail 16/A7.51. Refer to Addendum #2 for clarification.",
+   "discipline": null,
+   "retrieved": [
+    "47a9680f1e",
+    "2cd8e5de39",
+    "001d923d04",
+    "8df8ec8a92",
+    "c8b31c905c",
+    "5ced926aa6"
+   ],
+   "prompt_sha": "68a55a6fad27",
+   "output": {
+    "decision": "yes",
+    "answer": "The project specifications include the provision and installation of lead-lined hollow-metal frames as part of the radiation protection requirements.",
+    "citations": [
+     {
+      "piece": "47a9680f1e",
+      "quote": "Install lead-lined steel door frames in accordance with Section 08 11 13 \"Hollow Metal Doors and Frames.\""
+     },
+     {
+      "piece": "001d923d04",
+      "quote": "Lead-lined hollow-metal frames."
+     }
+    ],
+    "needs_person": false,
+    "route": "architect/engineer"
+   },
+   "seconds": 172.1,
+   "eval_count": 165,
+   "prompt_eval_count": 1728
+  },
+  {
+   "id": "mcc-24032-health-science:2025-03-13-MCC-2024-Health-S:4",
+   "question": "Please confirm the S3A type C- X-ray wall extent in plans, as there is S3A in wall type AGYP BD each side and S3A in wall type C- X-RAY wall in partition wall types.",
+   "official_answer": "Refer to addendum #2 for wall type clarification.",
+   "discipline": null,
+   "retrieved": [
+    "69d97d4688",
+    "0bf489e1aa",
+    "001d923d04",
+    "2cd8e5de39",
+    "001d923d04",
+    "d35c85dd13"
+   ],
+   "prompt_sha": "addfcb3e9fc2",
+   "output": {
+    "decision": "other",
+    "answer": "The provided excerpts do not contain specific details regarding the S3A type C- X-ray wall extent or the specific wall types AGYP BD and C- X-RAY. Please refer to the architectural drawings for the specific layout and extent of these wall types.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 158.6,
+   "eval_count": 96,
+   "prompt_eval_count": 1769
+  },
+  {
+   "id": "mcc-24032-health-science:2025-03-13-MCC-2024-Health-S:5",
+   "question": "(2/A1.10) Floor Plan \u2013 Level-1 Radiology calls for wall type S3F, south wall in sonography lab. S3F is not included in wall partition types.",
+   "official_answer": "Refer to addendum #2 for wall infill clarification.",
+   "discipline": null,
+   "retrieved": [
+    "5ced926aa6",
+    "69d97d4688",
+    "b280df372e",
+    "bd8a6cf00e",
+    "001d923d04",
+    "d35c85dd13"
+   ],
+   "prompt_sha": "fa0ecbaa2657",
+   "output": {
+    "decision": "other",
+    "answer": "The provided excerpts do not contain a wall partition type schedule or a definition for wall type S3F. Please clarify the specifications for wall type S3F.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 139.5,
+   "eval_count": 75,
+   "prompt_eval_count": 1638
+  },
+  {
+   "id": "mcc-24032-health-science:2025-03-13-MCC-2024-Health-S:6",
+   "question": "Should the ceilings/ floors/glazing at the X-ray rooms be lead-lined?",
+   "official_answer": "There is no lead lining required for ceilings, floors, or glazing. 7. Pre-bid RFI #7 - What is the current Paging system that we are adding onto? A. RESPONSE: Feeds to existing 70V PA system speakers are to be extended to new speakers as shown.",
+   "discipline": null,
+   "retrieved": [
+    "bd8a6cf00e",
+    "201a35b902",
+    "2cd8e5de39",
+    "5ced926aa6",
+    "fff7e1bd5a",
+    "001d923d04"
+   ],
+   "prompt_sha": "284a3facd5b5",
+   "output": {
+    "decision": "other",
+    "answer": "The provided specifications do not explicitly state whether ceilings, floors, and glazing at the X-ray rooms must be lead-lined. The radiation protection design, which includes specific materials, thicknesses, and configurations, is prepared by the Owner's radiation health physicist and is available to the Contractor upon request.",
+    "citations": [
+     {
+      "piece": "2.2 PERFORMANCE REQUIREMENTS",
+      "quote": "Materials, thicknesses, and configurations of radiation protection products indicated are based on radiation protection design prepared by Owner's radiation health physicist."
+     }
+    ],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 149.3,
+   "eval_count": 156,
+   "prompt_eval_count": 1484
+  },
+  {
+   "id": "mcc-24032-health-science:2025-03-13-MCC-2024-Health-S:8",
+   "question": "Is Fox Vally the only Notifier dealer that we can get material from, or can we use other Notifier vendors to have competitive pricing?",
+   "official_answer": "It is acceptable to use other installers. All new devices and systems will still be required to be compatible and acceptable for use with the existing system (Notifier NFS2-3030). Refer to revised electrical drawings.",
+   "discipline": null,
+   "retrieved": [
+    "4444ade8e6",
+    "cd09592614",
+    "c4dd95b2bf",
+    "1631034381",
+    "3b8ea56bf0",
+    "f53620f11a"
+   ],
+   "prompt_sha": "c1ade6c8e13a",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not specify a requirement to use Fox Vally as the exclusive Notifier dealer. However, the contractor must be a factory-authorized and certified integrator/dealer for the selected manufacturer's products.",
+    "citations": [
+     {
+      "piece": "f53620f11a",
+      "quote": "The Contractor shall be a factory-authorized and certified integrator/dealer specializing in each selected manufacturer's products"
+     }
+    ],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 226.5,
+   "eval_count": 140,
+   "prompt_eval_count": 2308
+  },
+  {
+   "id": "mcc-24032-health-science:2025-03-13-MCC-2024-Health-S:9",
+   "question": "What is the current AV system that we are adding onto?",
+   "official_answer": "The AV system for classroom E-119 consists of the following\u2026 \u2022 Speakers - JBL Control 26CT (AV-SP1-C) \u2022 Amplifier - JBL CSA280Z Drivecore \u2022 Volume Control - JBL CSR-V \u2022 Projector & Projector Mount \u2013 Owner provided \u2022 Projector screen \u2013 Owner provided Contractor to provide a shielded audio cable from the owner provided video projector to the amplifier. Coordinate final location for amplifier and volume control with owner. Install speakers per drawings, route 18 AWG 2 conductor cable from amplifier to ceiling speakers, for 70-volt operation. 10. Pre-bid RFI #10 - Please confirm if exposed plastic laminate surfaces can be edged in 3mm PVC in lieu of T-mold. A. RESPONSE: It is acceptable to us 3mm PVC ONLY if the PVC edge matches the Plastic Laminate Countertop manufacturer. If the 3mm PVC cannot be provided by the same manufacturer, then it is not acceptable.",
+   "discipline": null,
+   "retrieved": [
+    "35291377c4",
+    "8e3d29d60c",
+    "69d97d4688",
+    "b4ea9ad217",
+    "201a35b902",
+    "f53620f11a"
+   ],
+   "prompt_sha": "fb88635bf576",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not specify the details of the existing AV system. The specifications focus on the new system requirements, owner-furnished products, and installation procedures.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 138.7,
+   "eval_count": 75,
+   "prompt_eval_count": 1563
+  },
+  {
+   "id": "mcc-24032-health-science:2025-03-13-MCC-2024-Health-S:11",
+   "question": "4/A9.51 is calling out PL-1 base cabinets on the left, and PL-2 base cabinets on the right. I\u2019m assuming it is all PL-1. Please clarify.",
+   "official_answer": "The base cabinets should be PL-1.",
+   "discipline": null,
+   "retrieved": [
+    "ffaf196825",
+    "f53620f11a",
+    "85f63bf401",
+    "13e0597871",
+    "09d7c5bd2e",
+    "69d97d4688"
+   ],
+   "prompt_sha": "3e657091dd41",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not contain the specific floor plan 4/A9.51 or a cabinet schedule to confirm the distinction between PL-1 and PL-2 base cabinets. Please refer to the project's finish plan or cabinet schedule for clarification.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 169.9,
+   "eval_count": 95,
+   "prompt_eval_count": 1801
+  },
+  {
+   "id": "mcc-24032-health-science:2025-03-13-MCC-2024-Health-S:12",
+   "question": "9/A9.51 is calling out a PL-1 countertop, and 10, 11/ A9.51 are calling out PL-2 countertop. I\u2019m assuming it is PL-2. Please clarify.",
+   "official_answer": "The countertop should be PL-2.",
+   "discipline": null,
+   "retrieved": [
+    "69d97d4688",
+    "bd8a6cf00e",
+    "6315a67cee",
+    "201a35b902",
+    "d35c85dd13",
+    "09d7c5bd2e"
+   ],
+   "prompt_sha": "f019b95b6615",
+   "output": {
+    "decision": "other",
+    "answer": "The provided specifications do not clarify the discrepancy between the PL-1 and PL-2 callouts on drawing A9.51. Please refer to the Finish Plan legends for specific product information.",
+    "citations": [
+     {
+      "piece": "69d97d4688",
+      "quote": "See Legends on \"Finish Plan\" drawings for product information."
+     }
+    ],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 148.5,
+   "eval_count": 126,
+   "prompt_eval_count": 1480
+  },
+  {
+   "id": "mcc-24032-health-science:2025-03-13-MCC-2024-Health-S:13",
+   "question": "4/A9.52 is calling WD-5 & WD-6 which are not on the finish schedule. I am assuming they are WD-1 & WD-2. Please clarify.",
+   "official_answer": "WD-1 and WD-2 are the correct solid / veneer wood types for this section.",
+   "discipline": null,
+   "retrieved": [
+    "d35c85dd13",
+    "fff7e1bd5a",
+    "69d97d4688",
+    "f53620f11a",
+    "3013f70849",
+    "bd8a6cf00e"
+   ],
+   "prompt_sha": "8c6ce6e2e568",
+   "output": {
+    "decision": "no",
+    "answer": "The specifications confirm that WD-5 and WD-6 are distinct items from WD-1 and WD-2. WD-5 is a wood-veneer wall surfacing (Anigre Veneer), while WD-6 is a solid wood paneling (White Oak, Rift Cut).",
+    "citations": [
+     {
+      "piece": "fff7e1bd5a",
+      "quote": "WD-1, 2, and 5... WD-5: Stained to match Architects Sample; Color Medium."
+     },
+     {
+      "piece": "d35c85dd13",
+      "quote": "WD-3 and 6... WD-6: White Oak, Rift Cut."
+     }
+    ],
+    "needs_person": false,
+    "route": "architect/engineer"
+   },
+   "seconds": 191.2,
+   "eval_count": 201,
+   "prompt_eval_count": 1722
+  },
+  {
+   "id": "mcc-24032-health-science:2025-03-13-MCC-2024-Health-S:14",
+   "question": "8/A9.51 is calling out 1.25\u201d Solid Surface End Panel Both Sides. The drawings show 1 waterfall leg. 11/ A9.01 shows the other side of the die wall is perpendicular to a wall. Do they want an inside solid surface waterfall face descending from the countertop to the floor on the inside wall? Please clarify.",
+   "official_answer": "No waterfall edge is required at the interior wall.",
+   "discipline": null,
+   "retrieved": [
+    "fff7e1bd5a",
+    "69d97d4688",
+    "d35c85dd13",
+    "fff7e1bd5a",
+    "fff7e1bd5a",
+    "001d923d04"
+   ],
+   "prompt_sha": "ccd44b70afbc",
+   "output": {
+    "decision": "other",
+    "answer": "The provided excerpts do not specify the requirement for an inside solid surface waterfall face on the die wall. Please refer to the fabrication standards and drawings for specific configuration requirements.",
+    "citations": [
+     {
+      "piece": "fff7e1bd5a",
+      "quote": "Fabricate countertops according to solid surface material manufacturer's written instructions and to the AWI/AWMAC/WI's \"Architectural Woodwork Standards.\""
+     }
+    ],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 202.4,
+   "eval_count": 139,
+   "prompt_eval_count": 2016
+  },
+  {
+   "id": "mcc-24032-health-science:2025-03-13-MCC-2024-Health-S:15",
+   "question": "5/A9.51 is not referred to on the plans. I am assuming it is the opposite the 4/A9.51 elevation tag on the (east) side of the wall on 3/A9.51. Please clarify.",
+   "official_answer": "That is correct, the elevation references the millwork east of the wall noted in 3/A9.51.",
+   "discipline": null,
+   "retrieved": [
+    "6315a67cee",
+    "d35c85dd13",
+    "c63d707d05",
+    "d35c85dd13",
+    "f05984c5c1",
+    "c8b31c905c"
+   ],
+   "prompt_sha": "53e5459fb4fa",
+   "output": {
+    "decision": "other",
+    "answer": "The provided excerpts do not contain the architectural drawings or elevation tags (5/A9.51 and 4/A9.51) necessary to confirm the orientation of the wall. Please refer to the architectural set for clarification.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 153.1,
+   "eval_count": 91,
+   "prompt_eval_count": 1635
+  },
+  {
+   "id": "mcc-24032-health-science:2025-03-13-MCC-2024-Health-S:16",
+   "question": "PL-1 Formica Natural Teak 8849-58. \u201c58\u201d is not a Formica finish suffix code. Please confirm finish Matte, or Natural Grain?",
+   "official_answer": "Provide Matte finish.",
+   "discipline": null,
+   "retrieved": [
+    "c8b31c905c",
+    "9ed01a3b81",
+    "a5efe52d8c",
+    "8a3ff6b21f",
+    "fff7e1bd5a",
+    "fff7e1bd5a"
+   ],
+   "prompt_sha": "9d8121dc58ac",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not specify the finish suffix for Formica Natural Teak 8849-58. Please refer to the 'Millwork Finish Types' Legend on the Drawings for specific product information.",
+    "citations": [
+     {
+      "piece": "fff7e1bd5a",
+      "quote": "See \"Millwork Finish Types\" Legend on Drawings for product information."
+     }
+    ],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 176.2,
+   "eval_count": 129,
+   "prompt_eval_count": 1812
+  },
+  {
+   "id": "mcc-24032-health-science:2025-03-13-MCC-2024-Health-S:17",
+   "question": "PL-2 Formica Paloma Polar D427-60. \u201cD427-60\u201d is not a Formica product code, or suffix finish code. Formica Paloma Polar is \u201c6698\u201d. Please confirm Formica Paloma Polar is correct and confirm finish Matte or Etchings?",
+   "official_answer": "D427-60 is listed for PL-3, Wilsonart Linen. Paloma Polar 6698 is listed for PL-2. Both should be provided with a Matte Finish.",
+   "discipline": null,
+   "retrieved": [
+    "8a3ff6b21f",
+    "c8b31c905c",
+    "69d97d4688",
+    "bd8a6cf00e",
+    "69d97d4688",
+    "69d97d4688"
+   ],
+   "prompt_sha": "c13f88fdc4fd",
+   "output": {
+    "decision": "other",
+    "answer": "The provided excerpts do not contain the specific product code or finish details for Formica Paloma Polar. Please refer to the Finish Plan drawings or submit a formal submittal for verification of the correct product code and finish.",
+    "citations": [
+     {
+      "piece": "69d97d4688",
+      "quote": "See Legends on \"Finish Plan\" drawings for product information."
+     }
+    ],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 136.5,
+   "eval_count": 129,
+   "prompt_eval_count": 1376
+  },
+  {
+   "id": "mcc-24032-health-science:2025-03-13-MCC-2024-Health-S:18",
+   "question": "As per RCP- Level 1- Radiology, note C3 to remove existing blinds are called out at a few locations. Please confirm if new blinds are to be provided at any of those locations?",
+   "official_answer": "Roller shades should be provided at all exterior windows in Radiology Suite. Refer to updated A2.10 for scope.",
+   "discipline": null,
+   "retrieved": [
+    "0bf489e1aa",
+    "f05984c5c1",
+    "f05984c5c1",
+    "f05984c5c1",
+    "c63d707d05",
+    "f208be6ded"
+   ],
+   "prompt_sha": "7ea668c17510",
+   "output": {
+    "decision": "other",
+    "answer": "The provided excerpts do not specify whether new blinds are to be provided at the locations where existing blinds are to be removed. Please refer to the project drawings or contact the design team for clarification.",
+    "citations": [],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 154.1,
+   "eval_count": 81,
+   "prompt_eval_count": 1748
+  },
+  {
+   "id": "mcc-24032-health-science:2025-03-13-MCC-2024-Health-S:19",
+   "question": "The specified fabric is discontinued and no longer available.",
+   "official_answer": "Refer to Addendum #3 for replacement fabric to use for the cubicle curtains.",
+   "discipline": null,
+   "retrieved": [
+    "d35c85dd13",
+    "bd8a6cf00e",
+    "d79e7e163f",
+    "a354a07e33",
+    "d35c85dd13",
+    "001d923d04"
+   ],
+   "prompt_sha": "09e75df5531f",
+   "output": {
+    "decision": "other",
+    "answer": "The contractor must submit a direct replacement that has equal or greater capabilities. Please provide a product cut sheet and a letter from the manufacturer clarifying the replacement, including both the original and new model numbers.",
+    "citations": [
+     {
+      "piece": "d79e7e163f",
+      "quote": "a product cut sheet if the specified product has been replaced, improved upon, phased out or otherwise upgraded"
+     },
+     {
+      "piece": "d79e7e163f",
+      "quote": "The Contractor shall submit a letter from the manufacturer with a direct replacement that includes both model numbers to clarify the replacement."
+     }
+    ],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 194.5,
+   "eval_count": 187,
+   "prompt_eval_count": 1855
+  },
+  {
+   "id": "mcc-24032-health-science:2025-03-13-MCC-2024-Health-S:20",
+   "question": "Can you confirm if a field office is required for this project?",
+   "official_answer": "A field office is not required. The GC can utilize space within the limits of construction for any desk / storage space and all OAC meetings will be conducted in the MCC facilities conference room.",
+   "discipline": null,
+   "retrieved": [
+    "b8f307d3ba",
+    "92951db229",
+    "42d883ba41",
+    "0bf489e1aa",
+    "4f9c43c972",
+    "47a9680f1e"
+   ],
+   "prompt_sha": "44250eeab0f0",
+   "output": {
+    "decision": "yes",
+    "answer": "The project specifications require the contractor to provide a field office, as evidenced by the requirement to install telephone lines for each field office.",
+    "citations": [
+     {
+      "piece": "b8f307d3ba",
+      "quote": "Install one telephone line(s) for each field office."
+     }
+    ],
+    "needs_person": false,
+    "route": "architect/engineer"
+   },
+   "seconds": 202.1,
+   "eval_count": 112,
+   "prompt_eval_count": 2159
+  },
+  {
+   "id": "mcc-24032-health-science:2025-03-13-MCC-2024-Health-S:21",
+   "question": "Who is responsible for obtaining and paying for the permits?",
+   "official_answer": "There are no building permits required for this project.",
+   "discipline": null,
+   "retrieved": [
+    "ebd2970565",
+    "83abfd41a3",
+    "27e3f2986d",
+    "fceacc7550",
+    "4444ade8e6",
+    "27e3f2986d"
+   ],
+   "prompt_sha": "180b02ed1f55",
+   "output": {
+    "decision": "yes",
+    "answer": "The Contractor is responsible for procuring all applicable permits and licenses and is required to pay all applicable charges, fees, and taxes for such permits, licenses, and required inspections.",
+    "citations": [
+     {
+      "piece": "fceacc7550",
+      "quote": "Procure all applicable permits and licenses. ... Pay all applicable charges for such permits or licenses that may be required. Pay all applicable fees and taxes imposed by the State, Municipal and/or other regulatory bodies."
+     }
+    ],
+    "needs_person": false,
+    "route": "owner"
+   },
+   "seconds": 207.9,
+   "eval_count": 146,
+   "prompt_eval_count": 2116
+  },
+  {
+   "id": "mcc-24032-health-science:2025-03-13-MCC-2024-Health-S:22",
+   "question": "Please provide specifications for the projection screens required for this project?",
+   "official_answer": "The projector screens will be provided and installed by the owner.",
+   "discipline": null,
+   "retrieved": [
+    "35291377c4",
+    "b4ea9ad217",
+    "b280df372e",
+    "2b784ec040",
+    "72e0bec275",
+    "4b9aca03ed"
+   ],
+   "prompt_sha": "6bc71ea0b948",
+   "output": {
+    "decision": "other",
+    "answer": "The provided specifications do not list specific model numbers or technical specifications for the projection screens. However, the contractor is required to submit detailed engineered mounting solutions for projection screens, including height from the finished floor and black screen masking from the finished ceiling.",
+    "citations": [
+     {
+      "piece": "b280df372e",
+      "quote": "Projection screens, including height from the finished floor and black screen masking from finished ceiling."
+     },
+     {
+      "piece": "2b784ec040",
+      "quote": "Projector mounts, projector screens, recessed ceiling speakers, in-ceiling microphones, and all other above ceiling devices shall be coordinated with other trades"
+     }
+    ],
+    "needs_person": true,
+    "route": "architect/engineer"
+   },
+   "seconds": 234.8,
+   "eval_count": 196,
+   "prompt_eval_count": 2274
+  },
+  {
+   "id": "mcc-24032-health-science:2025-03-13-MCC-2024-Health-S:23",
+   "question": "Who is the current temperature control contractor?",
+   "official_answer": "Trane is the controls manufacturer used at the college.",
+   "discipline": null,
+   "retrieved": [
+    "892b436f89",
+    "201a35b902",
+    "2cd8e5de39",
+    "892b436f89",
+    "c8b31c905c",
+    "3013f70849"
+   ],
+   "prompt_sha": "51896304e53b",
+   "output": {
+    "decision": "other",
+    "answer": "The provided documents do not identify the specific contractor for temperature control or HVAC systems.",
+    "citations": [],
+    "needs_person": true,
+    "route": "owner"
+   },
+   "seconds": 149.4,
+   "eval_count": 57,
+   "prompt_eval_count": 1819
+  }
+ ]
+}
